@@ -65,7 +65,7 @@
 .s-result .page > .nt-q:first-child{margin-top:0}
 .nt-q{font:500 17px/26px var(--buri);letter-spacing:-.03em;color:var(--fg2)}
 .nt-q > b{display:block;margin-top:4px;font:700 27px/38px var(--buri);letter-spacing:-.05em;color:var(--fg);text-wrap:balance}
-.page > .nt-q:not(:has(b)),.seen > .nt-q{font:700 25px/36px var(--buri);letter-spacing:-.05em;color:var(--fg)}
+.page > .nt-q:not(:has(b)),:is(.nt-flow,.nt-old,.nt-job) > .nt-q:not(:has(b)),.seen > .nt-q{font:700 25px/36px var(--buri);letter-spacing:-.05em;color:var(--fg)}
 .s-result .page > .nt-s{margin-top:32px;font:700 20px/30px var(--buri);letter-spacing:-.035em}
 .nt-q .mk{margin:0;padding:0 6px}
 .nt-big{display:inline-block;font:900 60px/64px var(--myeongjo);letter-spacing:-.04em;font-variant-numeric:lining-nums;color:var(--accent)}
@@ -135,19 +135,6 @@
 @media (prefers-reduced-motion:reduce){.nt-two .lt{transform:none!important;filter:none!important}}
 
 /* 마음 쓰이는 일 묻기 */
-.s-mind .face{position:absolute;left:0;top:0;width:100%;height:calc(100% - 330px);object-fit:cover;object-position:50% 16%}
-.s-mind:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(100% - 330px);background:linear-gradient(rgba(6,5,4,.7),transparent 20%,transparent 44%,rgba(6,5,4,.93) 88%)}
-.s-mind .top{z-index:2}
-.s-mind .ask{position:absolute;z-index:2;left:var(--side);right:var(--side);bottom:354px;align-items:end;color:#f6efe1;text-shadow:0 1px 10px rgba(0,0,0,.9)}
-.s-mind .ask .t-line{transition:opacity .28s}.s-mind .ask .swap{opacity:0}
-.s-mind .sheet{position:absolute;inset:auto 0 0 0;height:338px;padding:18px var(--side) 0}
-.s-mind .choice{height:47px}.s-mind .choice + .choice{margin-top:7px}
-.s-mind .sheet .link{display:block;margin:4px auto 0;min-height:44px;padding:0 16px;font:500 17px/44px var(--buri)!important}
-.pile small{position:absolute;left:196px;top:30px;font:500 15px/22px var(--buri);letter-spacing:-.02em;color:#a82a18;white-space:nowrap}
-.nt-heard{padding-bottom:20px!important}.nt-heard + .page{box-shadow:none!important}.nt-heard + .page:before{box-shadow:none!important}
-.nt-heard h3{margin-top:4px;font:700 27px/38px var(--buri);letter-spacing:-.05em;text-wrap:balance}
-.nt-heard .t-body{margin-top:14px}
-.nt-heard .link{margin-top:16px;min-height:44px;font:500 17px/26px var(--buri)!important;text-align:left}
 #bong-text .t-line > span:nth-child(4){animation-delay:4.35s}
 #bong-text .t-line:has(> span:nth-child(4)) + .stamp{animation-delay:5.8s}
 
@@ -188,13 +175,17 @@
 /* ── 결정 53: 성별 고르기, 열 해마다 바뀌는 물길(굵기가 바뀌는 먹물 줄기), 마지막 한 장(달력 종이처럼 칸 나눈 표) */
 .s-birth .segs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.s-birth .segs + .leap:not([hidden]){margin-top:4px}
 .nt-sex{margin-top:18px}
-.nt-flow > .nt-q{margin-top:60px}.nt-flow > .t-body{margin-top:12px}.nt-flow > .t-note{margin-top:12px}.nt-flow > .nt-s{margin-top:32px;font:700 20px/30px var(--buri);letter-spacing:-.035em}.nt-flow > .rows{margin-top:20px}
+:is(.nt-flow,.nt-old,.nt-job) > .nt-q{margin-top:60px}:is(.nt-flow,.nt-old,.nt-job) > :is(.t-body,.t-note){margin-top:12px}:is(.nt-flow,.nt-old,.nt-job) > .nt-s{margin-top:32px;font:700 20px/30px var(--buri);letter-spacing:-.035em}:is(.nt-flow,.nt-old,.nt-job) > .rows{margin-top:20px}.page > .nt-flow:first-child > .nt-q{margin-top:0}
+.nt-old .nt-s b{display:block;font-weight:700;color:var(--accent)}
+.nt-jobs{border-top:2px solid var(--fg)}.nt-jobs button{display:block;width:100%;height:56px;text-align:left;border-bottom:1.5px solid var(--rule)!important;font:600 19px/1 var(--buri)!important}
+.nt-job .t-note{display:flex;align-items:center;gap:12px;font-size:17px;line-height:26px}.nt-job .t-note .link{min-height:44px;font:500 17px/26px var(--buri)!important}
+.s-birth .hour + .hour{margin-top:12px}.s-birth .hour{grid-template-columns:62px 1fr}
 .nt-river{margin-top:22px}
-.nt-river li{display:grid;grid-template-columns:104px 44px 1fr;align-items:center;height:70px}
+.nt-river li{position:relative;display:grid;grid-template-columns:96px 44px 1fr;align-items:center;min-height:70px}
 .nt-river .a{font:700 18px/25px var(--buri);letter-spacing:-.04em;font-variant-numeric:lining-nums;white-space:nowrap}
 .nt-river small{display:block;font:500 15px/21px var(--buri);letter-spacing:-.03em;color:var(--fg2)}
-.nt-river svg{width:44px;height:70.5px;display:block}.nt-river path{fill:#1b1510}
-.nt-river b{padding-left:12px;font:700 18px/26px var(--buri);letter-spacing:-.045em;word-break:keep-all}
+.nt-river svg{position:absolute;left:96px;top:0;width:44px;height:calc(100% + 2px);display:block}.nt-river li > div{grid-column:3;padding:10px 0 10px 12px}.nt-river p{margin-top:3px;font:400 17px/27px var(--buri);letter-spacing:-.04em;word-break:keep-all;text-wrap:pretty}.nt-river path{fill:#1b1510}
+.nt-river b{display:block;font:700 18px/26px var(--buri);letter-spacing:-.045em;word-break:keep-all}
 .nt-river .mk{margin:0}
 .nt-river .here path{fill:var(--accent)}.nt-river .here :is(.a,b,small){color:var(--accent)}.nt-river .here b{font-size:20px}
 .nt-river .no path{fill:rgba(27,21,16,.14)}
@@ -216,3 +207,23 @@
 /* 끝에서 한 사람 이야기로 꿰는 대목(먹색) */
 .nt-tie .in.more{margin-top:18px;font-size:20px;line-height:35px}
 .nt-tie .mk{margin:0}
+/* 작은 제목은 제 글에 붙이고, 앞 대목과는 떼어 둔다 */
+.s-result .page .nt-s{margin-bottom:0}.s-result .page .nt-s + .t-body.t-body{margin-top:8px}.s-result .page .nt-s + .blk.blk{margin-top:16px}
+.s-result .page .nt-job > .nt-jobs{margin-top:20px}
+
+/* 결정 57: 값마다 붙인 풀이, 지난날 장면, 나아질 점, 간직할 말 */
+.names .w{grid-column:1/-1;margin-top:4px;font:400 18px/29px var(--buri);letter-spacing:-.035em;color:var(--fg);word-break:keep-all;text-wrap:pretty}.names .m{grid-column:1/-1;margin-top:2px}.seen .names button{padding:14px 0}
+.nt-yrs p{grid-column:3;grid-row:2;padding:2px 0 14px 8px;font:400 17px/27px var(--buri);letter-spacing:-.04em;color:var(--fg);word-break:keep-all;text-wrap:pretty}.nt-yrs p .was{padding:0;font:inherit;letter-spacing:inherit;color:inherit}
+.nt-turn{padding:20px 0 22px;border-top:2px solid var(--fg)}.s-result .page > .nt-turn + .nt-turn{margin-top:0}.nt-turn h4{margin:0 0 8px;font:700 22px/32px var(--buri);letter-spacing:-.045em;color:var(--accent)}
+.nt-turn p{display:grid;grid-template-columns:62px 1fr;align-items:baseline;font:400 18px/30px var(--buri);letter-spacing:-.035em;word-break:keep-all;text-wrap:pretty}.nt-turn i{font:500 16px/28px var(--buri);font-style:normal;letter-spacing:-.03em;color:var(--fg2)}.nt-turn .a{color:var(--fg2)}.nt-turn .z{margin-top:2px;font-size:20px;line-height:32px;font-weight:700}.nt-turn .how{margin-top:10px}.nt-turn .how i{color:var(--accent)}.nt-turn .mk{margin:0;justify-self:start}
+.nt-word{position:relative;padding:64px var(--side) 56px;text-align:center}.nt-word .big{margin-top:26px;font:900 32px/50px var(--myeongjo);letter-spacing:-.05em}.nt-word .big span{display:block;white-space:nowrap}
+.nt-word .by{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px;font:500 16px/24px var(--buri)}.nt-word .stamp{display:grid;width:30px;padding:5px 3px;font-size:15px;font-style:normal}.nt-word .btn-line{margin-top:34px}
+.nt-mine{background:#e9dfc9 url(../img/bong-open.jpg) 50% 65%/330% auto;color:#1b1510}.nt-mine .t-note,.nt-mine .by{color:#332a20}.nt-give{background:radial-gradient(110% 70% at 50% 0,rgba(196,116,44,.32),transparent 70%),#0a0806;color:#ece4d1}.nt-give .t-note{font-size:18px;line-height:28px;color:rgba(236,228,209,.78)}.nt-give .by{color:rgba(236,228,209,.66)}
+.nt-word .big span{transition:opacity .9s,filter .9s}.nt-word .big span:nth-child(2){transition-delay:.5s}.nt-word .big span:nth-child(3){transition-delay:1s}.nt-word:not(.on) .big span{opacity:0;filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){.nt-word .big span{opacity:1!important;filter:none!important;transition:none}}
+.nt-s.gift b{display:block;margin:2px 0 0;font:700 24px/36px var(--buri);letter-spacing:-.045em}.nt-turn .how{align-items:start}.nt-turn .how .mk{color:var(--fg)}
+/* 간직하고 보내는 그림(결정 58) */
+.nt-card{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;padding:56px var(--side) 28px;background:rgba(6,5,4,.985);outline:none;animation:panel-in .22s ease-out}
+.nt-card .pic{flex:0 1 auto;min-height:0;display:flex;justify-content:center}.nt-card img{display:block;max-width:100%;max-height:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto}
+.nt-card .t-note{margin:16px 0 14px;text-align:center}.nt-card .row{display:flex;justify-content:center;gap:22px;margin-top:10px}.nt-card .btn,.nt-card .row,.nt-card .t-note{flex:none}
+@media (prefers-reduced-motion:reduce){.nt-card{animation:none}}

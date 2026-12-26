@@ -2,11 +2,11 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const ROUTES = ['cover', 'tale-1', 'tale-2', 'tale-3', 'tale-4', 'tale-5', 'tale-6', 'tale-7', 'story-3', 'story-5', 'shoot', 'reading', 'look', 'mind', 'birth', 'enter', 'result', 'paywall', 'open', 'share'];
+  const ROUTES = ['cover', 'tale-1', 'tale-2', 'tale-3', 'tale-4', 'tale-5', 'tale-6', 'tale-7', 'tale-8', 'story-3', 'story-5', 'shoot', 'reading', 'look', 'birth', 'enter', 'result', 'paywall', 'open', 'share'];
   const frame = $('#frame'), veil = $('#veil'), toastEl = $('#toast');
   const res = $('.scr[data-scr="result"]'), opened = $('.scr[data-scr="open"]');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const state = { cal: 'solar', leap: false, y: '1995', m: '3', d: '15', hour: '', sex: '' };
+  const state = { cal: 'solar', leap: false, y: '1995', m: '3', d: '15', hour: '', job: '', sex: '' };
   let cur = null, timer = 0, toastTimer = 0, lastW = 0, navCount = 0, keepNext = false, bought = false;
   // ── 소리 자리. 말은 화면 글과 같은 때에 나오고, 화면은 말이 남았을 때만 기다린다(꺼졌으면 원래 시간 그대로)
   const BGM = name => /^(cover|shoot|(story|tale)-\d)$/.test(name) ? 'bgm-story' : 'bgm-result'; // 손 읽기부터 풀이 끝까지 한 곡이 끊기지 않고 이어진다
@@ -192,9 +192,8 @@
     if (name === 'cover' || name === 'shoot') filmSeen = '';
     closePanel();
     if (name === 'birth') resetAsk();
-    if (name === 'reading') { tell(''); mindSet(''); }
+    if (name === 'reading') tell('');
     if (name === 'look') lookStart();
-    if (name === 'mind') mindStart();
     prev = cur;
     if (name === 'shoot') markShoot(); else via = '';
     const scrName = name === 'enter' || name === 'paywall' ? 'result' : name;
@@ -212,6 +211,7 @@
       if (on && !reduce) { if (v.dataset.on) v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
     });
 
+    if (/^(cover|tale-\d)$/.test(name)) $$('.s-tale video').filter(v => { const d = +v.dataset.on.slice(5) - (+name.slice(5) || 0); return d >= 0 && d < 3; }).forEach(v => { if (v.preload !== 'auto') v.preload = 'auto'; }); // 이야기 영상은 두 장 앞에서부터 미리 받는다
     soundReady(name); Snd.music(BGM(name)); Snd.level(level(name));
     if (/^(story|tale)-/.test(name) && /^(cover|story-|tale-)/.test(prev || '')) Snd.fx('s-page');
     if (/^(story-|shoot|birth)/.test(name)) Snd.cue(.45, line);
@@ -356,8 +356,8 @@
     $$('[data-sex]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sex === state.sex)));
     const leap = $('#leap'); leap.hidden = state.cal !== 'lunar'; leap.setAttribute('aria-pressed', String(state.leap));
     for (const k in birth) birth[k].value = state[k];
-    $('#hour-btn').textContent = state.hour || '모르겠습니다';
-    $$('.hours li').forEach(li => li.classList.toggle('on', $('button', li).dataset.hour === state.hour));
+    $('#hour-btn').textContent = state.hour || '모르겠습니다'; $('#job-btn').textContent = state.job ? window.JOB.답[state.job].고른말 : '골라 주세요'; $$('.jobs li').forEach(li => li.classList.toggle('on', $('button', li).dataset.job === state.job));
+    $$('.hours:not(.jobs) li').forEach(li => li.classList.toggle('on', $('button', li).dataset.hour === state.hour));
     $$('.js-birth').forEach(e => { e.textContent = birthLabel(); });
   }
   for (const k in birth) birth[k].addEventListener('input', () => { birth[k].value = birth[k].value.replace(/\D/g, ''); });
@@ -414,14 +414,7 @@
     opening = true; lookSay('하나는 자네가<br>봐 주게.', true); Snd.cue(.3, () => Snd.say('v-look-one')); timer = setTimeout(() => whenQuiet(ask, .1), 1900);
   }
   choices.forEach(b => b.addEventListener('click', () => { answered = true; opening = false; tell(b.dataset.line); lookSay(LINE[told].say); clearTimeout(timer);
-    Snd.hush(); Snd.cue(reduce ? 0 : .28, () => Snd.say('v-look-' + told)); timer = setTimeout(() => whenQuiet(() => go('mind'), .4), 2700); }));
-
-  // ── 요즘 돈에서 제일 마음 쓰이는 것(결정 50). 고른 답은 쪽지의 차례, 그 쪽지 첫머리의 답, 마지막 당부 한 줄만 바꾼다. 건너뛰어도 된다. 노인 목소리는 아직 없다
-  const mindAsk = $('#mind-ask'), minds = $$('.mind'), MD = window.MIND; let minded = '';
-  function mindSet(k) { minded = k; minds.forEach(b => b.setAttribute('aria-pressed', String(!!k && b.dataset.mind === k))); if (Note.mind(k === 'skip' ? '' : k)) drawResult(); }
-  function mindStart() { mindAsk.innerHTML = MD.묻는말.join('<br>'); mindAsk.classList.remove('swap'); }
-  minds.forEach(b => b.addEventListener('click', () => { mindSet(b.dataset.mind); clearTimeout(timer); mindAsk.classList.add('swap');
-    setTimeout(() => { if (cur !== 'mind') return; mindAsk.innerHTML = (minded === 'skip' ? MD.건너뛰기 : MD.답[minded]).받는말.join('<br>'); mindAsk.classList.remove('swap'); }, reduce ? 0 : 280); timer = setTimeout(() => go('birth'), 2100); }));
+    Snd.hush(); Snd.cue(reduce ? 0 : .28, () => Snd.say('v-look-' + told)); timer = setTimeout(() => whenQuiet(() => go('birth'), .4), 2700); }));
 
   // ── 결과 맨 위: 큰 손과 큰 한마디(그릇). 아래 줄을 누르면 그 금이 표시되고 한마디가 그 줄의 행동으로 바뀐다. 손을 누르면 다음 줄, 다 돌면 처음 한마디로
   function eyeSet(eye, i) { // i가 -1이면 처음 한마디
@@ -500,13 +493,15 @@
     let b;
     if ((b = t.closest('[data-close]'))) return closePanel();
     if (t === veil) return closePanel();
-    if ((b = t.closest('[data-hour]'))) { state.hour = b.dataset.hour; applyState(); if (Note.hour($$('.hours li').indexOf(b.parentNode) - 1)) drawResult(); return closePanel(); }
+    if ((b = t.closest('[data-hour]'))) { state.hour = b.dataset.hour; applyState(); if (Note.hour($$('.hours:not(.jobs) li').indexOf(b.parentNode) - 1)) drawResult(); return closePanel(); }
+    if ((b = t.closest('[data-job]'))) { // 생년월일 화면에서 고르거나 결과 안에서 고른다. 결과에서는 보던 자리를 지킨다
+      const sc = $('.scr.scroller.on'), top = sc && sc.scrollTop; state.job = b.dataset.job; applyState(); if (Note.job(state.job)) Note.redo(); if (sc) sc.scrollTop = top; return closePanel(); }
     if ((b = t.closest('[data-modal]'))) return openPanel(b.dataset.modal, b);
     if ((b = t.closest('[data-go]'))) { if (b.closest('.jump')) payFresh(); return go(b.dataset.go); }
     if ((b = t.closest('[data-back]'))) {
       const to = b.dataset.back;
       if (to === 'from') return leaveShoot();
-      return (to === 'mind' || to === 'look' || to === 'shoot') && prev !== to ? go(to) : back(to); // 온 곳이 거기가 아니면 되돌아가지 않고 그 화면을 연다
+      return (to === 'look' || to === 'shoot') && prev !== to ? go(to) : back(to); // 온 곳이 거기가 아니면 되돌아가지 않고 그 화면을 연다
     }
     if ((b = t.closest('[data-sex]'))) { // 생년월일 화면에서 고르거나, 건너온 사람은 결과 안에서 고른다. 결과 안에서 고르면 보던 자리를 지킨다
       const sec = b.closest('.nt'); state.sex = b.dataset.sex; if (Note.sex(state.sex)) { const sc = sec && sec.closest('.scroller'), top = sc && sc.scrollTop; if (sec) Note.redo(sec); else drawResult(); if (sc) sc.scrollTop = top; } applyState();

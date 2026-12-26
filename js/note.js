@@ -3,7 +3,7 @@ const Note = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const now27 = new Date(Date.now() + 9 * 36e5).getUTCFullYear() >= 2027; // 한국 시각 2027년 1월 1일부터 「올해」
-  const PEOPLE = window.PEOPLE || []; const MIND = window.MIND || { 답: {} }; let cur = PEOPLE[0], line = '', mind = '', hour = -1, sex = ''; const HOUR = window.HOUR, FLOW = window.FLOW;
+  const PEOPLE = window.PEOPLE || []; const JOB = window.JOB; let cur = PEOPLE[0], line = '', job = '', hour = -1, sex = ''; const HOUR = window.HOUR, FLOW = window.FLOW;
   // ── 글 다루기
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const T = s => esc(s).replace(/\{([^|}]*)\|([^}]*)\}/g, now27 ? '$2' : '$1').replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>');
@@ -31,7 +31,7 @@ const Note = (() => {
       <span class="plate"><img src="img/hand-all.webp" alt=""><svg viewBox="22 0 980 1307" aria-hidden="true"><g class="base"${IN}><path d="${HEART}"/><path d="${HEAD}"/><path d="${LIFE}"/></g>${MARK.map(m => `<g class="mk">${m}</g>`).join('')}<g class="mk"><ellipse class="rg" cx="232" cy="730" rx="58" ry="72"/></g><g class="mk top"><g${IN}>${ln(LIFE) + ln(HEAD)}</g></g></svg></span>
       <span class="tell"><span class="k" hidden></span><b class="v">${f.top.join('<br>')}</b><span class="old">${f.root}</span></span></button></div>
     <div class="page paper-sheet seen"><h3 class="nt-q">자네 손에서 본 것</h3>
-      <ul class="rows names">${f.seen.map(x => `<li><button type="button" aria-pressed="false"><span class="k">${x[0]}</span><b class="v">${x[1]}</b><small class="m">${x[2]}</small></button></li>`).join('')}<li class="told" hidden><button type="button" aria-pressed="false"><span class="k">재물선</span><b class="v"></b><small class="m">자네가 일러준 것</small></button></li></ul>
+      <ul class="rows names">${f.seen.map(x => `<li><button type="button" aria-pressed="false"><span class="k">${x[0]}</span><b class="v">${x[1]}</b><span class="w">${x[3]}</span><small class="m">${x[2]}</small></button></li>`).join('')}<li class="told" hidden><button type="button" aria-pressed="false"><span class="k">재물선</span><b class="v"></b><small class="m">자네가 일러준 것</small></button></li></ul>
       <p class="used">늘 쓰는 오른손으로 보았네.</p>
       <p class="scene blk">${T(f.scene)}</p>${P(f.ease)}${f.giving ? rec('share') : ''}</div></div>`;
   // ── 그림: 다섯 기운(먹 방울), 문, 해를 잇는 실, 열두 달
@@ -39,7 +39,7 @@ const Note = (() => {
   const five = n => `<svg class="nt-five fx blk" viewBox="0 0 342 112" role="img" aria-label="${EL.map((e, i) => e + ' ' + (n[i] || '없음')).join(', ')}">` + n.map((c, i) => { const x = 34 + i * 68.5, r = [17, 17, 23, 29, 34, 36, 36][c];
     return `<g class="b" style="--i:${i}">${c ? `<circle cx="${x}" cy="42" r="${r}" fill="#1b1814" filter="url(#blot)"/>` : `<circle cx="${x}" cy="42" r="${r}" fill="none" stroke="#a82a18" stroke-width="2" stroke-dasharray="4 5"/>`}</g><text x="${x}" y="104" class="${c ? '' : 'no'}">${EL[i]}</text>`; }).join('') + '</svg>';
   const doors = (f, p) => `<ul class="nt-doors fx blk n${f.doors}">` + Array.from({ length: f.doors }, (_, i) => `<li class="${!i || p ? 'open' : ''}" style="--i:${i}"><span class="fr" aria-hidden="true"><i class="l"></i><i class="r"></i></span><b>${!i ? f.door1 : V(p, q => q.doors[i], 9)}</b></li>`).join('') + '</ul>';
-  const years = ys => '<ol class="nt-yrs">' + ys.map(([y, t, k], i) => `<li class="fx ${k || ''}"><svg viewBox="0 0 40 64" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C${i % 2 ? '10 20 10 44' : '30 20 30 44'} 20 64"/></svg><i class="tie" aria-hidden="true"></i><b>${y}</b><span>${t}</span></li>`).join('') + '</ol>';
+  const years = ys => '<ol class="nt-yrs">' + ys.map(([y, t, k, s], i) => `<li class="fx ${k || ''}"><svg viewBox="0 0 40 64" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0C${i % 2 ? '10 20 10 44' : '30 20 30 44'} 20 64"/></svg><i class="tie" aria-hidden="true"></i><b>${y}</b><span>${t}</span>${s ? `<p>${s}</p>` : ''}</li>`).join('') + '</ol>';
   const monthRows = m => rows([['어떤 달', T(m.어떤)], ['까닭', T(m.까닭)], ['!그러니', T(m.그러니)], ['미룰 일', T(m.미룰)]], 'long').replace(' blk', '');
   const months = (f, p) => {
     const bad = f.soft ? '살필 달' : '조심할 달';
@@ -53,37 +53,42 @@ const Note = (() => {
   const showMonth = m => { const p = cur.paid; $$('#cal button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m))); $('#cal-n').innerHTML = m + '<small>월</small>'; $('#cal-t').textContent = p.good.includes(m) ? '좋은 달' : p.care.includes(m) ? (cur.free.soft ? '살필 달' : '조심할 달') : '고른 달'; $('#cal-w').textContent = p.when[m - 1]; $('#cal-b').innerHTML = monthRows(p.text.때.열두달[m - 1]); };
   const why = (a, b) => `<div class="nt-why blk"><b>${a}</b><p class="t-body">${b}</p></div>`;
   // 접힌 쪽지 한 장: 왼쪽은 그늘(막힐 때), 오른쪽은 등불이 든 자리(풀릴 때). 보이면 오른쪽이 펴진다
-  const two = (a, b) => `<div class="nt-two fx blk"><ul class="dk"><li class="h">막힐 때</li>${a.map((x, i) => `<li><small>${WHERE[i]}</small>${T(x)}</li>`).join('')}</ul><ul class="lt"><li class="h">풀릴 때</li>${WHERE.map((w, i) => `<li><small>${w}</small>${b ? `<span class="was">${T(b[i])}</span>` : veil(10)}</li>`).join('')}</ul></div>`, WHERE = ['돈 앞에서', '사람 앞에서', '일 앞에서'];
-  // 마음 쓰인다 한 일에 노인이 답하는 자리. 그 대목이 든 쪽지의 맨 앞에 놓이고, 달과 해는 결제한 뒤에만 나온다
-  const MINDV = { 모임: q => q.leakMonth + '월, ' + q.leak, 나감: q => q.care.map(MON).join(', '), 묶임: q => q.docMonth + '월', 새일: q => q.good.map(MON).join(', '), 노후: q => q.years.slice(1).filter(y => y[1]).slice(0, 3).map(y => y[0] + '년').join(', ') };
-  const heard = (f, p, k) => { const a = MIND.답[mind]; if (!a || a.쪽지 !== k) return ''; return `<div class="nt-heard page paper-sheet"><p class="t-note">자네가 마음 쓰인다 한 것</p><h3>${a.고른말}</h3>${P(a.답[f.bowl])}${rows([[a.칸.replace(' 좋은', '<br>좋은'), V(p, MINDV[mind], 14)]])}<button type="button" class="link" data-note-q="${a.대목}">「${a.대목}」부터 보기</button></div>`; };
+  const two = (a, b) => `<div class="nt-two fx blk"><ul class="dk"><li class="h">막힐 때</li>${a.map((x, i) => `<li><small>${WHERE[i]}</small>${T(x)}</li>`).join('')}</ul><ul class="lt"><li class="h">풀릴 때</li>${WHERE.map((w, i) => `<li><small>${w}</small>${b ? `<span class="was">${T(b[i])}</span>` : veil(10)}</li>`).join('')}</ul></div>`, WHERE = ['혼자 있을 때', '사람 앞에서', '일 앞에서'];
   // ── 후기 두 번째 견주기 뒤 더한 것(결정 52)
   const heart = f => `<div class="nt-heart dark-sheet fx"><p class="t-note">남들이 보는 자네</p><p class="out">${T(f.text.나.속겉)}</p><p class="t-note">남들은 모르는 자네</p><p class="in">${T(f.text.나.속)}</p><i class="stamp seal" aria-hidden="true">老人</i></div>`;
-  const stars = (f, p) => f.star.map((s, i) => `<div class="nt-why blk"><b>${s}</b><p class="t-body">${T(f.text.나.타고난[i])}</p>${rows([['돈으로<br>쓰는 법', V(p, q => q.text.나.타고난쓸[i].쓸, 22)], ['조심할 것', V(p, q => q.text.나.타고난쓸[i].조심, 20)]])}</div>`).join('');
+  const stars = (f, p) => f.star.map((s, i) => `<div class="nt-why blk"><b>${s}</b><p class="t-body">${T(f.text.나.타고난[i])}</p>${rows([['잘 쓰는 법', V(p, q => q.text.나.타고난쓸[i].쓸, 22)], ['조심할 것', V(p, q => q.text.나.타고난쓸[i].조심, 20)]])}</div>`).join('');
   const ledger = (f, p) => `<ol class="nt-led blk">${['첫째', '둘째', '셋째'].map((n, i) => { const x = p && p.text.돈.새는자리[i]; return `<li><span class="n">${n}</span><b>${i === 2 ? f.hole3 : V(p, q => q.holes[i], 9)}</b><p>${i === 2 ? T(f.text.돈.새는셋) : V(p, () => x.글, 26)}</p><p class="cut"><span>선</span>${V(p, q => i === 2 ? q.text.돈.새는셋선 : x.선, 18)}</p></li>`; }).join('')}</ol>`;
-  const tilt = (f, p) => { const N = ['드는 돈', '손에서 나는 일', '맡는 짐', '나눠 갖자는 손', '종이와 배움', '사람 덕'], a = p ? p.tilt : f.tilt, W = v => Math.max(3, v / 5.3 * 100), y = now27 ? ['지난해', '올해'] : ['올해', '내년'];
+  const tilt = (f, p) => { const N = ['드는 돈', '손에서 나는 일', '맡는 짐', '남과 견줄 일', '배우고 쉬는 일', '사람 덕'], a = p ? p.tilt : f.tilt, W = v => Math.max(3, v / 5.3 * 100), y = now27 ? ['지난해', '올해'] : ['올해', '내년'];
     return `<div class="nt-tilt fx blk"><p class="t-note"><span class="o"><i></i>${y[0]}</span><span><i></i>${y[1]}</span></p>` + N.map((n, i) => { const r = a[i]; return `<div class="r"><span class="k">${n}</span>${r ? `<span class="w ${r[2] > r[1] ? 'up' : ''}">${r[2] > r[1] ? '는다' : r[2] < r[1] ? '준다' : '그대로'}</span><span class="b" style="--a:${W(r[1])}%;--b:${W(r[2])}%;--i:${i}"><i></i><i></i></span>` : `<span class="w">${veil(2)}</span><span class="b no" aria-hidden="true"></span>`}</div>`; }).join('') + '</div>'; };
   const MARKS = ['<svg class="mk0" viewBox="0 0 40 40" aria-hidden="true"><path d="M23 5C9 3 3 14 6 24s18 14 26 4S33 6 18 6"/></svg>', '<svg class="mk0 x" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8C16 16 25 25 34 33M33 7C25 15 15 26 8 34"/></svg>'];
   const dos = (f, p) => [['되는', '해도 되는 것'], ['안되는', '미루는 게 나은 것']].map(([k, h], z) => `<h4 class="nt-s">${h}</h4><ul class="nt-dos blk">` + [0, 1, 2].map(i => { const x = i ? p && p.text.때[k + '더'][i - 1] : f.text.때[k]; return `<li>${MARKS[z]}<b>${x ? (i ? `<span class="was">${T(x.일)}</span>` : T(x.일)) : veil(7)}</b><p>${x ? (i ? `<span class="was">${T(x.까닭)}</span>` : T(x.까닭)) : veil(20)}</p></li>`; }).join('') + '</ul>').join('');
   const leaf = d => { const [m, n, w] = d ? d.split(' ') : ['8월', '88일', '일']; return `<li class="${d ? '' : 'no'}"${d ? '' : ' role="button" tabindex="0" data-wall aria-label="가려진 날. 누르면 여는 곳으로 갑니다"'}><span ${d ? '' : 'aria-hidden="true"'}><small>${m}</small><b>${n.replace('일', '')}</b><small>${w}요일</small></span></li>`; };
-  const days = (f, p) => ['돈 얘기 꺼낼 날', '종이에 적을 날', '지갑 닫을 날'].map((h, i) => `<h4 class="nt-s">${h}</h4><ul class="nt-days blk ${i === 2 ? 'shut' : ''}">${(p ? p.days[i] : Array(f.dayN[i]).fill(0)).map(leaf).join('')}</ul>`).join('');
-  const born = (f, p) => { const k = hour < 0 ? '' : f.hours[hour], a = HOUR.답[k]; return Q('난 때는 무엇을 말하나', a ? a.칸 : '') + (a ? P(a.글) + rows([['!할 일', V(p, q => q.hourDo[k], 20)]]) : P(HOUR.없음)); };
+  const days = (f, p) => ['움직이기 좋은 날', '마음 정하기 좋은 날', '쉬어 갈 날'].map((h, i) => `<h4 class="nt-s">${h}</h4><ul class="nt-days blk ${i === 2 ? 'shut' : ''}">${(p ? p.days[i] : Array(f.dayN[i]).fill(0)).map(leaf).join('')}</ul>`).join('');
+  // ── 하는 일(결정 56): 고른 사람에게만. 재주의 결로 「나와 맞나」를, 해의 갈래로 「그해 이 일은」을 고른다
+  const work = (f, p) => { const q = '내 일은 나와 맞나', a = JOB.답[job]; if (!a) return Q(q) + P(JOB.묻기) + `<ul class="nt-jobs blk">${Object.entries(JOB.답).map(([k, x]) => `<li><button type="button" data-job="${k}">${x.고른말}</button></li>`).join('')}</ul>`;
+    const m = a.맞나[f.knack]; return Q(q, m.칸) + `<p class="t-note">${a.고른말} <button type="button" class="link" data-modal="jobs">바꾸기</button></p>` + P(m.글) + rows([[(now27 ? '올해' : '내년') + '<br>이 일은', V(p, q => q.job[job].해, 26)], ['!할 일', V(p, q => q.job[job].할일, 20)]]); };
+  // ── 말년: 손(늦복) → 난 때 → 나이 들어 드는 물길 → 하던 일. 네 군데서 본 것을 한자리에 모은다
+  const old = (f, p) => { const L = f.late[line] || f.text.때, LP = p && (p.late[line] || p.text.때), k = hour < 0 ? '' : f.hours[hour], h = HOUR.답[k], G = p && sex && p.flow[sex], w = G && f.flow[sex].past.concat(G.next)[G.old.i], H = (t, b = '') => `<h4 class="nt-s">${t}${b ? `<b>${b}</b>` : ''}</h4>`, two = '<p class="t-body">' + veil(30, 'mk line', '가려진 문장') + '</p>';
+    return Q('나이 들어서 나는 괜찮을까', T(L.늦복칸)) + P(L.늦복) + (p ? LN(p, () => LP.늦복길) + LN(p, () => LP.늦복지킴) : rows([['복이<br>드는 길', veil(22)], ['!지키는 법', veil(24)]])) +
+      H('난 때가 말하는 노년', h ? h.칸 : '') + (h ? P(h.글) + rows([['!할 일', V(p, q => q.hourDo[k], 20)]]) : P(HOUR.없음)) +
+      (sex ? H('나이 들어 드는 물길', w ? `<span class="was">${G.old.i === f.flow[sex].now ? '지금' : w[0] + '세부터'}, ${w[2]}</span>` : '') + (p ? LN(p, () => G.old.text) : two) : '') +
+      (job ? H('하던 일은 이어지나') + (p ? LN(p, q => q.job[job].노년) : two) : ''); };
   // ── 열 해마다 바뀌는 물길(성별을 알아야 센다): 먹물 줄기의 굵기가 그 열 해에 드는 돈의 기운이다
   const river = (f, p) => { const F = f.flow[sex], G = p && p.flow[sex], all = F.past.concat(G ? G.next : []), wd = i => all[i] ? 5 + all[i][3] * 11 : 11;
     return '<ol class="nt-river blk">' + Array.from({ length: F.n }, (_, i) => { const x = all[i], a = (wd(Math.max(0, i - 1)) + wd(i)) / 2, m = wd(i), b = (wd(i) + wd(Math.min(F.n - 1, i + 1))) / 2, c = 22, e = c + (i % 2 ? 5 : -5), W = [a, m, b].map(v => v / 2);
-      return `<li class="${i === F.now ? 'here' : ''}${x ? '' : ' no'}"><span class="a">${x ? `${x[0]}~${x[0] + 9}세<small>${x[1]}~${x[1] + 9}년</small>` : veil(4)}</span><svg viewBox="0 0 44 70" preserveAspectRatio="none" aria-hidden="true"><path d="M${c - W[0]} 0C${c - W[0]} 14 ${e - W[1]} 20 ${e - W[1]} 35S${c - W[2]} 56 ${c - W[2]} 70H${c + W[2]}C${c + W[2]} 56 ${e + W[1]} 50 ${e + W[1]} 35S${c + W[0]} 14 ${c + W[0]} 0Z"/></svg><b>${x ? (i > F.now ? `<span class="was">${x[2]}</span>` : x[2]) : veil(8)}${i === F.now ? '<small>지금</small>' : ''}</b></li>`; }).join('') + '</ol>'; };
+      return `<li class="${i === F.now ? 'here' : ''}${x ? '' : ' no'}"><span class="a">${x ? `${x[0]}~${x[0] + 9}세<small>${x[1]}~${x[1] + 9}년</small>` : veil(4)}</span><svg viewBox="0 0 44 70" preserveAspectRatio="none" aria-hidden="true"><path d="M${c - W[0]} 0C${c - W[0]} 14 ${e - W[1]} 20 ${e - W[1]} 35S${c - W[2]} 56 ${c - W[2]} 70H${c + W[2]}C${c + W[2]} 56 ${e + W[1]} 50 ${e + W[1]} 35S${c + W[0]} 14 ${c + W[0]} 0Z"/></svg><div><b>${x ? (i > F.now ? `<span class="was">${x[2]}</span>` : x[2]) : veil(8)}${i === F.now ? '<small>지금</small>' : ''}</b>${x && i < F.now ? `<p>${x[4]}</p>` : ''}</div></li>`; }).join('') + '</ol>'; };
   const flow = (f, p) => { const q = '지금은 어느 물길에 있나'; if (!sex) return Q(q) + P(FLOW.묻기) + '<div class="seg blk nt-sex" role="group" aria-label="성별"><button type="button" data-sex="여" aria-pressed="false">여자</button><button type="button" data-sex="남" aria-pressed="false">남자</button></div>';
     const F = f.flow[sex], G = p && p.flow[sex], a = F.past[F.now], b = G && G.next[0], best = G && F.past.concat(G.next)[G.best];
-    return Q(q, a ? a[2] : '') + P(FLOW.머리) + river(f, p) + '<p class="t-note">나이는 만으로 적었네. 줄기가 굵을수록 돈의 기운이 많이 드는 열 해일세.</p>' + (F.ago ? P(F.ago) : '') + (F.text.length ? '<h4 class="nt-s">그리고 지금</h4>' : '') + F.text.map(P).join('') +
+    return Q(q, a ? a[2] : '') + P(FLOW.머리) + river(f, p) + '<p class="t-note">나이는 만으로 적었네. 줄기가 굵을수록 돈의 기운이 많이 드는 열 해일세.</p>' + (F.ago ? P(F.ago) : '') + (F.gift ? `<h4 class="nt-s gift">그 세월이 자네에게 남긴 것<b>${F.gift.칸}</b></h4>` + P(F.gift.글) : '') + (F.text.length ? '<h4 class="nt-s">그리고 지금</h4>' : '') + F.text.map(P).join('') +
       (p ? (b ? `<h4 class="nt-s">다음 물길, ${b[0]}세부터</h4>` + G.text.map(x => LN(p, () => x)).join('') : '') : '') + rows([['줄기가<br>굵은 때', V(p, () => G.best === F.now ? '지금 이 물길' : `${best[0]}~${best[0] + 9}세, ${best[1]}년부터`, 14)], ['!할 일', V(p, () => G.todo, 24)]]); };
   // ── 마지막 한 장: 달·날·요일·색·물건을 짧게만. 무료는 색 하나만 열린다
   const sum = (f, p) => { const big = v => `<b class="g">${v}</b>`, D = i => p ? p.days[i].map(d => { const [m, n, w] = d.split(' '); return `<span class="d">${m} ${n} <small>(${w})</small></span>`; }).join('') : Array.from({ length: f.dayN[i] }, () => veil(5)).join(' ');
     const c = (k, v, cls = '') => `<li class="${cls}"><span class="k">${k}</span>${v}</li>`;
     return `<ul class="nt-sum blk">` + c('가장 큰 달', big(p ? `<span class="was">${p.big}<small>월</small></span>` : veil(2))) + c('좋은 요일', big(p ? `<span class="was">${p.near.요일}<small>요일</small></span>` : veil(2))) +
       c('가까이 둘 색', `<i class="sw" style="background:${f.near.칠}" aria-hidden="true"></i><b>${f.near.색}</b>`) + c('가까이할 수', big(p ? `<span class="was">${p.near.수.replace(', ', '<small>,</small> ')}</span>` : veil(2))) +
-      c('몸에 지니거나 곁에 둘 것', `<b>${V(p, q => q.near.물건.join(', '), 12)}</b>`, 'w') + c('통장과 지갑을 둘 자리', `<b>${V(p, q => q.near.자리, 6)}</b>`, 'w') +
-      c('돈 얘기 꺼낼 날', `<b class="ds">${D(0)}</b>`, 'w') + c('종이에 적을 날', `<b class="ds">${D(1)}</b>`, 'w') + c('지갑 닫을 날', `<b class="ds">${D(2)}</b>`, 'w shut') +
-      c('돈을 가져다주는 띠', `<b>${V(p, q => q.help.map(h => h[0]).join(', '), 6)}</b>`) + c('돈을 섞지 말 띠', `<b>${V(p, q => q.careTti.join(', '), 6)}</b>`, 'shut') + '</ul>' +
+      c('몸에 지니거나 곁에 둘 것', `<b>${V(p, q => q.near.물건.join(', '), 12)}</b>`, 'w') + c('지갑을 둘 자리', `<b>${V(p, q => q.near.자리, 6)}</b>`, 'w') +
+      c('움직이기 좋은 날', `<b class="ds">${D(0)}</b>`, 'w') + c('마음 정하기 좋은 날', `<b class="ds">${D(1)}</b>`, 'w') + c('쉬어 갈 날', `<b class="ds">${D(2)}</b>`, 'w shut') +
+      c('나를 일으켜 주는 띠', `<b>${V(p, q => q.help.map(h => h[0]).join(', '), 6)}</b>`) + c('거리를 둘 띠', `<b>${V(p, q => q.careTti.join(', '), 6)}</b>`, 'shut') + '</ul>' +
       P(f.near.뜻) + P(`달과 날은 자네가 난 날과 맞춰 본 것이고, 요일과 색과 물건은 자네에게 ${f.five.includes(0) ? '없는' : '필요한'} ${f.need}의 기운을 곁에 두는 것이네. 지닌다고 돈이 생기는 건 아니야. 자네가 잊지 않게 하려는 것이지.`); };
   // ── 쪽지 넷의 속. 묻는 말은 모두에게 같고 답만 다르다
   const MON = i => i + '월';
@@ -94,54 +99,57 @@ const Note = (() => {
       `<h4 class="nt-s">옛 책이 ${f.need}의 자리로 치는 곳</h4>`, rows(['방향', '철', '하루 중', '머물 곳'].map((k, i) => [k, V(p, q => q.seat[i], [4, 4, 6, 10][i])]))) + eye(f) + heart(f) + page(
       Q('또 무엇을 타고났나'), stars(f, p),
       Q('나는 왜 늘 그랬나', '그럴 만한 까닭이 있었네'), t.왜.map(w => why(T(w.일), T(w.까닭))).join('') + (p ? p.text.나.왜더.map(w => why(`<span class="was">${T(w.일)}</span>`, `<span class="was">${T(w.까닭)}</span>`)).join('') : [13, 11].map(n => why(veil(n), veil(24))).join('')),
-      Q('어떤 재주가 돈이 되나', T(t.재주칸)), P(t.재주), rows([['값을<br>받을 때', V(p, q => q.text.나.재주때, 22)], ['!할 일', V(p, q => q.text.나.재주할일, 26)]]),
-      Q('내 돈은 언제 도나', T(t.자리칸)), P(t.자리), rows([['!할 일', V(p, q => q.text.나.자리할일, 26)]]),
-      Q('막힐 때와 풀릴 때'), two(t.막힐때, p && p.text.나.풀릴때), p ? LN(p, q => q.text.나.넘는법) : rows([['!넘는 법', veil(24)]])); },
+      Q('막힐 때와 풀릴 때'), two(t.막힐때, p && p.text.나.풀릴때), p ? LN(p, q => q.text.나.넘는법) : rows([['!넘는 법', veil(24)]]),
+      Q('듣기 싫어도 해 두는 말', T(t.쓴칸)), P(t.쓴말), p ? '<h4 class="nt-s">그걸 넘어서려면</h4>' + LN(p, q => q.text.나.쓴약) : rows([['!넘어서는<br>법', veil(26)]])); },
     돈: (f, p) => { const t = f.text.돈, more = p ? p.text.돈.다른문 : Array(Math.max(1, f.doors - 1)).fill(0), N = ['첫째', '둘째', '셋째']; return page(
-      Q('돈은 나에게 무엇이었나', T(t.무엇칸)), P(t.무엇),
-      Q('돈은 어느 문으로 드나', T(f.door1)), doors(f, p), P(t.첫문), P(t.첫문그러니),
+      Q('나는 잘 벌며 살 사람인가', T(t.벌이칸)), P(t.벌이),
+      `<div class="nt-job">${work(f, p)}</div>`,
+      Q('어떤 재주로 먹고사나', T(t.재주칸)), P(t.재주), rows([['빛나는 때', V(p, q => q.text.돈.재주때, 22)], ['!할 일', V(p, q => q.text.돈.재주할일, 26)]]),
+      Q('나는 어디 있을 때 잘되나', T(t.자리칸)), P(t.자리), rows([['!할 일', V(p, q => q.text.돈.자리할일, 26)]]),
+      Q((now27 ? '올해' : '내년') + ' 돈은 어느 문으로 드나', T(f.door1)), doors(f, p), P(t.첫문), P(t.첫문그러니),
       ...(p ? more.map((_, i) => `<h4 class="nt-s">${f.doors > 1 ? N[i + 1] + ' 문, ' + V(p, q => q.doors[i + 1], 8) : '이 문이 넓어지고 좁아지는 때'}</h4>` + LN(p, q => q.text.돈.다른문[i].글) + LN(p, q => q.text.돈.다른문[i].그러니)) :
         [rows(f.doors > 1 ? more.map((_, i) => [N[i + 1] + ' 문', veil(9), veil(22)]) : [['넓어지는 때', veil(12)], ['좁아지는 때', veil(12)]], f.doors > 1 ? '' : 'long')]),
-      Q('돈은 어디로 새나', V(p, q => q.leak, 9)), P(t.새는까닭), rec('leak'), p ? '<h4 class="nt-s">언제 새는가</h4>' + LN(p, q => q.text.돈.새는때) + '<h4 class="nt-s">무엇으로 새는가</h4>' + LN(p, q => q.text.돈.새는것) + `<h4 class="nt-s">막는 법</h4>` + steps([0, 1, 2].map(i => V(p, q => q.text.돈.막는법[i]))) :
+      Q('벌어도 왜 안 남았나', V(p, q => q.leak, 9)), P(t.새는까닭), rec('leak'), p ? '<h4 class="nt-s">언제 새는가</h4>' + LN(p, q => q.text.돈.새는때) + '<h4 class="nt-s">무엇으로 새는가</h4>' + LN(p, q => q.text.돈.새는것) + `<h4 class="nt-s">막는 법</h4>` + steps([0, 1, 2].map(i => V(p, q => q.text.돈.막는법[i]))) :
         rows([['언제', veil(12)], ['무엇으로', veil(22)], ['!막는 법', [14, 12, 13].map(n => veil(n)).join('<br>')]]),
-      Q('어디서 많이 나가나'), ledger(f, p),
-      Q('문서와 도장은 나와 맞나', T(t.문서칸)), P(t.문서), rows([['찍을 달', V(p, q => q.text.돈.문서찍을, 22)], ['미룰 달', V(p, q => q.text.돈.문서미룰, 22)]])); },
+      Q('어디서 많이 나가나'), ledger(f, p)); },
     곁: (f, p) => { const t = f.text.곁; return page(
       Q('나는 누구에게 기대나', T(t.마음칸)), P(t.마음),
-      Q('누가 돈을 가져다주나', V(p, q => q.help.map(h => h[0]).join(', '), f.helps * 4)), P(t.버릇),
+      Q('누가 나를 일으켜 주나', V(p, q => q.help.map(h => h[0]).join(', '), f.helps * 4)), P(t.버릇),
       rows(Array.from({ length: f.helps }, (_, i) => [p ? `<span class="was">${p.help[i][0]}</span>` : veil(3), ...(p && i && p.help[i][1] === p.help[i - 1][1] ? [V(p, q => q.text.곁.띠할일[i], 18)] /* 앞 띠와 구실이 같으면 되풀이하지 않고 할 일만 */ : [V(p, q => q.help[i][1], 14), V(p, q => q.text.곁.띠할일[i], 18)])]), 'who'), rows([['귀인이<br>드는 달', V(p, q => q.guest.map(MON).join(', '), 5)]]),
-      p ? '<h4 class="nt-s">사람을 거르는 법</h4>' + LN(p, q => q.text.곁.거르는법) + LN(p, q => q.text.곁.판이커짐) : '',
-      Q('누구와는 돈을 섞지 말아야 하나', V(p, q => q.careTti.join(', '), f.careTti * 4)), p ? LN(p, q => q.text.곁.조심글) : rows([['까닭', veil(24)]]),
-      Q('돈을 섞으면 어떻게 되나', T(t.섞는칸)), P(t.섞는돈), rows([['섞어도<br>되는 때', V(p, q => q.text.곁.섞을때, 24)], ['!그을 선', V(p, q => q.text.곁.그을선, 26)]])); },
-    때: (f, p) => { const t = f.text.때, L = f.late[line] || t, LP = p && (p.late[line] || p.text.때); return page(
+      p ? '<h4 class="nt-s">귀인을 알아보는 법</h4>' + LN(p, q => q.text.곁.거르는법) + LN(p, q => q.text.곁.판이커짐) : '',
+      Q('누구와 있으면 지치나', V(p, q => q.careTti.join(', '), f.careTti * 4)), p ? LN(p, q => q.text.곁.조심글) : rows([['까닭', veil(24)]]), rows([['!거리<br>두는 법', V(p, q => q.text.곁.그을선, 24)]]),
+      Q('나이 들어 누가 곁에 남나', T(t.남는칸)), P(t.남는), p ? LN(p, q => q.text.곁.남는길) : rows([['!남게<br>하는 법', veil(24)]])) + word('nt-give dark-sheet', T(f.text.끝.건넬이), f.text.끝.건넬말, '이 말 보내기', 'give'); },
+    때: (f, p) => { const t = f.text.때; return page( // 먼 것에서 가까운 것으로: 열 해 물길 → 말년 → 앞으로 열 해 → 지난 해들 → 정미년 → 달 → 날
+      `<div class="nt-flow">${flow(f, p)}</div>`, `<div class="nt-old">${old(f, p)}</div>`) +
+      `<div class="nt-heart nt-tie dark-sheet fx"><p class="t-note">열 해 뒤의 자네가 지금 자네에게</p><p class="in">${p ? `<span class="was">${T(p.text.때.뒷날)}</span>` : veil(60, 'mk line', '가려진 말')}</p></div>` + page(
+      Q('돈이 드는 해가 또 오나'), P(t.열해말), years(p ? p.years.slice(1).map(([y, money], i) => [y, `<span class="was">${T(p.text.때.열해[i])}</span>`, money ? 'money' : '', `<span class="was">${T(p.text.때.열해글[i])}</span>`]) : Array.from({ length: 9 }, (_, i) => [2028 + i, veil([8, 9, 7, 9, 8, 7, 9, 8, 8][i])])), p ? LN(p, q => q.text.때.열해할일) : rows([['!할 일', veil(24)]]),
       Q(now27 ? '지난 한 해는 어땠나' : '올 한 해는 어땠나'), P(t.올한해),
-      Q('지나온 세 해는 어땠나'), years([2024, 2025, 2026].map((y, i) => [y, T(t.지나온[i])]).concat([[2027, T(t.내년칸), 'now']])), P(t.지나온말),
+      Q('지나온 세 해는 어땠나'), years([2024, 2025, 2026].map((y, i) => [y, T(t.지나온[i]), '', T(t.지나온글[i])]).concat([[2027, T(t.내년칸), 'now']])), P(t.지나온말),
       Q((now27 ? '올해' : '내년') + ' 정미년은 어떤 해인가', T(f.year)), P(t.내년), P(t.내년그러니), p ? LN(p, q => q.text.때.앞뒤) : rows([['센 때', veil(10)]]),
       Q(now27 ? '지난해보다 무엇이 늘고 주나' : '올해보다 무엇이 늘고 주나'), P('는다고 다 좋고 준다고 다 나쁜 게 아닐세. 느는 것은 챙기고, 주는 것은 이제 내려놓아도 된다는 말이네.'), tilt(f, p), p ? LN(p, q => q.text.때.기울말) : '',
       Q('무엇은 되고 무엇은 미루나'), dos(f, p),
       Q('가장 큰 돈은 언제 움직이나', p ? `<span class="was nt-big">${p.big}<small>월</small></span>` : veil(3, 'mk nt-big')), rows([['언제', V(p, q => q.bigWhen, 15)], ['까닭', V(p, q => q.text.때.큰달까닭, 20)], ['!할 일', V(p, q => q.text.때.큰달할일, 26)]]),
       Q('열두 달은 어떻게 흐르나'), months(f, p), rec('cal'),
       `<div class="carebox dark-sheet blk"><h3>${f.soft ? '살필 달' : '조심할 달'}</h3>` + Array.from({ length: f.cares }, (_, i) => rows([['언제', V(p, q => MON(q.care[i]), 3)], ['까닭', V(p, q => q.text.때.조심달[i].까닭, 18)], ['!미룰 일', V(p, q => q.text.때.조심달[i].미룰, 14)]], 'long').replace(' blk', '')).join('') + '</div>',
-      Q('어느 날에 움직이나'), P('달 안에서도 자네 난 날과 맞는 날이 따로 있네. 하루하루 짚어 골라 두었네.'), days(f, p), p ? LN(p, q => q.text.때.날말) : '', P(FLOW.첫마디앞), rows([['!첫마디', V(p, q => '「' + q.open1 + '」', 24)]]),
-      Q('돈이 드는 해가 또 오나'), P(t.열해말), years(p ? p.years.slice(1).map(([y, money], i) => [y, `<span class="was">${T(p.text.때.열해[i])}</span>`, money ? 'money' : '']) : Array.from({ length: 9 }, (_, i) => [2028 + i, veil([8, 9, 7, 9, 8, 7, 9, 8, 8][i])])), p ? LN(p, q => q.text.때.열해할일) : rows([['!할 일', veil(24)]]),
-      `<div class="nt-flow">${flow(f, p)}</div>`,
-      Q('말년에는 어떤가', T(L.늦복칸)), P(L.늦복), p ? LN(p, () => LP.늦복길) + LN(p, () => LP.늦복지킴) : rows([['드는 길', veil(22)], ['!지키는 법', veil(24)]]),
-      born(f, p)); }
+      Q('어느 날에 움직이나'), P('달 안에서도 자네 난 날과 맞는 날이 따로 있네. 하루하루 짚어 골라 두었네.'), days(f, p), p ? LN(p, q => q.text.때.날말) : ''); }
   };
-  const NOTES = [['나', '타고난 나', ['무엇을 타고났나', '남들은 모르는 자네', '나는 왜 늘 그랬나'], [16, -2.4]], ['돈', '들고 나는 돈', ['돈은 나에게 무엇이었나', '돈은 어디로 새나', '어디서 많이 나가나'], [28, 1.8]],
-    ['곁', '곁의 사람', ['나는 누구에게 기대나', '누가 돈을 가져다주나', '누구와는 섞지 말아야 하나'], [12, -1.4]], ['때', '돈이 드는 때', ['가장 큰 돈은 언제 움직이나', '지금은 어느 물길에 있나', '말년에는 어떤가'], [26, 1.6]]];
-  const order = () => { const a = MIND.답[mind]; return a ? [...NOTES].sort((x, y) => (y[0] === a.쪽지) - (x[0] === a.쪽지)) : NOTES; }; // 마음 쓰인다 한 일이 든 쪽지가 맨 위로 온다
+  const NOTES = [['나', '타고난 나', ['무엇을 타고났나', '남들은 모르는 자네', '나는 왜 늘 그랬나'], [16, -2.4]], ['돈', '돈 버는 길', ['나는 잘 벌며 살 사람인가', '내 일은 나와 맞나', '벌어도 왜 안 남았나'], [28, 1.8]],
+    ['곁', '곁의 사람', ['나는 누구에게 기대나', '누가 나를 일으켜 주나', '나이 들어 누가 곁에 남나'], [12, -1.4]], ['때', '앞으로의 길', ['나이 들어서 나는 괜찮을까', '지금은 어느 물길에 있나', '정미년은 어떤 해인가'], [26, 1.6]]];
   const first = f => `<section class="nt-first dark-sheet"><img class="sheet" src="img/bong-open.jpg" alt=""><img class="print" src="img/hand-ink.webp" alt=""><h2>${f.top.map((x, i) => `<span style="--i:${i}">${T(x)}</span>`).join('')}</h2><p class="who"><span class="js-birth"></span></p>
-    <nav class="pile" aria-label="쪽지 넷">${order().map(([k, n], i) => `<button type="button" data-note-go="${k}" style="--x:${NOTES[i][3][0]}px;--r:${NOTES[i][3][1]}deg;--i:${i}"><img src="img/env.webp" alt=""><b>${n}</b>${!i && MIND.답[mind] ? '<small>자네가 고른 것</small>' : ''}</button>`).join('')}</nav></section>`;
+    <nav class="pile" aria-label="쪽지 넷">${NOTES.map(([k, n], i) => `<button type="button" data-note-go="${k}" style="--x:${NOTES[i][3][0]}px;--r:${NOTES[i][3][1]}deg;--i:${i}"><img src="img/env.webp" alt=""><b>${n}</b></button>`).join('')}</nav></section>`;
   const note = (f, p, [k, n, qs]) => { const t = f.text[k]; return `<section class="nt ${p ? 'opened still' : ''}" data-k="${k}">
     <div class="nt-env dark-sheet"><div class="cam">${p ? '' : '<video src="video/bong.mp4" poster="img/bong-shut.jpg" muted playsinline preload="none" data-hold aria-hidden="true"></video>'}</div><i class="lamp" aria-hidden="true"></i>
       <b class="name">${n}</b>
       <div class="nt-say"><p class="nm">${n}</p><h2>${t.한마디.map((x, i) => `<span style="--i:${i}">${T(x)}</span>`).join('')}</h2><p class="t-body">${T(t.말)}</p><i class="stamp seal" aria-hidden="true">老人</i></div>
       ${p ? '' : `<div class="nt-ask"><ul>${qs.map(q => `<li>${q}</li>`).join('')}</ul><button type="button" class="btn-line" data-note-open>쪽지 펴기</button></div><button type="button" class="nt-hit" tabindex="-1" aria-hidden="true" data-note-open></button>`}</div>
-    <div class="nt-body"${p ? '' : ' hidden'}>${heard(f, p, k)}${BODY[k](f, p)}</div></section>`; };
-  const last = (f, p) => `<section class="nt-last"><div class="nt-heart nt-tie dark-sheet fx"><p class="t-note">흩어 놓은 말을 하나로 꿰면</p><p class="in">${T(f.text.끝.맺음)}</p><p class="in more">${V(p, q => q.text.끝.맺음더, 60)}</p><i class="stamp seal" aria-hidden="true">老人</i></div>${page(Q('그래서 무엇을 챙기면 되나'), sum(f, p), `<button type="button" class="btn-line nt-keep" ${p ? 'data-toast="시안에서는 저장하지 않습니다."' : 'data-wall'}>${p ? '이 한 장 저장하기' : '한 장 모두 열기'}</button>`, P('여기까지가 자네 손과 난 날이 일러 준 것이네. 이 한 장은 곁에 두고, 마지막 한 줄은 따로 봉해 두었으니 떼어 보게.'), rec('field'))}` + (p ?
+    <div class="nt-body"${p ? '' : ' hidden'}>${BODY[k](f, p)}</div></section>`; };
+  // ── 간직하고, 건네고 싶은 세 줄(결정 57). 둘 다 누구에게나 열어 둔다
+  const word = (cls, head, xs, btn, say) => `<div class="nt-word ${cls} fx"><p class="t-note">${head}</p><p class="big">${xs.map(x => `<span>${T(x)}</span>`).join('')}</p><p class="by"><i class="stamp seal" aria-hidden="true">老人</i><span>손금비록</span></p><button type="button" class="btn-line" data-card="${say}">${btn}</button></div>`;
+  // ── 앞으로 무엇이 나아지나: 지금 모습 → 그때 모습 → 오늘 할 일
+  const turn = (f, p) => ['석 달 뒤', '한 해 뒤', '세 해 뒤'].map((w, i) => { const x = i ? p && p.text.끝.나아질[i - 1] : f.text.끝.나아질첫, v = (k, n) => x ? (i ? `<span class="was">${T(x[k])}</span>` : T(x[k])) : veil(n); return `<div class="nt-turn blk"><h4>${w}</h4><p class="a"><i>지금</i>${v('지금', 13)}</p><p class="z"><i>그때</i>${v('그때', 14)}</p><p class="how"><i>이렇게</i><span>${v('이렇게', 34)}</span></p></div>`; }).join('');
+  const last = (f, p) => `<section class="nt-last"><div class="nt-heart nt-tie dark-sheet fx"><p class="t-note">흩어 놓은 말을 하나로 꿰면</p><p class="in">${T(f.text.끝.맺음)}</p><p class="in more">${V(p, q => q.text.끝.맺음더, 60)}</p><i class="stamp seal" aria-hidden="true">老人</i></div>${word('nt-mine', f.name + '에게 남기는 말', f.text.끝.간직할말, '이 말 간직하기', 'mine')}${page(Q('앞으로 무엇이 나아지나'), P('사람은 한꺼번에 안 바뀌네. 하나만 바꿔도 그다음이 따라오지. 자네가 갈 길을 미리 보여 주겠네.'), turn(f, p), Q('그래서 무엇을 챙기면 되나'), sum(f, p), `<button type="button" class="btn-line nt-keep" ${p ? 'data-card="sum"' : 'data-wall'}>${p ? '이 한 장 저장하기' : '한 장 모두 열기'}</button>`, P('여기까지가 자네 손과 난 날이 일러 준 것이네. 이 한 장은 곁에 두고, 마지막 한 줄은 따로 봉해 두었으니 떼어 보게.'), rec('field'))}` + (p ?
     `<div class="bong dark-sheet" id="bong"><video class="scene" id="bong-v" src="video/bong.mp4" poster="img/bong-shut.jpg" muted playsinline preload="auto" data-hold aria-hidden="true"></video><button type="button" class="bong-hit" id="bong-hit" aria-label="봉 떼기"></button><div class="bong-ask voice"><span class="seal">老人</span><p class="t-line">봉을 떼게.</p></div>
-      <div class="bong-text" id="bong-text" aria-live="polite" hidden><p class="t-line">${p.text.당부.concat(MIND.답[mind] ? MIND.답[mind].당부 : []).map(x => `<span>${T(x)}</span>`).join('')}</p><i class="stamp seal" aria-hidden="true">老人</i></div><div class="bong-foot"><button type="button" class="btn" id="bong-open">봉 떼기</button><button type="button" class="btn-line" id="bong-save" data-toast="시안에서는 저장하지 않습니다." hidden>이 한 줄 저장하기</button></div></div>` :
+      <div class="bong-text" id="bong-text" aria-live="polite" hidden><p class="t-line">${p.text.당부.map(x => `<span>${T(x)}</span>`).join('')}</p><i class="stamp seal" aria-hidden="true">老人</i></div><div class="bong-foot"><button type="button" class="btn" id="bong-open">봉 떼기</button><button type="button" class="btn-line" id="bong-save" data-card="last" hidden>이 한 줄 저장하기</button></div></div>` :
     `<div class="bong shut dark-sheet" role="button" tabindex="0" data-wall aria-label="봉해 둔 당부 한 줄. 누르면 여는 곳으로 갑니다"><img class="scene" src="img/bong-shut.jpg" alt=""><p class="bong-text t-line" aria-hidden="true">가나 다라마.<br>바사아 자차 카타파 하가나,<br>다라마바사 아자차 카타.</p><p class="bong-foot cap">결제하면 열리고, 저장할 수 있어요</p></div>`) + '</section>';
 
   // ── 쪽지 풀기: 매듭이 풀려 빠지고, 덮개가 젖혀지고, 종이가 펴진 뒤 글이 한 줄씩 적히고 도장이 찍힌다
@@ -175,23 +183,71 @@ const Note = (() => {
   function enter(sc) { const f = $('.nt-first', sc); if (!f || f.classList.contains('in')) return; void f.offsetWidth; f.classList.add('in'); if (!reduce) Snd.fx('s-page', { gain: .3 }); }
   function draw() {
     io.forEach(o => o.disconnect()); io = []; busy = null; seen = 0; const { free: f, paid: p } = cur;
-    $('#nt-free').innerHTML = first(f) + order().map(n => note(f, null, n)).join('') + last(f, null); // 무료 화면에는 결제 뒤 글을 넘기지 않는다
-    $('#nt-paid').innerHTML = first(f) + order().map(n => note(f, p, n)).join('') + last(f, p);
+    $('#nt-free').innerHTML = first(f) + NOTES.map(n => note(f, null, n)).join('') + last(f, null); // 무료 화면에는 결제 뒤 글을 넘기지 않는다
+    $('#nt-paid').innerHTML = first(f) + NOTES.map(n => note(f, p, n)).join('') + last(f, p);
     $$('#nt-paid .nt').forEach(s => s.classList.add('written'));
     const a = $('#nt-free').closest('.scroller'), b = $('#nt-paid').closest('.scroller'); watch(b.querySelector('#nt-paid')); dwellOn(a);
     $('#cal').addEventListener('click', e => { const x = e.target.closest('button'); if (x) showMonth(+x.dataset.m); }); showMonth(f.open);
   }
+  // ── 간직하고 보내는 그림(결정 58): 화면의 글을 그대로 그림 한 장으로 그린다. 생년월일은 넣지 않는다
+  const SERIF = '"Noto Serif KR","Apple SD Gothic Neo",serif', img = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+  const pen = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.textBaseline = 'alphabetic'; return [c, g]; };
+  const put = (g, s, x, y, font, color, sp = -.045, align = 'left') => { g.font = font + ' ' + SERIF; g.fillStyle = color; g.textAlign = align; if ('letterSpacing' in g) g.letterSpacing = (parseFloat(font.match(/(\d+)px/)[1]) * sp).toFixed(1) + 'px'; g.fillText(s, x, y); };
+  const seal = (g, x, y, k = 1) => { g.save(); g.translate(x, y); g.rotate(.02); g.fillStyle = '#b5301d'; g.fillRect(-32 * k, -48 * k, 64 * k, 96 * k); put(g, '老', 0, -6 * k, `700 ${36 * k}px`, '#f3e9d6', 0, 'center'); put(g, '人', 0, 34 * k, `700 ${36 * k}px`, '#f3e9d6', 0, 'center'); g.restore(); };
+  async function drawWord(head, xs, dark) {
+    const [c, g] = pen(1080, 1350), ink = dark ? '#ece4d1' : '#1b1510', sub = dark ? 'rgba(236,228,209,.78)' : '#332a20';
+    if (dark) { g.fillStyle = '#0a0806'; g.fillRect(0, 0, 1080, 1350); const r = g.createRadialGradient(540, 0, 0, 540, 0, 950); r.addColorStop(0, 'rgba(196,116,44,.34)'); r.addColorStop(1, 'rgba(196,116,44,0)'); g.fillStyle = r; g.fillRect(0, 0, 1080, 1350); }
+    else { const i = await img('img/bong-open.jpg'); g.drawImage(i, 205, 264, 296, 370, 0, 0, 1080, 1350); }
+    put(g, head, 540, 330, '500 46px', sub, -.03, 'center'); let k = 96; g.font = `900 ${k}px ${SERIF}`; while (Math.max(...xs.map(x => g.measureText(x).width)) > 900) g.font = `900 ${--k}px ${SERIF}`;
+    xs.forEach((x, i) => put(g, x, 540, 560 + i * k * 1.56, `900 ${k}px`, ink, -.05, 'center'));
+    seal(g, 540, 1040); put(g, '손금비록', 540, 1160, '500 38px', sub, -.02, 'center'); return c;
+  }
+  const wrap = (g, s, w) => { const o = []; let l = ''; for (const x of s.split(' ')) { const t = l ? l + ' ' + x : x; if (l && g.measureText(t).width > w) { o.push(l); l = x; } else l = t; } o.push(l); return o; };
+  async function drawSum(ul, name) { // 마지막 한 장: 화면의 칸을 읽어 같은 차례로
+    const [m, mg] = pen(10, 10), rowsAll = []; let half = null;
+    for (const li of $$('li', ul)) { const w = li.classList.contains('w'), b = $('b', li), sw = $('.sw', li), ds = b.classList.contains('ds'), it = { k: $('.k', li).textContent, shut: li.classList.contains('shut'), big: b.classList.contains('g'), sw: sw && sw.style.backgroundColor, w };
+      mg.font = `700 46px ${SERIF}`; it.t = ds ? $$('.d', b).map(x => x.textContent) : wrap(mg, b.textContent, w ? 900 : 420); it.h = it.big ? 210 : it.sw ? 210 : 96 + (ds ? Math.ceil(it.t.length / 3) : it.t.length) * 66; it.ds = ds;
+      if (w) rowsAll.push([it]); else if (half) { rowsAll.push([half, it]); half = null; } else half = it; }
+    const H = rowsAll.reduce((n, r) => n + Math.max(...r.map(x => x.h)), 0), [c, g] = pen(1080, 330 + H + 190), ink = '#1b1510', red = '#a82a18';
+    g.fillStyle = '#e9dfc9'; g.fillRect(0, 0, c.width, c.height); put(g, '2027년에 챙길 것', 60, 150, '900 72px', ink, -.05); put(g, name, 60, 222, '500 40px', '#4a4034', -.03);
+    let y = 280; g.fillStyle = '#fffaf0'; g.fillRect(60, y, 960, H);
+    for (const r of rowsAll) { const h = Math.max(...r.map(x => x.h)); r.forEach((it, i) => { const x = 90 + i * 480, co = it.shut ? red : ink; put(g, it.k, x, y + 54, '500 34px', it.shut ? red : '#4a4034', -.03);
+        if (it.big) put(g, it.t.join(' '), x, y + 160, '900 96px', ink, -.03); else if (it.sw) { g.fillStyle = it.sw; g.fillRect(x, y + 76, 420, 50); g.strokeStyle = ink; g.lineWidth = 3; g.strokeRect(x, y + 76, 420, 50); put(g, it.t[0], x, y + 184, '700 46px', ink); }
+        else it.t.forEach((s, j) => it.ds ? put(g, s, x + (j % 3) * 306, y + 118 + Math.floor(j / 3) * 66, '700 42px', co, -.05) : put(g, s, x, y + 118 + j * 66, '700 46px', co)); if (i) { g.fillStyle = 'rgba(27,21,16,.28)'; g.fillRect(540, y, 3, h); } });
+      y += h; g.fillStyle = 'rgba(27,21,16,.28)'; g.fillRect(60, y - 2, 960, 3); }
+    g.strokeStyle = ink; g.lineWidth = 5; g.strokeRect(60, 280, 960, H); seal(g, 100, y + 96, .8); put(g, '손금비록', 146, y + 110, '500 38px', '#4a4034', -.02); return c;
+  }
+  let sheet = null, back = null;
+  const shut = () => { if (!sheet) return; URL.revokeObjectURL(sheet.url); sheet.remove(); sheet = null; if (back && back.isConnected) back.focus({ preventScroll: true }); };
+  async function card(btn) {
+    const kind = btn.dataset.card, w = btn.closest('.nt-word'), t = cur.free.text.끝, plain = x => { const d = document.createElement('i'); d.innerHTML = T(x); return d.textContent; }, send = kind === 'give';
+    const xs = kind === 'sum' ? [] : (kind === 'last' ? cur.paid.text.당부 : send ? t.건넬말 : t.간직할말).map(plain), head = kind === 'last' ? '노인이 남긴 당부' : w ? $('.t-note', w).textContent : '';
+    if (btn.disabled) return; const was = btn.textContent; btn.disabled = true; btn.textContent = '그리고 있습니다'; const late = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      await Promise.race([late(5000), Promise.all(['500 40px', '700 40px', '900 90px'].map(f => document.fonts.load(f + ' ' + SERIF, (xs.join('') || $('.nt-sum', btn.parentNode).textContent + '2027년에 챙길 것' + cur.free.name) + head + '손금비록老人')))]).catch(() => {});
+      const c = kind === 'sum' ? await drawSum($('.nt-sum', btn.parentNode), cur.free.name + '의 한 장') : await drawWord(head, xs, kind !== 'mine'), blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], `손금비록_${{ mine: '간직할말', give: '건네는말', sum: '한장', last: '당부' }[kind]}.png`, { type: 'image/png' });
+      shut(); back = btn; sheet = document.createElement('div'); sheet.className = 'nt-card dark-sheet'; sheet.url = URL.createObjectURL(blob); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', send ? '보낼 그림' : '간직할 그림'); sheet.tabIndex = -1;
+      const can = () => !!(navigator.canShare && navigator.canShare({ files: [file] })), touch = matchMedia('(pointer:coarse)').matches;
+      sheet.innerHTML = `<div class="pic"><img src="${sheet.url}" alt="${esc(xs.length ? head + '. ' + xs.join(' ') : '2027년에 챙길 것을 적은 한 장')}"></div><p class="t-note" role="status">${send ? '받는 사람은 이 그림만 봅니다. 내 풀이는 보이지 않습니다.' : '그림을 길게 눌러도 저장됩니다.'}</p><button type="button" class="btn" data-do="${send ? 'send' : 'save'}">${send ? '보내기' : '그림 저장하기'}</button><div class="row">${send ? '<button type="button" class="link" data-do="copy">글만 복사하기</button><button type="button" class="link" data-do="save">그림 저장하기</button>' : ''}<button type="button" class="link" data-do="shut">닫기</button></div>`;
+      const say = s => { $('.t-note', sheet).textContent = s; }, down = () => { const a = document.createElement('a'); a.href = sheet.url; a.download = file.name; document.body.append(a); a.click(); a.remove(); say('저장이 안 되면 그림을 길게 눌러 주세요.'); };
+      const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(xs.join('\n')) : Promise.reject()).then(() => say('글을 복사했습니다. 대화창에 붙여 넣으세요.'), () => say('여기서는 복사가 막혀 있습니다. 그림을 길게 눌러 주세요.'));
+      const pass = other => navigator.share({ files: [file] }).catch(e => { if (e.name !== 'AbortError' && sheet) other(); });
+      sheet.addEventListener('click', e => { const d = e.target.closest('[data-do]'), k = d ? d.dataset.do : e.target === sheet ? 'shut' : ''; if (k === 'shut') shut(); else if (k === 'copy') copy(); else if (k === 'save') can() && touch ? pass(down) : down(); else if (k === 'send') can() ? pass(copy) : copy(); });
+      sheet.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } else if (e.key === 'Tab') { const b = $$('button', sheet), i = b.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === b.length - 1) { e.preventDefault(); b[e.shiftKey ? b.length - 1 : 0].focus(); } } });
+      $('#veil').parentNode.append(sheet); sheet.focus({ preventScroll: true });
+    } finally { btn.disabled = false; btn.textContent = was; }
+  }
   document.addEventListener('click', e => {
+    const k = e.target.closest('[data-card]'); if (k) return void card(k);
     const g = e.target.closest('[data-note-go]'), o = e.target.closest('[data-note-open]');
     if (o) return open(o.closest('.nt'));
-    const j = e.target.closest('[data-note-q]'); if (j) { const q = $$('.nt-q', j.closest('.nt')).find(x => x.textContent.startsWith(j.dataset.noteQ)); return q && toTop(q, undefined, 64); }
     if (g) { const sc = g.closest('.scroller'), s = $(`.nt[data-k="${g.dataset.noteGo}"]`, sc); g.classList.add('up'); setTimeout(() => g.classList.remove('up'), 700); setTimeout(() => s.classList.contains('opened') ? toTop(s) : (toTop(s), setTimeout(() => open(s, false), reduce ? 0 : 620)), reduce ? 0 : 240); }
   });
   return { draw, enter, open, get cur() { return cur; }, people: PEOPLE,
     use(id) { const n = PEOPLE.find(x => x.free.id === id); if (!n || n === cur) return false; cur = n; line = ''; return true; },
     hour(i) { if (i === hour) return false; hour = i; return true; },
     sex(k) { if (k === sex) return false; sex = k; return true; },
-    redo() { $$('.nt-flow').forEach(x => { x.innerHTML = flow(cur.free, x.closest('#nt-paid') ? cur.paid : null); }); },
-    mind(k) { if (k === mind) return false; mind = k; return true; },
+    job(k) { if (k === job) return false; job = k; return true; },
+    redo() { for (const [c, fn] of [['.nt-flow', flow], ['.nt-old', old], ['.nt-job', work]]) $$(c).forEach(x => { x.innerHTML = fn(cur.free, x.closest('#nt-paid') ? cur.paid : null); }); }, // 결과 안에서 성별이나 하는 일을 고르면 그 대목만 다시 그린다
     line(k) { const n = { clear: '또렷', faint: '희미', none: '안 보임' }[k] || ''; if (n === line) return false; line = n; return true; } };
 })();
