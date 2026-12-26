@@ -2,14 +2,14 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const ROUTES = ['cover', 'story-1', 'story-2', 'story-3', 'story-4', 'story-5', 'shoot', 'reading', 'look', 'birth', 'enter', 'result', 'paywall', 'open', 'share'];
+  const ROUTES = ['cover', 'tale-1', 'tale-2', 'tale-3', 'tale-4', 'tale-5', 'tale-6', 'tale-7', 'story-3', 'story-5', 'shoot', 'reading', 'look', 'mind', 'birth', 'enter', 'result', 'paywall', 'open', 'share'];
   const frame = $('#frame'), veil = $('#veil'), toastEl = $('#toast');
   const res = $('.scr[data-scr="result"]'), opened = $('.scr[data-scr="open"]');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const state = { cal: 'solar', leap: false, y: '1995', m: '3', d: '15', hour: '' };
+  const state = { cal: 'solar', leap: false, y: '1995', m: '3', d: '15', hour: '', sex: '' };
   let cur = null, timer = 0, toastTimer = 0, lastW = 0, navCount = 0, keepNext = false, bought = false;
   // ── 소리 자리. 말은 화면 글과 같은 때에 나오고, 화면은 말이 남았을 때만 기다린다(꺼졌으면 원래 시간 그대로)
-  const BGM = name => /^(cover|shoot|story-\d)$/.test(name) ? 'bgm-story' : 'bgm-result'; // 손 읽기부터 풀이 끝까지 한 곡이 끊기지 않고 이어진다
+  const BGM = name => /^(cover|shoot|(story|tale)-\d)$/.test(name) ? 'bgm-story' : 'bgm-result'; // 손 읽기부터 풀이 끝까지 한 곡이 끊기지 않고 이어진다
   const LOUD = .4, READING = .3, level = name => /^(result|paywall|open|share)$/.test(name) ? READING : LOUD; // 읽는 화면에서는 작게
   const READ = [[.35, 'v-read-lamp'], [3.15, 'v-read-hand', 2.95], [3.2, 'v-palm-wide', 3], [6.85, 'v-finger-even', 6.75], [8.75, 'v-read-lines', 10], [11.45, 'v-read-money', 11.8], [15.45, 'v-read-done', 14.5], [17.85, 'v-hint-droop', 17.35]]; // [때, 말, 소리가 켜졌을 때]
   // 소리가 켜진 손 읽기의 시간표: [꺼졌을 때의 초, 켜졌을 때의 초]. 글과 금은 모두 이 자를 따라 옮겨진다. 말을 바꾸면 READ와 여기만 고친다
@@ -23,13 +23,14 @@
       if (k.a === 'hold' && n) s.setProperty('--dur', (voiced ? readAt(d + n) - readAt(d) : n).toFixed(2) + 's');
     });
   }
-  const filmVoices = () => ['v-film-found', 'v-el-spring-' + filmNow[0], 'v-film-sheep', 'v-year-' + filmNow[1], 's-seal', 's-page', 's-brush'];
+  const filmVoices = () => ['v-film-found', 'v-el-' + Note.cur.free.season + '-' + filmNow[0], 'v-film-sheep', 'v-year-' + filmNow[1], 's-seal', 's-page', 's-brush'];
   let filmNow = ['vine', 'earn'];
   function soundReady(name) { // 지금 화면과 다음 화면 것만
     const n = +(/^story-(\d)$/.exec(name) || [])[1];
-    if (name === 'cover') Snd.ready(['bgm-story', 's-page', 'v-story-1']);
+    if (name === 'cover') Snd.ready(['bgm-story', 's-page']);
     else if (!Snd.isOn()) return;
-    else if (n) Snd.ready(['bgm-story', 's-page', 'v-story-' + n, n < 5 ? 'v-story-' + (n + 1) : 'v-shoot']);
+    else if (/^tale-/.test(name)) Snd.ready(['bgm-story', 's-page', 'v-story-3']);
+    else if (n) Snd.ready(['bgm-story', 's-page', 'v-story-' + n, n < 5 ? 'v-story-5' : 'v-shoot']);
     else if (name === 'shoot') Snd.ready(['v-shoot', 'bgm-result', 's-brush', ...READ.map(r => r[1])]);
     else if (name === 'reading') Snd.ready([...READ.map(r => r[1]), 'v-look-one', 'v-look-ask']);
     else if (name === 'look') Snd.ready(['bgm-result', 'v-look-one', 'v-look-ask', 'v-look-clear', 'v-look-faint', 'v-look-none', 'v-birth-ask']);
@@ -67,6 +68,7 @@
     frame.style.height = (raw ? H * s : H) + 'px';
     frame.style.setProperty('--H', H + 'px');
     frame.style.setProperty('--s', s);
+    frame.classList.toggle('low', H < 780); // 이야기: 족자를 낮추고 옛 기록이 그림을 덜 가리게
     frame.classList.toggle('short', ih <= 690); // 넘긴 표지의 낮은 화면 규칙(높이 690 이하)
     frame.style.setProperty('--row', row + 'px');
     frame.style.setProperty('--sheet', sheet + 'px');
@@ -100,7 +102,7 @@
       if (v.dataset.end === end) return;
       v.preload = 'none'; v.removeAttribute('poster'); v.dataset.end = end; v.src = 'video/film-' + k + '.mp4';
     });
-    filmNow = [el, yr]; threads(el); $('#film-el').textContent = EL[el]; $('#film-yr').textContent = YR[yr];
+    filmNow = [el, yr]; threads(el); $('#film-sea').textContent = Note.cur.free.sea; $('#film-el').textContent = EL[el]; $('#film-yr').textContent = YR[yr];
   }
   const showPick = () => $$('.pick button').forEach(b => {
     const k = b.dataset.el || b.dataset.year;
@@ -166,7 +168,7 @@
   function filmEnd() { // 다 봤거나 눌러서 건너뛰었을 때. 여기서 잠금이 풀린다
     clearTimeout(timer); fts.forEach(clearTimeout); fts = [];
     film.classList.toggle('early', !reduce && Date.now() - filmFrom < 9000); film.classList.remove('play', 'still'); film.classList.add('off'); if (ink) ink.full(); res.classList.remove('locked'); res.classList.add('tl'); void res.offsetWidth; res.classList.add('play');
-    settle('result'); eyeDraw(); Snd.hush(); Snd.level(READING, 1.2);
+    settle('result'); Snd.hush(); Note.enter(res); Snd.level(READING, 1.2);
     fts.push(setTimeout(() => { film.hidden = true; fv.forEach(v => v.pause()); }, 720), setTimeout(() => res.classList.remove('tl', 'play'), 2600));
   }
   // 보는 중에 화면이 가려지면(알림을 누르고 다녀오는 경우 등) 글은 멈추고 영상은 넘어가 어긋난다.
@@ -185,13 +187,14 @@
     clearTimeout(timer); filmStop(); payStop(); Snd.hush(); Snd.quietFx();
     if (/^(cover|shoot|enter)$/.test(name)) payFresh(); else if (bought && /^(result|paywall)$/.test(name)) { settle('open'); name = 'open'; keepNext = true; } // 이미 연 사람에게는 유료 벽을 다시 보이지 않는다
     if (name !== 'result' && name !== 'paywall') notice('');
-    if (name === 'enter' && filmPick) filmSet(want.el, want.yr); else if (name === 'birth' || name === 'enter') filmSet('vine', 'earn');
+    if (name === 'enter' && filmPick) filmSet(want.el, want.yr); else if (name === 'birth' || name === 'enter') filmSet(...Note.cur.free.film);
     filmPick = false; if (name === 'birth') filmLoad();
     if (name === 'cover' || name === 'shoot') filmSeen = '';
     closePanel();
     if (name === 'birth') resetAsk();
-    if (name === 'reading') tell('');
+    if (name === 'reading') { tell(''); mindSet(''); }
     if (name === 'look') lookStart();
+    if (name === 'mind') mindStart();
     prev = cur;
     if (name === 'shoot') markShoot(); else via = '';
     const scrName = name === 'enter' || name === 'paywall' ? 'result' : name;
@@ -210,7 +213,7 @@
     });
 
     soundReady(name); Snd.music(BGM(name)); Snd.level(level(name));
-    if (/^story-/.test(name) && /^(cover|story-)/.test(prev || '')) Snd.fx('s-page');
+    if (/^(story|tale)-/.test(name) && /^(cover|story-|tale-)/.test(prev || '')) Snd.fx('s-page');
     if (/^(story-|shoot|birth)/.test(name)) Snd.cue(.45, line);
 
     if (name === 'birth') timer = setTimeout(() => whenQuiet(sayEmpty, .5), 3000);
@@ -228,9 +231,10 @@
     if (scrName === 'result') {
       if (name === 'enter') { res.scrollTop = 0; filmPlay(); } else if (keep && pos.has(res)) res.scrollTop = pos.get(res);
       else res.scrollTop = name === 'paywall' ? wallTop() : 0;
+      if (name !== 'enter') Note.enter(res);
     }
     if (name === 'open') {
-      opened.scrollTop = keep && pos.has(opened) ? pos.get(opened) : 0;
+      opened.scrollTop = keep && pos.has(opened) ? pos.get(opened) : 0; Note.enter(opened);
     }
     sideSnd();
     $$('.jump button').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === cur)));
@@ -242,7 +246,7 @@
   [res, opened].forEach(s => s.addEventListener('scroll', sideSnd, { passive: true }));
   function markShoot() { if (!via) return; try { history.replaceState({ from, direct: via === from }, ''); } catch (e) {} via = ''; }
   function leaveShoot() { const st = history.state || { from }; if (st.direct && navCount > 0) back(st.from); else go(st.from || 'cover'); }
-  function go(name) { if (name === 'shoot') { via = cur; if (/^(cover|story-\d)$/.test(cur)) from = cur; } navCount++; if (location.hash.slice(1) === name) show(name); else location.hash = name; }
+  function go(name) { if (name === 'shoot') { via = cur; if (/^(cover|(story|tale)-\d)$/.test(cur)) from = cur; } navCount++; if (location.hash.slice(1) === name) show(name); else location.hash = name; }
   function replace(name) { try { location.replace('#' + name); } catch (e) { location.hash = name; } }
   function settle(name) { cur = name; try { history.replaceState(null, '', '#' + name); } catch (e) {} }
   function back(fallback) { keepNext = true; if (navCount > 0) { navCount--; history.back(); } else go(fallback); }
@@ -318,7 +322,7 @@
     closePanel();
     if (k === 'again' || k === 'done') { // 이미 연 사람: 읽던 대목부터, 또는 마지막 봉 앞에서
       const s = +getComputedStyle(frame).getPropertyValue('--s') || 1; payFresh(); bought = true; go('open');
-      return setTimeout(() => { const e = k === 'done' ? $('#bong') : $$('.sub', $$('.dm', opened)[2])[1]; opened.scrollTop += (e.getBoundingClientRect().top - opened.getBoundingClientRect().top) / s - (k === 'done' ? 0 : 60); if (k === 'again') toast('읽던 곳부터 이어집니다.'); }, 60);
+      return setTimeout(() => { const e = k === 'done' ? $('#bong') : $('.nt[data-k="돈"] .nt-q', opened); opened.scrollTop += (e.getBoundingClientRect().top - opened.getBoundingClientRect().top) / s - (k === 'done' ? 0 : 60); if (k === 'again') toast('읽던 곳부터 이어집니다.'); }, 60);
     }
     payFresh(); knotLoad(); go('paywall');
     setTimeout(() => { near($('#buy')); k === 'wait' ? pay('wait', undefined, 1.6) : pay(k, k === 'ok' || k === 'late' ? ['check'] : ['win'], k === 'late' ? 1.6 : 1); }, 500);
@@ -346,14 +350,15 @@
 
   // ── 생년월일
   const birth = { y: $('#birth-y'), m: $('#birth-m'), d: $('#birth-d') };
+  const birthLabel = () => `${state.y}년 ${state.m}월 ${state.d}일생` + (state.cal === 'lunar' ? ' (음력)' : '');
   function applyState() {
     $$('[data-cal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cal === state.cal)));
+    $$('[data-sex]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sex === state.sex)));
     const leap = $('#leap'); leap.hidden = state.cal !== 'lunar'; leap.setAttribute('aria-pressed', String(state.leap));
     for (const k in birth) birth[k].value = state[k];
     $('#hour-btn').textContent = state.hour || '모르겠습니다';
     $$('.hours li').forEach(li => li.classList.toggle('on', $('button', li).dataset.hour === state.hour));
-    const label = `${state.y}년 ${state.m}월 ${state.d}일생` + (state.cal === 'lunar' ? ' (음력)' : '');
-    $$('.js-birth').forEach(e => { e.textContent = label; });
+    $$('.js-birth').forEach(e => { e.textContent = birthLabel(); });
   }
   for (const k in birth) birth[k].addEventListener('input', () => { birth[k].value = birth[k].value.replace(/\D/g, ''); });
   // 호적 줄(결정 25): 해를 다 적었을 때(네 자리가 찼을 때, 또는 네 자리인 채로 칸을 떠날 때) 노인의 말이 바뀐다
@@ -379,9 +384,11 @@
     if (!(y >= 1900 && y <= 2026 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) {
       note.textContent = '태어난 해, 달, 날을 숫자로 적어 주세요.'; note.classList.add('err'); return;
     }
+    if (!state.sex) { note.textContent = '여자인지 남자인지 골라 주세요.'; note.classList.add('err'); return; } // 큰 물길을 앞으로 셀지 뒤로 셀지 갈린다(결정 53)
     note.textContent = '생년월일은 저장하거나 공유하지 않아요.'; note.classList.remove('err');
     Object.assign(state, { y: String(y), m: String(m), d: String(d) });
     applyState(); document.activeElement.blur(); fit(true);
+    const who = state.cal === 'solar' && Note.people.find(p => p.free.birth.y === y && p.free.birth.m === m && p.free.birth.d === d); if (who) { usePerson(who.free.id); showPeople(); } // 시안: 값을 내 둔 네 사람 것만 풀이가 바뀐다
     // 같은 날로 다시 펼치면 영상 없이 결과로. 날을 고쳤거나 처음부터 다시 했으면 영상을 보인다
     const key = [y, m, d, state.cal, state.leap].join('-'), seen = filmSeen === key; filmSeen = key; go(seen ? 'result' : 'enter');
   });
@@ -392,10 +399,10 @@
     faint: { say: '옅어도 섰으면<br>있는 걸로 치네.', v: '옅게 있다', o: '옅어도 섰으면 있는 걸로 치네.' },
     none: { say: '없어도 괜찮네.<br>빈부는 가운데 금에서<br>가른다 했네.', v: '보이지 않는다', o: '가운데 금으로 보네.' }
   };
-  const look = $('#look-ask'), choices = $$('.choice');
+  const look = $('#look-ask'), choices = $$('.choice[data-line]');
   let told = '', lookT = 0, answered = false, opening = false; // answered: 답을 눌러 다음 화면으로 넘어가는 중 · opening: 첫 말 뒤에 물음이 이어질 참
-  function tell(k) {
-    told = k; choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.line === k)));
+  function tell(k, redraw) {
+    told = k; if (!redraw && Note.line(k)) drawResult(); choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.line === k)));
     $$('.eye .told').forEach(li => { li.hidden = !k; if (k) { const b = $('button', li); $('.v', b).textContent = LINE[k].v; b.dataset.o = LINE[k].o; } });
   }
   function lookSay(html, now) { look.classList.toggle('swap', !now); clearTimeout(lookT); const put = () => { look.innerHTML = '<span>' + html + '</span>'; look.classList.remove('swap'); }; if (now || reduce) put(); else lookT = setTimeout(put, 280); }
@@ -407,7 +414,14 @@
     opening = true; lookSay('하나는 자네가<br>봐 주게.', true); Snd.cue(.3, () => Snd.say('v-look-one')); timer = setTimeout(() => whenQuiet(ask, .1), 1900);
   }
   choices.forEach(b => b.addEventListener('click', () => { answered = true; opening = false; tell(b.dataset.line); lookSay(LINE[told].say); clearTimeout(timer);
-    Snd.hush(); Snd.cue(reduce ? 0 : .28, () => Snd.say('v-look-' + told)); timer = setTimeout(() => whenQuiet(() => go('birth'), .4), 2700); }));
+    Snd.hush(); Snd.cue(reduce ? 0 : .28, () => Snd.say('v-look-' + told)); timer = setTimeout(() => whenQuiet(() => go('mind'), .4), 2700); }));
+
+  // ── 요즘 돈에서 제일 마음 쓰이는 것(결정 50). 고른 답은 쪽지의 차례, 그 쪽지 첫머리의 답, 마지막 당부 한 줄만 바꾼다. 건너뛰어도 된다. 노인 목소리는 아직 없다
+  const mindAsk = $('#mind-ask'), minds = $$('.mind'), MD = window.MIND; let minded = '';
+  function mindSet(k) { minded = k; minds.forEach(b => b.setAttribute('aria-pressed', String(!!k && b.dataset.mind === k))); if (Note.mind(k === 'skip' ? '' : k)) drawResult(); }
+  function mindStart() { mindAsk.innerHTML = MD.묻는말.join('<br>'); mindAsk.classList.remove('swap'); }
+  minds.forEach(b => b.addEventListener('click', () => { mindSet(b.dataset.mind); clearTimeout(timer); mindAsk.classList.add('swap');
+    setTimeout(() => { if (cur !== 'mind') return; mindAsk.innerHTML = (minded === 'skip' ? MD.건너뛰기 : MD.답[minded]).받는말.join('<br>'); mindAsk.classList.remove('swap'); }, reduce ? 0 : 280); timer = setTimeout(() => go('birth'), 2100); }));
 
   // ── 결과 맨 위: 큰 손과 큰 한마디(그릇). 아래 줄을 누르면 그 금이 표시되고 한마디가 그 줄의 행동으로 바뀐다. 손을 누르면 다음 줄, 다 돌면 처음 한마디로
   function eyeSet(eye, i) { // i가 -1이면 처음 한마디
@@ -423,55 +437,25 @@
   }
   const eyeAt = eye => $$('.names button', eye).findIndex(x => x.getAttribute('aria-pressed') === 'true');
   const eyeLen = eye => $$('.names li:not([hidden])', eye).length;
-  function eyeDraw() { const g = $('.mk.on', res); if (!g) return; g.classList.remove('on'); void res.offsetWidth; g.classList.add('on'); } // 영상이 끝나고 결과가 보일 때 표시를 다시 긋는다
   function eyeShow(eye) { // 짚은 금이 화면 위로 넘어가 있으면 그 자리가 보일 만큼만 올린다
     const s = eye.closest('.scroller'), a = s.getBoundingClientRect(), z = a.width / s.offsetWidth || 1, top = ($('.mk.on', eye).getBoundingClientRect().top - a.top) / z - 64;
     if (top < 0) s.scrollTo({ top: Math.max(0, s.scrollTop + top), behavior: reduce ? 'auto' : 'smooth' });
   }
-  $$('.eye').forEach(eye => {
-    eyeSet(eye, -1);
+  const eyeBind = () => $$('.eye').forEach(eye => {
+    const first = +(eye.dataset.start || -1); eyeSet(eye, first);
     const pick = i => { $('.old', eye).setAttribute('aria-live', 'polite'); eyeSet(eye, i); eyeShow(eye); };
     $$('.names button', eye).forEach((b, i) => b.addEventListener('click', () => pick(i)));
-    $('.now', eye).addEventListener('click', () => { const n = eyeAt(eye) + 1; pick(n < eyeLen(eye) ? n : -1); });
+    $('.now', eye).addEventListener('click', () => { const n = eyeAt(eye) + 1; pick(n < eyeLen(eye) ? n : first); });
   });
-
-  // ── 책력: 달 고르기 (예시 한 벌: 양력 1995년 3월 15일생. 봄에 난 덩굴, 뱀의 날, 돼지띠. 달의 갈래는 풀이/재료표_2-7대목.md 의 규칙 안이 낸 값이고, 문장은 짜임을 보이는 예시다)
-  const cal = $('#cal'), calBody = $('#cal-b');
-  const when = ['', '1월 5일 ~ 2월 3일', '2월 4일 ~ 3월 5일', '3월 6일 ~ 4월 4일', '4월 5일 ~ 5월 5일', '5월 6일 ~ 6월 5일', '6월 6일 ~ 7월 6일', '7월 7일 ~ 8월 7일', '8월 8일 ~ 9월 7일', '9월 8일 ~ 10월 7일', '10월 8일 ~ 11월 7일', '11월 8일 ~ 12월 6일', '12월 7일 ~ 이듬해 1월 5일'];
-  // 달마다 네 줄 [어떤 달, 까닭, 그러니, 미룰 일]. 까닭 말고는 풀이/둘째-일곱째_초안.md 3장 그대로
-  const months = {
-    1: ['받을 돈이 들어오는 달', '꽁꽁 언 땅이 자네에게는 돈이라, 묵은 셈이 자네 쪽으로 닫히네. 자네 편이 되는 달이기도 하네', '못 받은 것이 있거든 이달에 청하게', '새로 벌이는 일은 입춘 뒤로'],
-    2: ['자네 몫을 나눠 달라는 손이 붙는 달', '자네와 같은 나무가 하나 더 들어서네. 벌인 것도 손에 잘 안 잡히네', '같이 하는 일은 몫부터 정하게', '같이 하자는 돈 얘기'],
-    3: ['마음은 가볍고 돈은 먼 달', '봄 나무에 봄비가 드니 몸은 가볍네. 다만 잡은 줄 알았던 것이 빠져나가는 달일세', '약속은 글로 받아 두게', '말만 믿고 움직이는 것'],
-    4: ['꼬박 드는 돈이 보이는 달', '땅에 자네 돈인 젖은 흙이 드네. 다만 하늘에 큰 나무가 서서, 드는 만큼 나눌 손도 붙네', '꼬박 드는 것부터 챙기게', '큰 쪽에 얹혀 가는 일'],
-    5: ['할 일도 쓸 일도 곱이 되는 달', '자네가 난 날과 이름이 똑같은 달이라, 자네가 둘이 되는 셈일세', '같이 내는 돈은 몫부터 갈라 두게', '자리를 옮기는 일'],
-    6: ['손이 가장 바쁜 달', '불에 불이 겹치는 달일세. 나무인 자네가 이달에 피운 것이 칠월과 팔월에 값을 받네', '번 것에서 한몫을 먼저 떼어 두게', '값부터 따지는 것'],
-    7: ['벌여 놓은 것이 값을 받는 달', '양의 해에 양의 달이 겹치네. 봄부터 피워 온 것이 열매로 내려앉네', '들어온 것에서 하나만 쓰고 나머지는 재우게', '덜 익은 것까지 거두는 일'],
-    8: ['한 해 가운데 가장 큰 돈이 움직이는 달', '자네에게 돈인 흙이 하늘에 훤히 드러나고, 막힌 데도 뚫리네', '이달에 온 말은 사흘을 두고 보게', '그 자리에서 답하는 것'],
-    9: ['큰돈이 한 번에 들고 나는 달', '흙이 한 번 더 하늘에 뜨고, 자네 편이 되는 달일세. 팔월에 온 것이 이달까지 이어지네', '들어온 것을 셋으로 가르게', '통째로 굴리는 것'],
-    10: ['맡은 것을 마무리하는 달', '마른 흙이 들어 돈은 남았네. 다만 맡은 일이 무거워지는 달이라, 벌이는 달은 아닐세', '맡은 돈의 셈은 글로 남겨 두게', '셈이 덜 끝난 채 돈을 더 넣는 일'],
-    11: ['돈이 뭉텅이로 나가기 쉬운 달', '자네가 난 날과 정면으로 부딪치는 달이라, 앉은 자리가 한 번 뒤집히네', '큰돈 쓸 일은 한 달 미루게', '도장 찍는 일'],
-    12: ['돈은 조용하고 사람이 드는 달', '나무에 겨울 물이 드니 쉬는 때일세. 이달에 만난 사람이 이듬해 문을 여네', '막힌 셈이 있거든 이달에 묻게', '해 넘기기 전의 큰 결정']
-  };
-  const showMonth = m => {
-    const b = cal.querySelector('[data-m="' + m + '"]'), d = months[m];
-    for (const x of cal.children) x.setAttribute('aria-pressed', String(x === b));
-    $('#cal-n').innerHTML = m + '<small>월</small>';
-    $('#cal-t').textContent = b.classList.contains('good') ? '좋은 달' : b.classList.contains('care') ? '조심할 달' : '고른 달';
-    $('#cal-w').textContent = when[m];
-    calBody.innerHTML = ['어떤 달', '까닭', '그러니', '미룰 일'].map((k, i) => '<li' + (i === 2 ? ' class="do"' : '') + '><span class="k">' + k + '</span><span class="v">' + d[i] + '</span></li>').join('');
-  };
-  cal.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showMonth(b.dataset.m); });
-  showMonth('1');
 
   // ── 내년/올해: 한국 시각으로 2027년 1월 1일부터 「올해」로 바뀐다
   if (new Date(Date.now() + 9 * 36e5).getUTCFullYear() >= 2027) $$('[data-yr]').forEach(e => { e.textContent = e.dataset.yr; });
 
   // ── 당부 한 줄: 봉을 떼면 종이가 펴지고, 글이 한 줄씩 적히고, 도장이 찍힌다. 한 번 뗀 봉은 다시 붙지 않는다
-  const bong = $('#bong'), bongV = $('#bong-v'), PAPER = 5.0; // PAPER: 영상에서 빈 종이가 다 펴지는 때(초)
+  let bong, bongV; const PAPER = 5.0; // PAPER: 영상에서 빈 종이가 다 펴지는 때(초)
   let bongT = 0;
   function bongDone() {
-    if (reduce) Snd.fx('s-seal'); else { [0, 1.45, 2.9].forEach(t => Snd.cue(t, () => Snd.fx('s-brush', { dur: .9 }))); Snd.cue(4.5, () => Snd.fx('s-seal')); } // 한 줄씩 적히는 때, 도장이 닿는 때
+    if (reduce) Snd.fx('s-seal'); else { const n = $$('#bong-text .t-line > span').length; Array.from({ length: n }, (_, i) => i * 1.45).forEach(t => Snd.cue(t, () => Snd.fx('s-brush', { dur: .9 }))); Snd.cue(n * 1.45 + .15, () => Snd.fx('s-seal')); } // 한 줄씩 적히는 때, 도장이 닿는 때
     bong.classList.add('written'); $('#bong-text').hidden = false; $('#bong-save').hidden = false; $('#bong-open').hidden = true;
   }
   function bongOpen() {
@@ -486,9 +470,17 @@
     bongV.play().catch(() => { bong.classList.add('still'); write(); });
     setTimeout(write, 12000); // 영상이 멈춰도 글은 나온다
   }
-  $('#bong-hit').addEventListener('click', bongOpen); $('#bong-open').addEventListener('click', bongOpen);
-  // 이 대목에 닿으면 등불이 켜지듯 장면이 밝아지고 노인이 말한다
-  new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) bong.classList.add('near'); }), { root: opened, threshold: .45 }).observe(bong);
+  function bongBind() {
+    bong = $('#bong'); bongV = $('#bong-v'); $('#bong-hit').addEventListener('click', bongOpen); $('#bong-open').addEventListener('click', bongOpen);
+    // 이 대목에 닿으면 등불이 켜지듯 장면이 밝아지고 노인이 말한다
+    new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) x.target.classList.add('near'); }), { root: opened, threshold: .45 }).observe(bong);
+  }
+  // ── 결과 본문을 사람 한 벌로 다시 그린다(처음 한 번, 사람이 바뀔 때, 재물선 답이 바뀔 때)
+  function drawResult() { Note.draw(); eyeBind(); bongBind(); if (told) tell(told, true); $$('.js-birth').forEach(e => { e.textContent = birthLabel(); }); pos.delete(res); pos.delete(opened); }
+  function usePerson(id) { if (!Note.use(id)) return false; const b = Note.cur.free.birth; Object.assign(state, { cal: 'solar', leap: false, y: String(b.y), m: String(b.m), d: String(b.d) }); drawResult(); applyState(); filmSeen = ''; return true; }
+  const peopleBox = $('#people'), showPeople = () => { peopleBox.innerHTML = Note.people.map(({ free: f }) => `<button type="button" data-person="${f.id}" aria-pressed="${f.id === Note.cur.free.id}">${f.birth.y}년 ${f.birth.m}월 ${f.birth.d}일, ${f.name}</button>`).join(''); };
+  peopleBox.addEventListener('click', e => { const b = e.target.closest('[data-person]'); if (!b) return; usePerson(b.dataset.person); showPeople(); payFresh(); closePanel(); go('enter'); });
+  drawResult(); showPeople();
 
   // ── 소리 켜고 끄기: 표지의 두 단추를 누를 때 켜진다. 한 번 끈 사람은 스스로 켤 때까지 꺼진 채로 둔다
   $$('.openings [data-go]').forEach(b => b.addEventListener('click', () => { if (!Snd.isOff()) Snd.start(); }));
@@ -508,14 +500,17 @@
     let b;
     if ((b = t.closest('[data-close]'))) return closePanel();
     if (t === veil) return closePanel();
-    if ((b = t.closest('[data-hour]'))) { state.hour = b.dataset.hour; applyState(); return closePanel(); }
+    if ((b = t.closest('[data-hour]'))) { state.hour = b.dataset.hour; applyState(); if (Note.hour($$('.hours li').indexOf(b.parentNode) - 1)) drawResult(); return closePanel(); }
     if ((b = t.closest('[data-modal]'))) return openPanel(b.dataset.modal, b);
     if ((b = t.closest('[data-go]'))) { if (b.closest('.jump')) payFresh(); return go(b.dataset.go); }
     if ((b = t.closest('[data-back]'))) {
       const to = b.dataset.back;
       if (to === 'from') return leaveShoot();
-      return (to === 'look' || to === 'shoot') && prev !== to ? go(to) : back(to); // 온 곳이 거기가 아니면 되돌아가지 않고 그 화면을 연다
+      return (to === 'mind' || to === 'look' || to === 'shoot') && prev !== to ? go(to) : back(to); // 온 곳이 거기가 아니면 되돌아가지 않고 그 화면을 연다
     }
+    if ((b = t.closest('[data-sex]'))) { // 생년월일 화면에서 고르거나, 건너온 사람은 결과 안에서 고른다. 결과 안에서 고르면 보던 자리를 지킨다
+      const sec = b.closest('.nt'); state.sex = b.dataset.sex; if (Note.sex(state.sex)) { const sc = sec && sec.closest('.scroller'), top = sc && sc.scrollTop; if (sec) Note.redo(sec); else drawResult(); if (sc) sc.scrollTop = top; } applyState();
+      const n = $('#birth-note'); if (n.classList.contains('err')) { n.textContent = '생년월일은 저장하거나 공유하지 않아요.'; n.classList.remove('err'); } return; }
     if ((b = t.closest('[data-cal]'))) { state.cal = b.dataset.cal; if (state.cal !== 'lunar') state.leap = false; return applyState(); }
     if (t.closest('#leap')) { state.leap = !state.leap; return applyState(); }
     if (t.closest('#pick-btn')) return $('#pick').click();
@@ -532,7 +527,7 @@
       return;
     }
     // 이야기는 화면 어디를 눌러도 넘어간다
-    if ((b = t.closest('.s-story')) && !t.closest('button')) return go(b.dataset.next);
+    if ((b = t.closest('.s-story, .s-tale')) && !t.closest('button')) return go(b.dataset.next);
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closePanel();
@@ -549,6 +544,7 @@
   if (hot && hot.snapshot) hot.snapshot(() => state);
   function start(saved) {
     for (const k in state) if (saved && typeof saved[k] === typeof state[k]) state[k] = saved[k];
+    if (state.sex && Note.sex(state.sex)) drawResult();
     applyState(); fit(true); show(location.hash.slice(1) || 'cover');
   }
   if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});

@@ -12,8 +12,8 @@
   /* 주홍: 실·인장·점은 --juhong, 단추 바탕은 --juhong-btn(흰 글자 6.5:1), 한지 위 글자는 --juhong-text(7.0:1) */
   --juhong:#b5301d; --juhong-btn:#a82a18; --juhong-text:#8a1f10; --juhong-dark:#f08066;
   /* 서체 */
-  --buri:"MaruBuri","Noto Serif KR","Apple SD Gothic Neo",serif;      /* 한글 제목·대사·본문 */
-  --myeongjo:"Noto Serif KR","MaruBuri",serif;                        /* 한자·큰 숫자 */
+  --buri:"Noto Serif KR","Apple SD Gothic Neo",serif;      /* 한글 제목·대사·본문 */
+  --myeongjo:"Noto Serif KR",serif;                        /* 한자·큰 숫자 */
   --gothic:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif; /* 조작 안내·고지 */
   /* 여백: 4의 배수, 좌우 24 */
   --side:24px;
