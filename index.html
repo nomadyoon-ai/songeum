@@ -166,7 +166,6 @@
             <p class="cap t-line" data-a="hold" style="--d:3.1s;--dur:3.2s" data-v="cap2">손부터 보세. 손바닥이 넓구먼.</p>
             <p class="cap t-line" data-a="hold" style="--d:6.6s;--dur:1.9s" data-v="cap3">손가락은 손바닥과 길이가 맞네.</p>
             <p class="cap t-line" data-a="hold" style="--d:8.7s;--dur:2.5s" data-late>이제 금을 보세.</p>
-            <p class="cap t-line" data-a="hold" style="--d:11.4s;--dur:3.6s" data-late>돈은 이 금에서 먼저 보네.</p>
             <p class="cap t-line" data-a="hold" style="--d:15.4s;--dur:2.3s" data-late data-v="cap6">됐네. 볼 것은 다 보았어.</p>
             <p class="cap t-line" data-a="fade" style="--d:17.8s" data-late data-v="cap7">가운데 금이 휘었으니<br>셈보다 마음이<br>먼저 가는 손이군.</p>
           </div>
@@ -244,9 +243,11 @@
     <div id="nt-free"></div>
   <div class="wall dark-sheet" id="wall">
     <div class="hero"><img src="img/ink-06.webp" alt="붉은 매듭을 내미는 노인">
-      <div class="voice"><span class="seal">老人</span><p class="t-line">여기서부터는<br>매듭을 풀어야 보이네.</p></div></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">막힌 데는 보았으니,<br>여는 법은<br>이 매듭 안에 있네.</p></div></div>
     <h3 class="small">결제하면 열리는 것</h3>
     <ul class="hidden-list">
+      <li>막힌 내 돈길을 여는 법 셋</li>
+      <li>내 돈길은 언제 더 막히나</li>
       <li>나이 들어 드는 물길은 어떤가</li>
       <li>하던 일은 말년까지 이어지나</li>
       <li>늦복은 어느 길로 드나</li>
@@ -255,7 +256,6 @@
       <li>돈 드는 해가 또 언제 오나</li>
       <li><span data-yr="올해">내년</span> 내 일은 어떻게 흐르나</li>
       <li>가장 큰 돈은 어느 달에 움직이나</li>
-      <li>벌어도 안 남던 까닭과 막는 법</li>
       <li>막히던 내가 풀릴 때는 어떤 모습인가</li>
       <li>누가 나를 일으켜 주나</li>
       <li>누구와 있으면 지치나</li>
@@ -289,7 +289,7 @@
   <div class="top" data-a="fade" style="--d:0s"><span class="mark">손금비록</span><button type="button" data-go="share">카드 보내기</button><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button></div>
     <div id="nt-paid"></div>
   <div class="ending dark-sheet">
-    <div class="voice"><span class="seal">老人</span><p class="t-line">비록은 여기까지네.<br>잘 쓰고 잘 지키게.</p></div>
+    <div class="voice"><span class="seal">老人</span><p class="t-line">여는 법은 다 적었네.<br>이제 자네가<br>걸을 차례일세.</p></div>
     <div class="sign"><span>丁未年 · <span class="js-birth">1995년 3월 15일생</span></span><span class="seals"><span class="seal">丁未</span></span></div>
     <div class="tail">
       <button type="button" class="btn-line" data-go="share">친구에게 내 손금 카드 보내기</button>
@@ -314,7 +314,7 @@
 </section>
 
 <!-- ═══ 올라오는 장 ═══ -->
-<div class="pay" id="pay" hidden><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button><div class="dim"></div><canvas id="knot" aria-hidden="true"></canvas><p class="win" aria-hidden="true">결제사 결제창이 열리는 자리</p><div class="txt" role="status"><p id="pay-a"></p><p class="small" id="pay-b"></p></div></div>
+<div class="pay" id="pay" hidden><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button><div class="dim"></div><div class="cam"><video id="knot" src="video/bong.mp4" poster="img/bong-shut.jpg" muted playsinline preload="none" data-hold aria-hidden="true"></video></div><p class="win" aria-hidden="true">결제사 결제창이 열리는 자리</p><div class="txt" role="status"><p id="pay-a"></p><p class="small" id="pay-b"></p></div></div>
 <div class="veil" id="veil" hidden>
   <div class="panel paper-sheet" role="dialog" aria-modal="true" data-panel="hours" aria-label="난 때 고르기" hidden>
     <div class="hours">

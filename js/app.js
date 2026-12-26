@@ -11,7 +11,7 @@
   // ── 소리 자리. 말은 화면 글과 같은 때에 나오고, 화면은 말이 남았을 때만 기다린다(꺼졌으면 원래 시간 그대로)
   const BGM = name => /^(cover|shoot|(story|tale)-\d)$/.test(name) ? 'bgm-story' : 'bgm-result'; // 손 읽기부터 풀이 끝까지 한 곡이 끊기지 않고 이어진다
   const LOUD = .4, READING = .3, level = name => /^(result|paywall|open|share)$/.test(name) ? READING : LOUD; // 읽는 화면에서는 작게
-  const READ = [[.35, 'v-read-lamp'], [3.15, 'v-read-hand', 2.95], [3.2, 'v-palm-wide', 3], [6.85, 'v-finger-even', 6.75], [8.75, 'v-read-lines', 10], [11.45, 'v-read-money', 11.8], [15.45, 'v-read-done', 14.5], [17.85, 'v-hint-droop', 17.35]]; // [때, 말, 소리가 켜졌을 때]
+  const READ = [[.35, 'v-read-lamp'], [3.15, 'v-read-hand', 2.95], [3.2, 'v-palm-wide', 3], [6.85, 'v-finger-even', 6.75], [8.75, 'v-read-lines', 10], [15.45, 'v-read-done', 14.5], [17.85, 'v-hint-droop', 17.35]]; // [때, 말, 소리가 켜졌을 때]
   // 소리가 켜진 손 읽기의 시간표: [꺼졌을 때의 초, 켜졌을 때의 초]. 글과 금은 모두 이 자를 따라 옮겨진다. 말을 바꾸면 READ와 여기만 고친다
   const READ_AT = [[0, 0], [.3, .3], [2.6, 2.85], [3.1, 2.9], [6.3, 6.65], [6.6, 6.7], [8.5, 9.9], [8.7, 9.95], [11.2, 11.7], [11.4, 11.75], [15, 14.4], [15.4, 14.45], [17.7, 17.25], [17.8, 17.3], [21, 21.9]];
   const readAt = s => { const k = Math.max(1, READ_AT.findIndex(p => p[0] >= s)), [a, b] = READ_AT[k - 1], [c, d] = READ_AT[k]; return b + (s - a) * (d - b) / (c - a); };
@@ -262,35 +262,26 @@
 
   // ── 결제 앞뒤. 시안이라 돈은 오가지 않고, 겪게 될 화면만 차례로 보인다
   // 결제창으로 감(go) → 결제창(win) → 확인(check) → 열림 · 취소 · 실패 · 확인이 늦음
-  const payBox = $('#pay'), knot = $('#knot'), knotImg = new Image(), KW = 620, KH = 560, KCOL = 7, KN = 28; // 끈 그림 한 장: 가로 7칸, 모두 28칸
+  const payBox = $('#pay'), knot = $('#knot'), KNOT = 1.8, WIDE = 4.5; // 쪽지와 똑같은 봉투 영상을 같은 자리에서 튼다. KNOT: 빠르기, WIDE: 영상에서 종이가 다 펴지는 때(초)
   const SAY = {
     go: ['결제창으로 갑니다.', '읽던 자리는 그대로 두겠습니다.', 1500], win: ['', '', 1500],
     check: ['결제를 확인하고 있습니다.', '화면을 닫지 말고 잠시만 기다려 주세요.', 1600],
   };
   const NOTE = { cancel: ['결제하지 않고 돌아왔습니다.', '', ''], fail: ['결제가 되지 않았습니다.', '돈은 빠져나가지 않았습니다.', '결제사가 알려 준 까닭이 들어갈 자리'] };
-  let pts = [], knotRaf = 0, untying = false;
+  let pts = [], untying = false;
   const later = (ms, fn) => pts.push(setTimeout(fn, ms));
-  function payStop() { if (untying === 'now') return; pts.forEach(clearTimeout); pts = []; cancelAnimationFrame(knotRaf); payBox.hidden = true; payBox.className = 'pay'; untying = false; $$('.was.hide', opened).forEach(e => { e.classList.remove('hide', 'first'); e.removeAttribute('style'); }); }
+  function payStop() { if (untying === 'now') return; pts.forEach(clearTimeout); pts = []; knot.pause(); payBox.hidden = true; payBox.className = 'pay'; untying = false; $$('.was.hide', opened).forEach(e => { e.classList.remove('hide', 'first'); e.removeAttribute('style'); }); }
   function payFresh() { bought = false; notice(''); $('#late').hidden = true; $('#buy').hidden = false; }
   function notice(k) { const n = NOTE[k]; $('#notice').hidden = !n; if (n) { $('#notice-a').textContent = n[0]; $('#notice-b').textContent = n[1]; $('#notice-c').textContent = n[2]; } $('#pay-label').textContent = k === 'fail' ? '다시 결제하기' : '가린 곳 모두 열기'; }
   function near(el) { // 알릴 것이 화면 밖이면 보일 만큼만 옮긴다. 보이면 읽던 자리 그대로
     const s = +getComputedStyle(frame).getPropertyValue('--s') || 1, r = el.getBoundingClientRect(), v = res.getBoundingClientRect(), over = (r.bottom - v.bottom) / s + 20, up = (r.top - v.top) / s - 20;
     if (over > 0) res.scrollTop += Math.min(over, up); else if (up < 0) res.scrollTop += up;
   }
-  function knotDraw(f) { // 끈은 화면 위아래 끝까지 이어진다: 그림의 맨 윗줄과 맨 아랫줄을 늘여 잇는다
-    const w = payBox.clientWidth, h = payBox.clientHeight, q = Math.min(3, (devicePixelRatio || 1) * 1.1), c = knot.getContext('2d');
-    if (knot.width !== Math.round(w * q)) { knot.width = Math.round(w * q); knot.height = Math.round(h * q); }
-    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h); if (!knotImg.naturalWidth || f >= KN) return;
-    const W = w * 1.22, H = W * KH / KW, x = (w - W) / 2, y = h * .37 - H * .4, X = f % KCOL * KW, Y = Math.floor(f / KCOL) * KH;
-    if (y > 0) c.drawImage(knotImg, X, Y + 1, KW, 1, x, 0, W, y + 1);
-    c.drawImage(knotImg, X, Y + 1, KW, KH - 2, x, y, W, H);
-    if (y + H < h) c.drawImage(knotImg, X, Y + KH - 2, KW, 1, x, y + H - 1, W, h - y - H + 1);
-  }
-  const knotLoad = () => { if (!knotImg.src) { knotImg.src = 'img/knot.webp'; knotImg.decode && knotImg.decode().catch(() => {}); } };
+  const knotLoad = () => { if (knot.preload === 'none') { knot.preload = 'auto'; knot.load(); } };
   function pay(end, steps = ['go', 'win', 'check'], slow = 1) {
     if (!payBox.hidden) return;
     knotLoad(); notice(''); payStop(); payBox.hidden = false; side.hidden = true; const top = res.scrollTop; let t = 0;
-    knotDraw(0); if (!knotImg.complete) knotImg.addEventListener('load', () => { if (!payBox.hidden && !untying) knotDraw(0); }, { once: true });
+    if (knot.currentTime) knot.currentTime = 0;
     steps.forEach(k => { later(t, () => { payBox.className = 'pay in ' + k; $('#pay-a').textContent = SAY[k][0]; $('#pay-b').textContent = SAY[k][1]; }); t += SAY[k][2] * slow; });
     later(t, () => {
       if (end === 'ok') return payOpen();
@@ -300,7 +291,7 @@
       else toast('시안: 확인하는 화면까지 보여 드렸습니다.');
     });
   }
-  // 열리는 장면(3.7초): 매듭이 풀려 양옆으로 빠지고, 빛이 위에서 내려오며 흐린 자리가 차례로 걷힌다. 첫 답이 가장 천천히
+  // 열리는 장면(4.4초): 봉투의 매듭이 풀리고 종이가 펴지면, 그 종이가 결과 종이로 바뀌며 흐린 자리가 차례로 걷힌다. 첫 답이 가장 천천히
   function payOpen() {
     const s = +getComputedStyle(frame).getPropertyValue('--s') || 1;
     untying = 'now'; settle('open'); payFresh(); bought = true; show('open'); side.hidden = true;
@@ -309,11 +300,10 @@
     if (reduce) { untying = false; payStop(); sideSnd(); return toast('결제됐습니다.'); }
     untying = true; pts.forEach(clearTimeout); pts = [];
     $('#pay-a').textContent = '결제됐습니다.'; $('#pay-b').textContent = ''; Snd.fx('s-knot');
-    all.forEach((e, i) => { const at = y(e); if (at > H || at < -200) return; e.classList.add('hide'); e.classList.toggle('first', !i); e.style.setProperty('--w', (i ? 1.75 + .95 * at / H : 1.95).toFixed(2) + 's'); });
-    payBox.className = 'pay in open'; const t0 = performance.now();
-    const KEY = [[.15, 0], [.45, 3], [.8, 9], [1.95, 27.9]]; // [초, 칸]: 매듭이 조금 버티다 풀린다
-    const step = () => { const u = (performance.now() - t0) / 1000; let f = 0; if (u >= 1.95) f = KN; else for (let i = 1; i < KEY.length; i++) if (u >= KEY[i - 1][0]) { const [a, m] = KEY[i - 1], [b, n] = KEY[i]; f = Math.floor(m + (n - m) * Math.min(1, (u - a) / (b - a))); } knotDraw(f); if (f < KN) knotRaf = requestAnimationFrame(step); };
-    step(); later(3700, payEnd);
+    all.forEach((e, i) => { const at = y(e); if (at > H || at < -200) return; e.classList.add('hide'); e.classList.toggle('first', !i); e.style.setProperty('--w', (i ? 2.85 + .75 * at / H : 2.95).toFixed(2) + 's'); });
+    payBox.className = 'pay in open'; knot.playbackRate = KNOT; later(WIDE / KNOT * 1000 - 900, () => Snd.fx('s-page', { gain: .3 }));
+    const p = knot.play(); if (p) p.catch(() => {}); // 못 돌아도 봉투가 걷히며 그대로 열린다
+    later(4400, payEnd);
     payBox.dataset.at = Date.now();
   }
   function payEnd() { payStop(); sideSnd(); }
@@ -395,15 +385,15 @@
 
   // ── 재물선 묻기: 사진에서 읽은 것이 아니라 그 사람이 일러준 것. 풀이의 갈래는 바꾸지 않고 결과의 한 줄로만 적힌다
   const LINE = {
-    clear: { say: '돈 돌아가는 눈치가<br>밝은 손이라 하지.', v: '또렷하다', o: '돈 돌아가는 눈치가 밝은 손이라 하지.' },
-    faint: { say: '옅어도 섰으면<br>있는 걸로 치네.', v: '옅게 있다', o: '옅어도 섰으면 있는 걸로 치네.' },
-    none: { say: '없어도 괜찮네.<br>빈부는 가운데 금에서<br>가른다 했네.', v: '보이지 않는다', o: '가운데 금으로 보네.' }
+    clear: { say: '길은 나 있군.<br>막는 것은<br>다른 데 있네.', v: '또렷하다', o: '돈길은 나 있네. 막는 것은 다른 데 있지.' },
+    faint: { say: '길이 가다<br>끊기는군.<br>어디서 막혔나 보세.', v: '옅게 있다', o: '돈길이 가다 흐려지지. 길목이 막힌 게야.' },
+    none: { say: '없는 게 아니라<br>묻힌 걸세.<br>어디서 막혔나 보세.', v: '보이지 않는다', o: '없는 게 아니라 묻혔네. 길목이 막힌 게야.' }
   };
   const look = $('#look-ask'), choices = $$('.choice[data-line]');
   let told = '', lookT = 0, answered = false, opening = false; // answered: 답을 눌러 다음 화면으로 넘어가는 중 · opening: 첫 말 뒤에 물음이 이어질 참
   function tell(k, redraw) {
     told = k; if (!redraw && Note.line(k)) drawResult(); choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.line === k)));
-    $$('.eye .told').forEach(li => { li.hidden = !k; if (k) { const b = $('button', li); $('.v', b).textContent = LINE[k].v; b.dataset.o = LINE[k].o; } });
+    $$('.eye .told').forEach(li => { li.hidden = !k; if (k) { const b = $('button', li); $('.v', b).textContent = LINE[k].v; b.dataset.o = LINE[k].o; $('.w', b).textContent = '자네가 그리 일러 주었지. ' + LINE[k].o; } });
   }
   function lookSay(html, now) { look.classList.toggle('swap', !now); clearTimeout(lookT); const put = () => { look.innerHTML = '<span>' + html + '</span>'; look.classList.remove('swap'); }; if (now || reduce) put(); else lookT = setTimeout(put, 280); }
   function lookStart() {
@@ -414,7 +404,7 @@
     opening = true; lookSay('하나는 자네가<br>봐 주게.', true); Snd.cue(.3, () => Snd.say('v-look-one')); timer = setTimeout(() => whenQuiet(ask, .1), 1900);
   }
   choices.forEach(b => b.addEventListener('click', () => { answered = true; opening = false; tell(b.dataset.line); lookSay(LINE[told].say); clearTimeout(timer);
-    Snd.hush(); Snd.cue(reduce ? 0 : .28, () => Snd.say('v-look-' + told)); timer = setTimeout(() => whenQuiet(() => go('birth'), .4), 2700); }));
+    Snd.hush(); Snd.cue(reduce ? 0 : .28, () => Snd.say('v-look-' + told)); timer = setTimeout(() => whenQuiet(() => go('birth'), .4), 3400); }));
 
   // ── 결과 맨 위: 큰 손과 큰 한마디(그릇). 아래 줄을 누르면 그 금이 표시되고 한마디가 그 줄의 행동으로 바뀐다. 손을 누르면 다음 줄, 다 돌면 처음 한마디로
   function eyeSet(eye, i) { // i가 -1이면 처음 한마디
@@ -425,7 +415,7 @@
     eye.classList.toggle('size', i === 6);
     k.hidden = !b; if (!b) { [v.innerHTML, o.textContent] = eye.first; return; }
     const say = $('.v', b).textContent;
-    k.textContent = $('.k', b).textContent; o.textContent = b.dataset.o || $('.m', b).textContent;
+    k.textContent = b.dataset.by || $('.k', b).textContent; o.textContent = b.dataset.o || ''; // 「생명선이 넓게 감싸니, 먼저 다가가 챙기는 사람이군.」처럼 금과 사람을 한마디로 잇는다
     v.textContent = say; if (/ 사람$/.test(say)) v.innerHTML = say.replace(/ 사람$/, '<br>사람이군.');
   }
   const eyeAt = eye => $$('.names button', eye).findIndex(x => x.getAttribute('aria-pressed') === 'true');
@@ -437,7 +427,7 @@
   const eyeBind = () => $$('.eye').forEach(eye => {
     const first = +(eye.dataset.start || -1); eyeSet(eye, first);
     const pick = i => { $('.old', eye).setAttribute('aria-live', 'polite'); eyeSet(eye, i); eyeShow(eye); };
-    $$('.names button', eye).forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    $$('.names button', eye).forEach((b, i) => b.addEventListener('click', () => { eyeSet(eye, i); Note.peek(eye, i); })); // 누른 줄 아래에서 펴진다. 화면은 움직이지 않는다
     $('.now', eye).addEventListener('click', () => { const n = eyeAt(eye) + 1; pick(n < eyeLen(eye) ? n : first); });
   });
 
