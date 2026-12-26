@@ -1,20 +1,19 @@
-/* 이야기 여덟 화면(결정 51). 손 그림 화면은 화면 전체가 책장, 사진 화면은 위를 채우고 아래에 글. 아래 덩어리는 바닥 기준이라 화면 높이가 달라도 자리가 같다 */
+/* 이야기 아홉 화면(결정 51). 손 그림 화면은 화면 전체가 책장, 사진 화면은 위를 채우고 아래에 글. 아래 덩어리는 바닥 기준이라 화면 높이가 달라도 자리가 같다 */
 .s-tale{cursor:pointer;overflow:hidden;background:#0b0a08;color:#f3ebdb;text-align:center;font:600 18px/29px var(--buri);letter-spacing:-.04em;word-spacing:-.05em;isolation:isolate}
 .s-tale.tl-pg{background:#d5c6a8;color:#1d1813}
 .s-tale .tl-paper{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .s-tale .tl-hands{position:absolute;left:0;top:0;width:100%;height:calc(var(--H) - 266px);object-fit:contain;mix-blend-mode:multiply}
 .s-tale.tl-pg:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 38%,rgba(255,240,205,.16),rgba(80,48,18,0) 60%,rgba(48,28,10,.42));pointer-events:none}
-.s-tale .ph{position:absolute;left:0;top:0;width:100%;height:calc(var(--H) - var(--lo));object-fit:cover;object-position:var(--x,50%) var(--y,50%);transform-origin:50% 100%}
+.s-tale .ph{position:absolute;left:0;top:0;width:100%;height:calc(var(--H) - var(--lo));object-fit:cover;object-position:var(--x,50%) var(--y,50%);}
 .s-tale .sh{position:absolute;left:-4px;right:-4px;top:0;height:calc(var(--H) - var(--lo) + 2px);background:linear-gradient(rgba(11,10,8,.55),rgba(11,10,8,0) 100px),linear-gradient(to top,#0b0a08 1%,rgba(11,10,8,.9) 12%,rgba(11,10,8,0) 42%)}
 .s-tale .t{position:absolute;left:24px;right:24px;bottom:var(--b);z-index:2}
 .s-tale .t p + p{margin-top:12px}
-.s-tale .b{font-size:26px;line-height:37px;font-weight:700;letter-spacing:-.06em}
 .s-tale .src{font:400 14px/20px var(--gothic);letter-spacing:-.035em;word-spacing:0;color:#b9b09d}
 .s-tale .yr{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;font:700 30px/44px var(--buri);letter-spacing:-.04em}
 .s-tale .yr i{display:grid;place-items:center;width:25px;height:44px;background:var(--juhong);color:#fff0e2;font:700 16px/18px var(--myeongjo);letter-spacing:0;border-radius:1.5px;transform:rotate(-2deg)}
 .s-tale .yr span{font-size:21px}
 .s-tale .jokja{left:26px;right:26px;top:auto;bottom:78px;height:120px;padding:14px 16px 8px;z-index:2}
-.s-tale .jokja p{font:700 23px/35px var(--buri);letter-spacing:-.055em;color:#1b1814}
+.s-tale .jokja p{font:600 18px/29px var(--buri);letter-spacing:-.04em;color:#1b1814}
 .s-tale .leafin{position:absolute;left:120px;right:24px;top:calc(196px + (var(--H) - 844px) * .2);z-index:2;color:#2a2118}
 .s-tale .btn{margin-top:26px}
 /* 머리와 넘기기 */
@@ -28,16 +27,27 @@
 .s-tale .nav button{min-height:max(44px,calc(44px / var(--s,1)));padding:0 16px;font:600 17px/1 var(--buri);letter-spacing:.02em;word-spacing:0;color:#efe6d3;white-space:nowrap}
 .s-tale .nav .skip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 10px;font:400 max(14px,calc(14px / var(--s,1)))/1 var(--gothic);letter-spacing:-.02em;color:#b9b0a2}
 .s-tale.tl-pg .nav button{color:#2a231b}.s-tale.tl-pg .nav .skip{color:#40382d}
-/* 움직임: 손은 위에서부터 배어 나오고, 도장은 찍히고, 글은 읽는 차례로 뜬다 */
-.s-tale.on img.ph{animation:tale-zoom 12s ease-out both}
-.s-tale.on .a{animation:tale-up .9s var(--d,.5s) ease-out both}
-.s-tale.on .yr i{animation:tale-stamp .3s .9s cubic-bezier(.2,.9,.3,1) both}
-.s-tale .soak{-webkit-mask:linear-gradient(#000 42%,transparent 58%) 0 0/100% 240%;mask:linear-gradient(#000 42%,transparent 58%) 0 0/100% 240%}
-.s-tale.on .soak{animation:tale-ink var(--l,2.4s) .4s cubic-bezier(.4,0,.5,1) both}
-.s-tale.on .late{animation:tale-fade 1.4s var(--d) ease-out both}
-@keyframes tale-zoom{from{transform:scale(1.07)}to{transform:none}}
-@keyframes tale-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes tale-stamp{from{opacity:0;transform:scale(1.9) rotate(7deg)}to{opacity:1;transform:rotate(-2deg)}}
-@keyframes tale-ink{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
+/* 글자 크기는 18 하나다. 중요한 곳은 굵기와 밑줄로만 살린다(결정 63) */
+.s-tale b,.s-story .jokja b{font-weight:900}
+.s-tale u{font-weight:900;text-decoration:underline;text-decoration-color:#c8963e;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.s-tale.tl-pg u{text-decoration-color:#a3331f}
+/* 움직임: 글은 한 번에 조용히 떠오른다. 바뀌는 것이 이야기인 장(이어진 금)만 뒤 그림이 늦게 나온다 */
+.s-tale.on .a{animation:tale-fade .7s .45s ease-out both}
+.s-tale.on .late{animation:tale-fade 1.6s var(--d) ease-out both}
+.s-tale .glow{mix-blend-mode:screen;pointer-events:none}
+.s-tale.on .glow{animation:tale-glow 6s ease-in-out infinite both}
 @keyframes tale-fade{from{opacity:0}to{opacity:1}}
+@keyframes tale-glow{0%,100%{opacity:.12}50%{opacity:1}}
+/* 책장 한 장 넘기기. 묶인 쪽(왼쪽)을 축으로 넘어간다 */
+#app{perspective:1700px}
+.phone.scr.turn-out,.phone.scr.turn-in,.phone.scr.turn-under{display:block}
+.phone.scr.turn-under{animation:none}
+.phone.scr.turn-out,.phone.scr.turn-in{z-index:6;transform-origin:0 50%;backface-visibility:hidden;pointer-events:none;will-change:transform}
+.phone.scr.turn-out{animation:page-out .74s cubic-bezier(.45,.05,.35,1) both}
+.phone.scr.turn-in{animation:page-in .74s cubic-bezier(.45,.05,.35,1) both}
+.phone.scr.turn-out:before,.phone.scr.turn-in:before{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.62),rgba(0,0,0,.1) 45%,rgba(255,240,210,.16) 82%,rgba(0,0,0,.3));animation:page-shade .74s linear both}
+.phone.scr.turn-in:before{animation-direction:reverse}
+@keyframes page-out{from{transform:none}to{transform:rotateY(-94deg)}}
+@keyframes page-in{from{transform:rotateY(-94deg)}to{transform:none}}
+@keyframes page-shade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.s-tale *{animation:none!important}}

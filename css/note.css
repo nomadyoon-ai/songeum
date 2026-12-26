@@ -246,7 +246,7 @@
 
 /* 글자 크기(결정 60). 제목 셋: 여는 한마디 30/43, 묻는 말의 답 24/34, 작은 제목 20/30. 글 셋: 본문 19/32, 칸 속 글과 큰 글 위 머리말 17/27(26), 이름표와 곁글 15/22.
    숫자(명조): 44 · 36 · 32 · 28, 해는 20. 새 크기를 만들지 말고 이 안에서 고른다. 아래는 app.css의 것을 결과 화면에서만 맞춘 것 */
-.s-result .eye .tell .v{font-size:24px;line-height:34px}.s-result .eye .tell .k{font-size:17px;line-height:26px}.s-result .eye .tell .old{line-height:27px}
+.s-result .eye .tell .v{font-size:24px;line-height:34px}.s-result .eye .tell .k{font-size:17px;line-height:26px}.s-result .eye .tell .old{line-height:27px}.s-result .eye .tell{min-height:128px}
 .s-result .pillars .g{font-size:28px;line-height:36px}
 .s-result .page .scene{font-size:19px;line-height:32px}
 .s-result :is(.month-hero,.bong-ask,.ending) .t-line{font-size:24px;line-height:34px}
@@ -256,5 +256,7 @@
 .s-result :is(.nt-heart,.nt-word) > .t-note{font-size:17px;line-height:26px}
 .s-result .rec{font-size:15px;line-height:24px}.s-result .rec small{font-size:15px;line-height:22px}
 .s-result .top button,.s-result .snd span{font-size:15px!important}
+.s-result .wall .hero .t-line{font-size:30px;line-height:43px}.s-result .wall .price b{font-size:44px;line-height:50px}.s-result .month-hero .big{font-size:44px}
+.s-result .film .skip{font-size:15px}.s-result .bong-foot.cap{font-size:15px;line-height:22px}.s-result .nt-ask li{line-height:32px}
 /* 종이 칸은 안에서 밀리지 않는다: hidden이면 칸 안의 단추에 초점이 갈 때 종이가 위로 밀려 윗부분이 잘린다 */
 @supports (overflow:clip){.nt-env,.nt-first,.s-result .bong{overflow:clip}}

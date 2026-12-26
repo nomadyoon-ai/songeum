@@ -4,7 +4,7 @@ const Snd = (() => {
   const TAIL = .7;                     // 말 파일 끝의 울림(초). 길이에서 이만큼 뺀 때를 「말이 끝난 때」로 본다
   const LOW = .25, IDLE = .4;          // 배경음 크기: 말이 나올 때 / 말이 없을 때
   const CUT = .2;                      // 화면을 넘기면 앞 말이 잦아드는 시간
-  const FX = { 's-page': .45, 's-seal': .55, 's-knot': .4, 's-brush': .3 };
+  const FX = { 's-page': .3, 's-seal': .55, 's-knot': .4, 's-brush': .3 };
   let ctx = null, voiceBus, fxBus, bgmBus;
   let idle = IDLE, low = LOW;
   let on = false, off = false;         // off: 사람이 스스로 껐다. 다음 화면에서도 꺼진 채로 둔다

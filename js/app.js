@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const ROUTES = ['cover', 'tale-1', 'tale-2', 'tale-3', 'tale-4', 'tale-5', 'tale-6', 'tale-7', 'tale-8', 'story-3', 'story-5', 'shoot', 'reading', 'look', 'birth', 'enter', 'result', 'paywall', 'open', 'share'];
+  const ROUTES = ['cover', 'tale-1', 'tale-2', 'tale-3', 'tale-4', 'tale-5', 'tale-6', 'tale-7', 'tale-8', 'tale-9', 'story-3', 'story-5', 'shoot', 'reading', 'look', 'birth', 'enter', 'result', 'paywall', 'open', 'share'];
   const frame = $('#frame'), veil = $('#veil'), toastEl = $('#toast');
   const res = $('.scr[data-scr="result"]'), opened = $('.scr[data-scr="open"]');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -182,8 +182,14 @@
   });
   film.addEventListener('click', e => { e.stopPropagation(); if (Date.now() - filmFrom > 500 && !film.classList.contains('off')) filmEnd(); }); // 0.5초 안의 두 번 누름은 넘긴다
 
+  // 이야기 열한 장은 책장처럼 넘긴다. 앞으로는 보던 장이 왼쪽으로 넘어가고, 뒤로는 넘긴 장이 되돌아온다
+  let turnT = 0;
+  function turnEnd() { clearTimeout(turnT); $$('.turn-out,.turn-in,.turn-under').forEach(x => x.classList.remove('turn-out', 'turn-in', 'turn-under')); }
+  function turnPage(a, b, fwd) { if (reduce || !a || a === b) return; a.classList.add(fwd ? 'turn-out' : 'turn-under'); b.classList.add(fwd ? 'turn-under' : 'turn-in'); turnT = setTimeout(turnEnd, 760); }
+
   function show(name) {
     if (!ROUTES.includes(name)) name = 'cover';
+    turnEnd();
     clearTimeout(timer); filmStop(); payStop(); Snd.hush(); Snd.quietFx();
     if (/^(cover|shoot|enter)$/.test(name)) payFresh(); else if (bought && /^(result|paywall)$/.test(name)) { settle('open'); name = 'open'; keepNext = true; } // 이미 연 사람에게는 유료 벽을 다시 보이지 않는다
     if (name !== 'result' && name !== 'paywall') notice('');
@@ -199,8 +205,10 @@
     const scrName = name === 'enter' || name === 'paywall' ? 'result' : name;
     const el = $(`.scr[data-scr="${scrName}"]`);
     const was = $('.scr.scroller.on'); if (was && was !== el) pos.set(was, was.scrollTop);
+    const left = $('.scr.on'), page = /^(tale|story)-/;
     $$('.scr.on').forEach(x => x !== el && x.classList.remove('on'));
     el.classList.add('on');
+    if (page.test(name) && page.test(prev)) turnPage(left, el, ROUTES.indexOf(name) > ROUTES.indexOf(prev));
     if (frame.classList.contains('raw') !== (scrName === 'cover')) { frame.classList.toggle('raw', scrName === 'cover'); fit(true); }
     cur = name;
     const keep = keepNext || prev === 'share' || (bought && name === 'open'); keepNext = false; // 카드를 보고 오거나 다시 들어온 사람은 읽던 자리로
@@ -291,7 +299,7 @@
       else toast('시안: 확인하는 화면까지 보여 드렸습니다.');
     });
   }
-  // 열리는 장면(4.4초): 봉투의 매듭이 풀리고 종이가 펴지면, 그 종이가 결과 종이로 바뀌며 흐린 자리가 차례로 걷힌다. 첫 답이 가장 천천히
+  // 열리는 장면(4.6초): 봉투의 매듭이 풀리고 종이가 펴지면, 그 종이가 결과 종이로 바뀌며 흐린 자리가 차례로 걷힌다. 첫 답이 가장 천천히
   function payOpen() {
     const s = +getComputedStyle(frame).getPropertyValue('--s') || 1;
     untying = 'now'; settle('open'); payFresh(); bought = true; show('open'); side.hidden = true;
@@ -300,10 +308,10 @@
     if (reduce) { untying = false; payStop(); sideSnd(); return toast('결제됐습니다.'); }
     untying = true; pts.forEach(clearTimeout); pts = [];
     $('#pay-a').textContent = '결제됐습니다.'; $('#pay-b').textContent = ''; Snd.fx('s-knot');
-    all.forEach((e, i) => { const at = y(e); if (at > H || at < -200) return; e.classList.add('hide'); e.classList.toggle('first', !i); e.style.setProperty('--w', (i ? 2.85 + .75 * at / H : 2.95).toFixed(2) + 's'); });
+    all.forEach((e, i) => { const at = y(e); if (at > H || at < -200) return; e.classList.add('hide'); e.classList.toggle('first', !i); e.style.setProperty('--w', (i ? 3.1 + .75 * at / H : 3.2).toFixed(2) + 's'); });
     payBox.className = 'pay in open'; knot.playbackRate = KNOT; later(WIDE / KNOT * 1000 - 900, () => Snd.fx('s-page', { gain: .3 }));
     const p = knot.play(); if (p) p.catch(() => {}); // 못 돌아도 봉투가 걷히며 그대로 열린다
-    later(4400, payEnd);
+    later(4650, payEnd);
     payBox.dataset.at = Date.now();
   }
   function payEnd() { payStop(); sideSnd(); }
