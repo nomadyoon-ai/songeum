@@ -41,10 +41,14 @@
 /* 책장 한 장 넘기기. 묶인 쪽(왼쪽)을 축으로 넘어간다 */
 #app{perspective:1700px}
 .phone.scr.turn-out,.phone.scr.turn-in,.phone.scr.turn-under{display:block}
-.phone.scr.turn-under{animation:none}
+.phone.scr.turn-over.turn-over{z-index:6;animation:scr-in .38s ease-out both}
+.phone.s-shoot.scr.on{animation-name:none}
+.phone.s-shoot.scr.turn-over.turn-over{animation-name:scr-in}
+/* 이야기끼리 넘길 때는 화면이 새로 떠오르는 효과(scr-in)를 쓰지 않는다. 넘김이 끝난 뒤 그 효과가 다시 돌아 화면이 까맣게 깜빡였다 */
+.phone.s-tale.scr.on,.phone.s-story.scr.on{animation:none}
 .phone.scr.turn-out,.phone.scr.turn-in{z-index:6;transform-origin:0 50%;backface-visibility:hidden;pointer-events:none;will-change:transform}
-.phone.scr.turn-out{animation:page-out .74s cubic-bezier(.45,.05,.35,1) both}
-.phone.scr.turn-in{animation:page-in .74s cubic-bezier(.45,.05,.35,1) both}
+.phone.scr.turn-out.turn-out.turn-out{animation:page-out .74s cubic-bezier(.45,.05,.35,1) both}
+.phone.scr.turn-in.turn-in.turn-in{animation:page-in .74s cubic-bezier(.45,.05,.35,1) both}
 .phone.scr.turn-out:before,.phone.scr.turn-in:before{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.62),rgba(0,0,0,.1) 45%,rgba(255,240,210,.16) 82%,rgba(0,0,0,.3));animation:page-shade .74s linear both}
 .phone.scr.turn-in:before{animation-direction:reverse}
 @keyframes page-out{from{transform:none}to{transform:rotateY(-94deg)}}

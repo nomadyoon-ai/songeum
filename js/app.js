@@ -184,7 +184,7 @@
 
   // 이야기 열한 장은 책장처럼 넘긴다. 앞으로는 보던 장이 왼쪽으로 넘어가고, 뒤로는 넘긴 장이 되돌아온다
   let turnT = 0;
-  function turnEnd() { clearTimeout(turnT); $$('.turn-out,.turn-in,.turn-under').forEach(x => x.classList.remove('turn-out', 'turn-in', 'turn-under')); }
+  function turnEnd() { clearTimeout(turnT); $$('.turn-out,.turn-in,.turn-under,.turn-over').forEach(x => x.classList.remove('turn-out', 'turn-in', 'turn-under', 'turn-over')); }
   function turnPage(a, b, fwd) { if (reduce || !a || a === b) return; a.classList.add(fwd ? 'turn-out' : 'turn-under'); b.classList.add(fwd ? 'turn-under' : 'turn-in'); turnT = setTimeout(turnEnd, 760); }
 
   function show(name) {
@@ -209,6 +209,7 @@
     $$('.scr.on').forEach(x => x !== el && x.classList.remove('on'));
     el.classList.add('on');
     if (page.test(name) && page.test(prev)) turnPage(left, el, ROUTES.indexOf(name) > ROUTES.indexOf(prev));
+    else if (!reduce && left && left !== el && [prev, name].every(x => page.test(x) || /^(shoot|reading|look|birth)$/.test(x))) { left.classList.add('turn-under'); el.classList.add('turn-over'); turnT = setTimeout(turnEnd, 420); } // 검은 화면을 거치지 않고 겹쳐 바뀐다
     if (frame.classList.contains('raw') !== (scrName === 'cover')) { frame.classList.toggle('raw', scrName === 'cover'); fit(true); }
     cur = name;
     const keep = keepNext || prev === 'share' || (bought && name === 'open'); keepNext = false; // 카드를 보고 오거나 다시 들어온 사람은 읽던 자리로
