@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<title>손금비록 화면 시안</title>
+<meta name="claude:search" content="손금비록 2027 정미년 재물편의 화면 시안. 열면 표지가 뜨고 이야기, 손 내밀기, 손 읽기, 생년월일, 비록 속으로, 일곱 대목 결과, 유료 벽, 열린 풀이, 공유 카드까지 눌러서 지나간다. 먹색과 한지가 번갈아 나오는 모바일 화면이며 풀이 값과 문장은 예시다. 손금 운세 모바일 웹 프로토타입, 클릭 목업.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/maruburi@0.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="font/gowun.woff2" crossorigin>
+<link rel="stylesheet" href="css/mock.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<!-- 붓선 질감: 손 위에 긋는 선에만 쓴다 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="brush" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1700" height="2200">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="9"/>
+  </filter>
+</svg>
+
+<div id="frame">
+<main id="app" class="phone">
+
+<!-- ═══ 표지 #cover ═══ -->
+<section class="phone jk scr" data-scr="cover" aria-label="표지">
+  <div class="seer" aria-hidden="true"><video src="video/cover.mp4" poster="img/ink-cover.webp" autoplay muted loop playsinline></video></div>
+  <div class="imprint"><span>2027</span> 정미년 재물편</div>
+  <div class="jk-bar"><button type="button" class="snd icon" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button><button type="button" data-toast="이용 안내는 시안에 넣지 않았습니다." aria-label="이용 안내"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20Zm-3-13a3 3 0 1 1 4.4 2.65C12.4 12.2 12 12.7 12 14m0 3v.1"/></svg></button></div>
+  <div class="front">
+    <h1><img src="img/inscription.webp" alt="손금비록"><span aria-hidden="true">丁未</span></h1>
+    <div class="silk" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 40 48" fill="none"><g stroke="#f1cd8e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path d="M20 2c-3 10-17 13-17 22a7 7 0 0 0 14 0c0-5-8-7-8-2 0 4 6 3 11-4 5 7 11 8 11 4 0-5-8-3-8 2a7 7 0 0 0 14 0c0-9-14-12-17-22Z"/><path d="m20 10-4.5 5.5L20 21l4.5-5.5L20 10Zm0 12c0 9-8 10-8 10l8 8 8-8s-8-1-8-10Zm0 7v17m-3-5v3m6-3v3"/></g></svg></div>
+    <p>재물이 찾아올 길을 알려드립니다.<small>손금에 담긴 2027년 재물운과 기회를 확인해보세요.</small></p>
+    <div class="openings">
+      <button type="button" data-go="story-1">무료로 재물운 묻기</button>
+      <button type="button" class="skip" data-go="shoot">바로 손금 보기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 이야기 #story-1 … #story-5 ═══ -->
+<section class="phone dark s-story scr" data-scr="story-1" data-next="story-2" aria-label="이야기 1장">
+  <video class="still" data-on="story-1" src="video/s1.mp4" poster="img/s1-poster.jpg" muted loop playsinline preload="auto" aria-label="바람에 책장이 넘어가고 붉은 실이 손금을 따라 눕는 낡은 책"></video>
+  <div class="shade"></div>
+  <span class="mark">손금비록</span><span class="leaf han">一 / 五</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button>
+  <div class="jokja paper-sheet"><span class="seal">老人</span><p class="t-line">이 책엔 사람 이름이 없네.<br>손만 적혀 있지.</p></div>
+  <div class="nav"><button type="button" data-go="cover">← 이전</button><button type="button" data-go="story-2">넘기기 →</button></div><button type="button" class="skip" data-go="shoot">바로 손금 보기</button>
+</section>
+<section class="phone dark s-story scr" data-scr="story-2" data-next="story-3" aria-label="이야기 2장">
+  <video class="still" data-on="story-2" src="video/s2.mp4" poster="img/s2-poster.jpg" muted loop playsinline preload="auto" aria-label="주먹을 쥐었다 펴자 쏟아지는 엽전을 지켜보는 노인"></video>
+  <div class="shade"></div>
+  <span class="mark">손금비록</span><span class="leaf han">二 / 五</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button>
+  <div class="jokja paper-sheet"><span class="seal">老人</span><p class="t-line">손에는 그 사람이 돈을<br>어떻게 쥐고<br>어떻게 놓아 왔는지가 남거든.</p></div>
+  <div class="nav"><button type="button" data-go="story-1">← 이전</button><button type="button" data-go="story-3">넘기기 →</button></div><button type="button" class="skip" data-go="shoot">바로 손금 보기</button>
+</section>
+<section class="phone dark s-story scr" data-scr="story-3" data-next="story-4" aria-label="이야기 3장">
+  <video class="still" data-on="story-3" src="video/s3.mp4" poster="img/s3-poster.jpg" muted loop playsinline preload="auto" aria-label="노인의 눈 속에서 흩어지는 엽전"></video>
+  <div class="shade"></div>
+  <span class="mark">손금비록</span><span class="leaf han">三 / 五</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button>
+  <div class="jokja paper-sheet"><span class="seal">老人</span><p class="t-line">자네도 짚이는 데가 있을 게야.<br>들어온 줄도 모르게<br>나간 돈 말일세.</p></div>
+  <div class="nav"><button type="button" data-go="story-2">← 이전</button><button type="button" data-go="story-4">넘기기 →</button></div><button type="button" class="skip" data-go="shoot">바로 손금 보기</button>
+</section>
+<section class="phone dark s-story scr" data-scr="story-4" data-next="story-5" aria-label="이야기 4장">
+  <video class="still" data-on="story-4" src="video/s4.mp4" poster="img/s4-poster.jpg" muted loop playsinline preload="auto" aria-label="붉은 먹이 양이 되어 종이 위를 걸어가는 것을 보는 노인"></video>
+  <div class="shade"></div>
+  <span class="mark">손금비록</span><span class="leaf han">四 / 五</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button>
+  <div class="jokja paper-sheet"><span class="seal">老人</span><p class="t-line">정미년이 오네.<br>예순 해 만의 붉은 양의 해지.<br>이런 해엔 돈길이<br>한 번 크게 바뀌네.</p></div>
+  <div class="nav"><button type="button" data-go="story-3">← 이전</button><button type="button" data-go="story-5">넘기기 →</button></div><button type="button" class="skip" data-go="shoot">바로 손금 보기</button>
+</section>
+<section class="phone dark s-story scr" data-scr="story-5" data-next="shoot" aria-label="이야기 5장">
+  <video class="still" data-on="story-5" src="video/s5.mp4" poster="img/s5-poster.jpg" muted loop playsinline preload="auto" aria-label="매듭을 풀어 보내고 빈손을 내미는 노인"></video>
+  <div class="shade"></div>
+  <span class="mark">손금비록</span><span class="leaf han">五 / 五</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button>
+  <div class="jokja paper-sheet"><span class="seal">老人</span><p class="t-line">이제 자네 장을 적을 차례일세.<br>늘 쓰는 손을 내밀게.</p></div>
+  <div class="cta"><button type="button" class="btn" data-go="shoot">손 내밀기</button></div><div class="nav last"><button type="button" data-go="story-4">← 이전</button><span></span></div>
+</section>
+
+<!-- ═══ 손 내밀기·촬영 #shoot ═══ -->
+<section class="phone dark s-shoot scr" data-scr="shoot" aria-label="손 내밀기">
+  <div class="top"><button type="button" data-back="from">← 이전</button><span class="mark">손금비록</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button></div>
+  <div class="guide">
+    <img src="img/print.webp" alt="손목부터 손끝까지 보이도록 손바닥을 편 모습">
+    <svg viewBox="0 0 390 412" aria-hidden="true">
+      <line class="tick" x1="240" y1="40" x2="296" y2="40"/><text x="302" y="46">손끝까지</text>
+      <line class="tick" x1="96" y1="362" x2="152" y2="362"/><text x="90" y="368" text-anchor="end">손목까지</text>
+    </svg>
+  </div>
+  <div class="lower">
+    <div class="copy">
+      <div class="voice"><span class="seal">老人</span><p class="t-line">손바닥을 활짝 펴 보게.</p></div>
+      <p class="t-note">늘 쓰는 손으로, 밝은 곳에서 손목부터 손끝까지 한 장에 담아 주세요.</p>
+    </div>
+    <div class="cta">
+      <button type="button" class="btn" id="pick-btn">사진 고르기</button>
+      <input type="file" id="pick" accept="image/*" hidden>
+      <div class="links"><button type="button" class="link" data-go="reading">예시 손으로 보기</button></div>
+    </div>
+    <p class="foot t-note">사진은 기기에서만 분석하며 저장하지 않아요.<br>시안에서는 어떤 사진을 골라도 예시 손을 읽습니다.</p>
+  </div>
+</section>
+
+<!-- ═══ 손 읽기 #reading ═══ -->
+<section class="phone dark s-read tl scr" data-scr="reading" aria-label="손 읽기">
+
+          
+          <div class="stage"><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button>
+            <div class="handwrap" data-a="fade" style="--d:2.3s">
+              <div class="view" data-a="view">
+                <img src="img/hand-full.jpg" alt="내 손 사진">
+                <svg viewBox="22 0 980 1307" aria-hidden="true">
+                  <g class="measure" data-a="hold" style="--d:3.5s;--dur:3.3s">
+                    <path class="stroke" data-a="ink" style="--d:3.6s;--dur:.7s" pathLength="1" stroke-width="8" d="M472 44 L470 566"/>
+                    <path class="stroke" data-a="ink" style="--d:4.2s;--dur:.7s" pathLength="1" stroke-width="8" d="M470 596 C466 800 458 1000 452 1186"/>
+                    <path class="stroke" data-a="ink" style="--d:4.8s;--dur:.7s" pathLength="1" stroke-width="8" d="M196 870 C360 858 540 862 706 880"/>
+                  </g>
+                  <g class="measure" data-a="hold" style="--d:6.7s;--dur:2s" data-v="fin">
+                    <path class="stroke" data-a="ink" style="--d:6.9s;--dur:.8s" pathLength="1" stroke-width="8" d="M262 120 C400 98 560 98 712 118"/>
+                  </g>
+                  <g transform="translate(112 250)">
+                    <g class="heart">
+                      <path class="stroke" data-a="ink" style="--d:9.2s" data-late pathLength="1" stroke-width="8" d="M84 553 C160 544 250 520 330 485 S470 430 528 415"/>
+                      <path class="stroke" data-a="ink" style="--d:9.2s;--dur:.4s" data-late pathLength="1" stroke-width="13" d="M84 553 C112 550 142 544 172 536"/>
+                    </g>
+                    <g class="head">
+                      <path class="stroke" data-a="ink" style="--d:10.9s" data-late pathLength="1" stroke-width="9" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/>
+                      <path class="stroke" data-a="ink" style="--d:10.9s;--dur:.4s" data-late pathLength="1" stroke-width="14" d="M488 462 C470 472 450 486 428 502"/>
+                    </g>
+                    <g class="life">
+                      <path class="stroke" data-a="ink" style="--d:12.6s" data-late pathLength="1" stroke-width="8" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/>
+                      <path class="stroke" data-a="ink" style="--d:12.6s;--dur:.4s" data-late pathLength="1" stroke-width="13" d="M470 468 C452 486 436 506 422 528"/>
+                    </g>
+                    <circle class="stroke" data-a="ink" style="--d:14.2s;--dur:.6s" data-late pathLength="1" cx="479" cy="465" r="34" stroke-width="6"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="lamp" data-a="lamp"></div>
+            </div>
+            <img class="scene" data-a="out" style="--d:2.2s" src="img/ink-04.webp" alt="등불 아래 붓을 든 노인">
+            <p class="cap t-line" data-a="hold" style="--d:.3s;--dur:2.3s" data-v="cap1">어디, 등불 가까이 대 보게.</p>
+            <p class="cap t-line" data-a="hold" style="--d:3.1s;--dur:3.2s" data-v="cap2">손부터 보세. 손바닥이 넓구먼.</p>
+            <p class="cap t-line" data-a="hold" style="--d:6.6s;--dur:1.9s" data-v="cap3">손가락은 손바닥과 길이가 맞네.</p>
+            <p class="cap t-line" data-a="hold" style="--d:8.7s;--dur:2.5s" data-late>이제 금을 보세.</p>
+            <p class="cap t-line" data-a="hold" style="--d:11.4s;--dur:3.6s" data-late>돈은 이 금에서 먼저 보네.</p>
+            <p class="cap t-line" data-a="hold" style="--d:15.4s;--dur:2.3s" data-late data-v="cap6">됐네. 볼 것은 다 보았어.</p>
+            <p class="cap t-line" data-a="fade" style="--d:17.8s" data-late data-v="cap7">가운데 금이 휘었으니<br>셈보다 마음이<br>먼저 가는 손이군.</p>
+          </div>
+          <div class="sheet paper-sheet">
+            <div class="sheet-head"><b>자네 손에서 본 것</b><span class="t-note">처음엔 30초쯤 걸려요</span></div>
+            <ol class="found">
+              <li><span class="n">一</span><span class="w" data-a="wipe" style="--d:5.3s"><span class="k">손바닥</span><span class="v">넓은 편</span></span></li>
+              <li><span class="n">二</span><span class="w" data-a="wipe" style="--d:7.7s"><span class="k">손가락</span><span class="v">손바닥과 길이가 맞다</span></span></li>
+              <li><span class="n">三</span><span class="w" data-a="wipe" style="--d:10.3s" data-late><span class="k">감정선의 길이</span><span class="v">길게 뻗는다</span></span></li>
+              <li class="is-head"><span class="n">四</span><span class="w" data-a="wipe" style="--d:12s" data-late><span class="k">두뇌선의 기울기</span><span class="v">아래로 처진다</span></span></li>
+              <li><span class="n">五</span><span class="w" data-a="wipe" style="--d:13.7s" data-late><span class="k">생명선이 도는 넓이</span><span class="v">넓게 감싼다</span></span></li>
+              <li><span class="n">六</span><span class="w" data-a="wipe" style="--d:14.9s" data-late><span class="k">감정선과 두뇌선 사이</span><span class="v">넉넉히 벌어졌다</span></span></li>
+            </ol>
+          </div>
+        
+</section>
+
+<!-- ═══ 재물선 묻기 #look : 사진에서 읽지 못하므로 그 사람에게 묻는다(결정 35, 글은 풀이/손읽기_대사.md 9-2) ═══ -->
+<section class="phone dark s-look scr" data-scr="look" aria-label="새끼손가락 밑 보기">
+  <div class="stage"><div class="zoom"><img src="img/hand-full.jpg" alt="내 손 사진에서 새끼손가락 밑을 크게 본 모습"><svg viewBox="0 0 720 960" aria-hidden="true"><ellipse class="rg" cx="152" cy="541" rx="44" ry="56"/></svg></div></div>
+  <div class="top"><button type="button" data-back="shoot">← 이전</button><span class="mark">손금비록</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button></div>
+  <div class="ask voice"><span class="seal">老人</span><p class="t-line" id="look-ask" aria-live="polite"></p></div>
+  <div class="sheet paper-sheet" role="group" aria-label="새끼손가락 밑의 금">
+    <button type="button" class="choice" aria-pressed="false" data-line="clear">또렷이 있소</button>
+    <button type="button" class="choice" aria-pressed="false" data-line="faint">희미하게 있소</button>
+    <button type="button" class="choice" aria-pressed="false" data-line="none">안 보이오</button>
+  </div>
+</section>
+
+<!-- ═══ 생년월일 #birth ═══ -->
+<section class="phone dark s-birth scr" data-scr="birth" aria-label="생년월일">
+  <img class="scene" src="img/ink-04.webp" alt="붓을 든 노인">
+  <div class="scene-shade"></div>
+  <div class="top"><button type="button" data-back="look">← 이전</button><span class="mark">손금비록</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button></div>
+  <div class="ask voice"><span class="seal">老人</span><p class="t-line" id="birth-ask" aria-live="polite">그 손바닥이 처음으로<br>빛을 본 날을 일러주게.</p></div>
+  <form class="sheet paper-sheet" id="birth-form" novalidate>
+    <div class="seg" role="group" aria-label="달력 종류"><button type="button" aria-pressed="true" data-cal="solar">양력</button><button type="button" aria-pressed="false" data-cal="lunar">음력</button></div>
+    <button type="button" class="leap" id="leap" aria-pressed="false" hidden><i></i>윤달에 났습니다</button>
+    <div class="fields">
+      <label class="f"><input id="birth-y" inputmode="numeric" maxlength="4" value="1995" aria-label="태어난 해">년</label>
+      <label class="f"><input id="birth-m" inputmode="numeric" maxlength="2" value="3" aria-label="태어난 달">월</label>
+      <label class="f"><input id="birth-d" inputmode="numeric" maxlength="2" value="15" aria-label="태어난 날">일</label>
+    </div>
+    <div class="hour"><b>난 때</b><button type="button" class="picker" id="hour-btn" data-modal="hours">모르겠습니다</button></div>
+    <div class="cta"><button type="submit" class="btn">비록 펼치기</button></div>
+    <p class="t-note" id="birth-note">생년월일은 저장하거나 공유하지 않아요.</p>
+  </form>
+</section>
+
+<!-- ═══ 비록 속으로 #enter → 무료 결과 #result → 유료 벽 #paywall (한 화면, 세로로 이어짐) ═══ -->
+<section class="phone paper s-result scroller scr" data-scr="result" tabindex="0" aria-label="무료 결과">
+
+  <div class="film" id="film" hidden><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button>
+    <div class="box">
+      <video id="film-1" data-hold data-end="img/film-page-end.jpg" src="video/film-page.mp4" poster="img/film-page.jpg" muted playsinline preload="none" aria-hidden="true"></video>
+      <video id="film-2" data-hold data-end="img/film-vine.jpg" src="video/film-vine.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+      <svg class="hand" viewBox="0 0 720 960" aria-hidden="true"><image class="ink" href="img/hand-ink.webp" width="720" height="960"/>
+        <g class="thread" transform="scale(.7326) translate(89 249)"><path pathLength="1" d="M84 553 C160 544 250 520 330 485 S470 430 528 415"/><path pathLength="1" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/><path pathLength="1" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/><path class="go" pathLength="1" d="M84 553 C40 640 60 800 130 890 S262 1000 283 1065"/><path class="go" pathLength="1" d="M178 658 C120 700 150 850 220 920 S292 1010 283 1065"/><path class="go" pathLength="1" d="M500 912 C560 930 520 1000 430 1010 S300 1020 283 1065"/></g></svg>
+      <video id="film-3" data-hold data-end="img/film-earn.jpg" src="video/film-earn.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+      <p class="t-line w w1">찾았네.<br>여태 비어 있었군.</p>
+      <p class="t-line w w2">봄에 난 <span id="film-el">덩굴이로군</span>.</p>
+      <p class="t-line w w3">붉은 양의 해를 만나니</p>
+    </div>
+    <div class="last"><div class="scroll"><svg class="cord" viewBox="0 0 342 120" aria-hidden="true"><path d="M70 118L122 0M272 118L220 0"/></svg>
+      <div class="pull"><div class="han paper-sheet"><canvas id="film-ink" aria-hidden="true"></canvas><p class="sr"><span data-yr="올해는">내년은</span> <span id="film-yr">버는 해일세.</span></p><i class="seal">老人</i></div></div>
+      <i class="rod up"></i><i class="roll"><i class="rod"></i></i>
+      <svg class="tie" viewBox="0 0 120 150" aria-hidden="true"><path pathLength="1" d="M56 48V2M64 48V2"/><path pathLength="1" d="M60 30C36 4 16 14 22 32S48 44 60 32"/><path pathLength="1" d="M60 30C84 4 104 14 98 32S72 44 60 32"/><path pathLength="1" d="M58 34C50 60 56 84 48 112"/><path pathLength="1" d="M62 34C70 62 62 88 72 122"/><circle cx="60" cy="31" r="7"/></svg>
+    </div></div>
+    <button type="button" class="skip" id="film-skip">건너뛰기</button>
+  </div>
+  <div class="top" data-a="fade" style="--d:0s"><span class="mark">손금비록</span><button type="button" data-go="share">카드 보내기</button><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button></div>
+  <section class="dm">
+    <div class="head">
+      <div class="eye">
+        <div class="hero dark-sheet"><button type="button" class="now" aria-label="다음 자리 보기">
+          <span class="plate"><img src="img/hand-all.webp" alt=""><svg viewBox="22 0 980 1307" aria-hidden="true"><g class="base" transform="translate(112 250)"><path d="M84 553 C160 544 250 520 330 485 S470 430 528 415"/><path d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/><path d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/></g><g class="mk"><g transform="translate(112 250)"><path class="fl" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912 C560 860 625 770 660 680 C640 610 560 560 500 500 Z"/><path class="ln" pathLength="1" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="gd" d="M488 462 H150"/><path class="ln" pathLength="1" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="ln" pathLength="1" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/><circle class="pt" cx="488" cy="462" r="15"/><circle class="pt" cx="178" cy="658" r="15"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="ln" pathLength="1" d="M84 553 C160 544 250 520 330 485 S470 430 528 415"/><circle class="pt" cx="84" cy="553" r="15"/><circle class="pt" cx="528" cy="415" r="15"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="fl" d="M84 553 C160 544 250 520 330 485 S470 430 528 415 L488 462 C440 490 380 540 300 585 S215 640 178 658 Z"/><path class="ln" pathLength="1" d="M236 526 L262 604"/></g></g><g class="mk"><g transform="translate(112 250)"><circle class="ln" pathLength="1" cx="479" cy="465" r="42"/></g></g><g class="mk"><path class="ln" pathLength="1" d="M472 44 L470 566"/><path class="ln" pathLength="1" d="M470 596 C466 800 458 1000 452 1186"/><circle class="pt" cx="472" cy="44" r="15"/><circle class="pt" cx="470" cy="581" r="15"/><circle class="pt" cx="452" cy="1186" r="15"/></g><g class="mk"><ellipse class="rg" cx="232" cy="730" rx="58" ry="72"/></g><g class="mk top"><g transform="translate(112 250)"><path class="ln" pathLength="1" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/><path class="ln" pathLength="1" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/></g></g></svg></span>
+          <span class="tell"><span class="k" hidden></span><b class="v" data-top>줄 때는 시원하고,<br>모자란 건 나중에<br>아는 사람이군.</b><span class="old">생명선은 넓게 돌고 두뇌선은 아래로 휘었네</span></span>
+        </button></div>
+        <div class="page paper-sheet seen">
+          <p class="edition"><b>정미년 재물편</b> · <span class="js-birth">1995년 3월 15일생</span></p>
+          <h3 class="sub">자네 손에서 본 것</h3>
+          <ul class="rows names"><li><button type="button" aria-pressed="false"><span class="k">계산할 때</span><b class="v">손이 먼저 나가는 사람</b><small class="m">생명선이 넓게 감싼다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">물건 살 때</span><b class="v">값보다 마음이 먼저인 사람</b><small class="m">두뇌선이 아래로 처진다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">결정할 때</span><b class="v">며칠을 재고 또 재는 사람</b><small class="m">두뇌선이 길다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">부탁받을 때</span><b class="v">거절을 잘 못 하는 사람</b><small class="m">감정선이 길게 뻗는다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">손해 봤을 때</span><b class="v">알면서도 넘어가 주는 사람</b><small class="m">감정선과 두뇌선 사이가 넓다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">큰돈 쓸 때</span><b class="v">꼭 누구에게 물어보는 사람</b><small class="m">두뇌선과 생명선이 붙어서 난다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">일을 벌일 때</span><b class="v">무리해서 키우지 않는 사람</b><small class="m">손바닥과 손가락 길이가 맞다</small></button></li><li class="told" hidden><button type="button" aria-pressed="false"><span class="k">재물선</span><b class="v"></b><small class="m">자네가 일러준 것</small></button></li></ul>
+          <p class="used">늘 쓰는 오른손으로 보았네.</p>
+        </div>
+      </div>
+    </div>
+    <div class="said plain dark-sheet" data-a="fade" style="--d:.3s">
+      <div class="chapter" data-a="wipe" style="--d:.5s;--dur:.5s"><span class="n">一</span><h2>자네 손의 그릇</h2></div>
+      <div class="voice"><span class="seal" data-a="stamp" style="--d:1.6s">老人</span>
+        <p class="t-line"><span class="wl" data-a="wipe" style="--d:.9s">내주고는</span><span class="wl" data-a="wipe" style="--d:1.2s">잊는 손이로군.</span></p></div>
+    </div>
+    <div class="page paper-sheet" data-a="fade" style="--d:.1s">
+      <h3 class="sub">손에서 본 것</h3>
+      <p class="t-body"><b>생명선</b>이 엄지 둔덕을 넓게 감싸 돌았네. 옛 책은 이런 손을 <b class="hl">후한 손</b>이라 했지.</p>
+      <p class="t-body"><b>두뇌선</b>은 손바닥 아래로 처져 내려갔군. 돈을 숫자로 세기보다 <b class="hl">마음 가는 데 두는 손</b>이야.</p>
+      <ul class="rows blk seen"><li><span class="k">생명선</span><span class="v">엄지 둔덕을 넓게 감싼다</span><span class="m">나누는 손</span></li><li><span class="k">두뇌선</span><span class="v">아래로 처진다</span><span class="m">세지 않고 맡기는 손</span></li></ul>
+      <h3 class="sub">짚이는 데가 있을 게야</h3>
+      <p class="scene blk">돈은 들어온 날이 제일 많고, 보름이 지나면 어디로 갔는지 자네도 몰랐지.</p>
+      <p class="t-body"><b class="hl">게을러서도 헤퍼서도 아닐세.</b> 손이 그렇게 생겼을 뿐이야. 나간 돈은 사람으로 남았을 게고.</p>
+      <h3 class="sub"><span data-yr="지난해는">올해는</span> 이랬을 게야</h3>
+      <p class="t-body">벌이고 피워 내기만 한 해였지. <b class="hl">품은 많이 들고 거둔 것은 적었을 게야.</b></p>
+      <p class="t-body">손만 보고 하는 말이 아닐세. 자네가 난 날에 그렇게 적혀 있네. 다음 장에서 그 날을 펴 보세.</p>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/chapter-3.webp" alt="" style="object-position:50% 24%">
+      <div class="chapter"><span class="n">二</span><h2>정미년 한 해</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line"><span data-yr="올해는">내년은</span><br>버는 해일세.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <h3 class="sub">난 날에서 본 것</h3>
+      <ul class="pillars blk" aria-label="난 해는 돼지, 난 달은 봄, 난 날은 덩굴">
+        <li><span class="k">난 해 · 1995년</span><span class="g">돼지</span><span class="m">자네 띠</span></li>
+        <li><span class="k">난 달 · 3월</span><span class="g">봄</span><span class="m">경칩 지난 한봄</span></li>
+        <li><span class="k">난 날 · 15일</span><span class="g"><b>덩굴</b></span><span class="m">타고난 기운</span></li>
+      </ul>
+      <p class="t-note">난 때는 모른다 하여 비워 두었습니다. 난 때 없이도 풀이는 모두 나옵니다.</p>
+      <p class="t-body">자네는 봄에 난 덩굴일세. 제철에 났으니 힘이 있는 나무지.</p>
+      <p class="t-body"><span data-yr="올해">내년</span> 붉은 양의 해는 불과 흙의 해야. 나무에게 불은 제 손으로 피워 내는 것이고, 흙은 돈일세. 쉽게 말하면 <b class="hl">자네가 손댄 일이 돈으로 바뀌는 해</b>라는 말이네.</p>
+      <p class="t-body">돼지띠는 <span data-yr="올해">내년에</span> 삼재가 나가네. 세 해 동안 막혔던 것이 풀리는 쪽이야.</p>
+      <ul class="rows blk "><li><span class="k">자네</span><span class="v">봄에 난 덩굴</span></li><li><span class="k"><span data-yr="올해">내년</span></span><span class="v">손댄 일이 돈이 되는 해</span></li></ul>
+      <h3 class="sub">그러니 이렇게 하게</h3>
+      <p class="t-body">다만 자네 손이 내주는 손이라 했지. 버는 해에 내주는 손은 들어온 날이 곧 나가는 날이 되네.</p>
+      <p class="t-body"><b class="hl">돈이 들어오거든 하룻밤만 재우게.</b> 하룻밤 잔 돈은 갈 곳을 제가 아네.</p>
+      <h3 class="sub">가장 큰 돈이 움직이는 달</h3>
+      <ul class="rows blk long"><li><span class="k">언제</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나</i></span></span><span class="m"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라 마 바사 아자</i></span></span></li><li><span class="k">까닭</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라 마바 사아 자차카 타파 하가나다 라</i></span></span></li><li class="do"><span class="k">그달에 할 일</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라 마바 사 아자차카 타파하 가나 다라마 바사 아자</i></span></span></li></ul>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바 사아자차 카타파 하 가 나다라 마바사아자 차 카타파 하가나다 라 마바 사아자차 카타파 하가 나다 라 마바사아 자차 카타 파하가</i></span>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/chapter-2.webp" alt="" style="object-position:50% 45%">
+      <div class="chapter"><span class="n">三</span><h2>돈이 들어오는 문</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">돈 들어올 문이<br>셋 열리네.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <ul class="rows blk "><li><span class="k">첫째 문</span><span class="v">내 손으로 버는 돈</span></li><li><span class="k">둘째 문</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바</i></span></span></li><li><span class="k">셋째 문</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바사 아</i></span></span></li></ul>
+      <h3 class="sub">첫째 문, 내 손으로 버는 돈</h3>
+      <p class="t-body"><span data-yr="올해">내년</span> 자네 돈은 남이 갖다 주는 것보다 <b class="hl">자네 손을 거친 데서 나네.</b></p>
+      <p class="t-body">자네가 난 날에 본디 그 기운이 들어 있는데, <span data-yr="올해">내년</span> 하늘이 하나를 더 얹네. 원래 열려 있던 문이 평소의 곱으로 열리는 셈이지.</p>
+      <p class="t-body">같은 품을 들여도 돌아오는 것이 다른 해일세. 그러니 자네 손으로 번 것은 <b>들어온 날 한몫을 먼저 떼어 두게.</b></p>
+      <h3 class="sub">둘째 문, <span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바</i></span></h3>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라 마바 사아 자차카 타 파하 가나 다라 마바 사아자차 카타파 하 가나 다라 마바 사아 자차카 타파하가</i></span>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바 사아자 차카 타파 하가나 다라 마 바사아 자차 카타 파하가</i></span>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바사 아자차 카 타 파하 가나다 라마바 사아자 차카 타파 하가 나다 라마 바사아</i></span>
+      <h3 class="sub">셋째 문, <span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바사 아</i></span></h3>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라 마바 사아 자차카 타파 하가나다 라마바사 아자차 카 타파하 가나 다라마</i></span>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바 사아 자 차 카타파 하 가나다라 마바사 아자 차카 타파 하가나 다라 마바 사아 자차카타 파하가 나다 라마바사</i></span>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/ink-04.webp" alt="" style="object-position:50% 16%">
+      <div class="chapter"><span class="n">四</span><h2>열두 달</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">좋은 달이 넷,<br>조심할 달이 둘일세.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <ul class="almanac blk" aria-label="열두 달 가운데 1월만 열려 있고 나머지 표시는 가려져 있음"><li class="open">1<small>월</small><em>좋은 달</em></li><li>2<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>3<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>4<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>5<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>6<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>7<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>8<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>9<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>10<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>11<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li><li>12<small>월</small><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 표시. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></li></ul>
+      <div class="month blk"><div class="month-hero"><div class="big">1<small>월</small></div><p class="t-line">좋은 달<span class="when">1월 5일 ~ 2월 3일</span></p></div>
+      <ul class="rows long"><li><span class="k">어떤 달</span><span class="v">받을 돈이 들어오는 달</span></li><li><span class="k">까닭</span><span class="v">꽁꽁 언 땅이 자네에게는 돈이라, 묵은 셈이 자네 쪽으로 닫히네. 자네 편이 되는 달이기도 하네</span></li><li class="do"><span class="k">그러니</span><span class="v">못 받은 것이 있거든 이달에 청하게</span></li><li><span class="k">미룰 일</span><span class="v">새로 벌이는 일은 입춘 뒤로</span></li></ul></div>
+      <div class="carebox dark-sheet blk"><h3>조심할 달 둘</h3>
+      <ul class="rows long"><li><span class="k">언제</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바</i></span></span></li><li><span class="k">까닭</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바사 아자 차카타 파하 가나 다라</i></span> <span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라 마바사 아 자차 카타파하 가</i></span></span></li><li class="do"><span class="k">그달에<br>미룰 일</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바사아 자 차카타</i></span> <span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라 마바 사아 자차 카타 파하 가</i></span></span></li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/ink-cover.webp" alt="" style="object-position:50% 10%">
+      <div class="chapter"><span class="n">五</span><h2>새는 구멍</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">돈은 꼭 헐거운 데를<br>알고 찾아가네.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <p class="t-body"><b class="hl">미리 알고 막으면 큰 화는 면하네.</b> 그래서 일러 주는 걸세.</p>
+      <p class="t-body">자네 손바닥은 감정선과 두뇌선 사이가 넉넉히 벌어졌어. 속이 넓은 손이지. 속이 넓으면 <b>셈이 한 뼘 헐거워지는 데</b>가 생기네.</p>
+      <ul class="rows blk long"><li><span class="k">언제 새는가</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다</i></span></span><span class="m"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바 사아자 차카</i></span></span></li><li><span class="k">무엇으로 새는가</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라 마바 사</i></span></span></li><li class="do"><span class="k">막는 법</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바사아</i></span></span></li></ul>
+      <h3 class="sub">언제 새는가</h3>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라 마바사아자차 카타 파하 가 나다라 마 바사아자차 카타파 하 가나 다라마바 사아자차 카타파 하가 나다라 마 바 사아자차카 타파 하가나 다라 마바사아 자차카</i></span>
+      <h3 class="sub">무엇으로 새는가</h3>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라 마바사 아자 차카 타파하 가나다라 마바사 아자차카 타파 하가 나다 라마 바사아자 차카타파 하가나 다라마 바사 아자차 카타 파하 가나 다라 마바사아자 차카타파 하가 나다라마 바사 아자차</i></span>
+      <h3 class="sub">막는 법</h3>
+      <ol class="steps blk"><li><i>하나</i><span><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라 마바사 아자 차카타 파하가나다</i></span></span></li><li><i>둘</i><span><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라마 바사 아자 차카 타파 하가 나다 라마 바사 아자차 카타파하</i></span></span></li><li><i>셋</i><span><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라마바 사아자차카 타파하가 나다라 마바사아</i></span></span></li></ol>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/ink-guide.webp" alt="" style="object-position:50% 24%">
+      <div class="chapter"><span class="n">六</span><h2>귀인과 조심할 사람</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">재물을 가져다줄 띠가<br>셋일세.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <p class="t-body"><span data-yr="올해는">내년에는</span> 귀인이 드네. 다만 <b class="hl">사람을 걸러서 만나야 하는 해</b>이기도 해.</p>
+      <p class="t-body">감정선이 길게 뻗었으니 자네는 오는 사람을 가리지 않고 들이는 손이야. 그러니 귀한 사람도 여럿 틈에 섞여 못 알아보고 보내기 쉽네.</p>
+      <ul class="rows blk long"><li><span class="k">재물을<br>가져다줄 띠 (셋)</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바사아 자차</i></span></span></li><li><span class="k">조심할 띠</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마</i></span></span></li><li><span class="k">귀인이 드는 달</span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바</i></span></span></li></ul>
+      <h3 class="sub">재물을 가져다줄 띠</h3>
+      <ul class="rows blk who"><li><span class="k"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나</i></span></span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라 마바 사아 자차</i></span></span><span class="m"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라마바 사 아자차 카타 파하</i></span></span></li><li><span class="k"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다라</i></span></span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라마 바사 아자차 카타 파하</i></span></span><span class="m"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바사아</i></span></span></li><li><span class="k"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나</i></span></span><span class="v"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바 사아 자차 카타</i></span></span><span class="m"><span class="mk" role="button" tabindex="0" data-wall aria-label="가려진 낱말. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가 나다 라 마바 사아 자차</i></span></span></li></ul>
+      <h3 class="sub">조심할 띠</h3>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마바사아 자차카 타파하가 나다라마 바사아자 차 카타 파하 가나다라마 바사 아자 차카 타 파 하가 나 다라마 바사아</i></span>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라 마바사 아자 차카 타파하</i></span>
+      <h3 class="sub">사람을 거르는 법</h3>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나다 라마 바사아 자차카 타파 하가 나 다라마바 사아자 차카타 파 하 가나 다라마</i></span>
+      <span class="mk line" role="button" tabindex="0" data-wall aria-label="가려진 문장. 누르면 여는 곳으로 갑니다"><i aria-hidden="true">가나 다라마바사 아자차카 타파 하가나다 라마바 사아 자차 카타 파하가 나다라마</i></span>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said plain dark-sheet">
+      <div class="chapter"><span class="n">七</span><h2>노인의 당부</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">끝으로 한 줄<br>봉해 두었네.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <p class="t-body">여기까지가 자네 손과 난 날이 일러 준 것이네. 길게 적었으나 다 외울 것은 없어. 이 한 줄만 쥐고 가게.</p>
+    </div>
+    <div class="bong shut dark-sheet" role="button" tabindex="0" data-wall aria-label="봉해 둔 당부 한 줄. 누르면 여는 곳으로 갑니다">
+      <img class="scene" src="img/bong-shut.jpg" alt="">
+      <p class="bong-text t-line" aria-hidden="true">가나 다라마.<br>바사아 자차 카타파 하가나,<br>다라마바사 아자차 카타.</p>
+      <p class="bong-foot cap"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>결제하면 열리고, 저장할 수 있어요</p>
+    </div>
+  </section>
+  <div class="wall dark-sheet" id="wall">
+    <div class="hero"><img src="img/ink-06.webp" alt="붉은 매듭을 내미는 노인">
+      <div class="voice"><span class="seal">老人</span><p class="t-line">여기서부터는<br>매듭을 풀어야 보이네.</p></div></div>
+    <h3 class="small">결제하면 열리는 것</h3>
+    <ul class="hidden-list">
+      <li>가장 큰 돈이 움직이는 달과 할 일</li>
+      <li>나머지 두 문과 문마다 할 일</li>
+      <li>조심할 달 둘과 까닭, 좋은 달 셋</li>
+      <li>언제, 무엇으로 새는지와 막는 법</li>
+      <li>재물을 가져다줄 띠와 조심할 띠</li>
+      <li>노인의 당부 한 줄</li>
+    </ul>
+    <div class="buy" id="buy">
+      <div class="notice" id="notice" role="status" hidden><b id="notice-a"></b><span id="notice-b"></span><span class="small" id="notice-c"></span></div>
+      <div class="price"><b>1,900원</b><span class="small">한 번 결제<br>2027년 내내 다시 봄</span></div>
+      <p class="small">환불 안내 한 줄이 들어갈 자리</p>
+      <button type="button" class="btn" data-pay><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg><span id="pay-label">가린 곳 모두 열기</span></button>
+      <p class="small mid">미성년자 결제 안내가 들어갈 자리</p>
+    </div>
+    <div class="late" id="late" role="status" hidden>
+      <b>결제 확인이 늦어지고 있습니다.</b>
+      <p>돈이 이미 나갔을 수 있으니 다시 결제하지 마세요. 확인되는 대로 여기서 바로 열립니다.</p>
+      <p class="small">주문번호가 들어갈 자리</p>
+      <button type="button" class="btn-line" id="pay-again">다시 확인하기</button>
+      <div class="links"><button type="button" class="link" data-toast="시안에서는 문의 창이 열리지 않습니다.">문의하기</button></div>
+    </div>
+    <div class="links"><button type="button" class="link" data-go="share">친구에게 내 손금 카드 보내기</button></div>
+  </div>
+</section>
+
+<!-- ═══ 열린 풀이 #open ═══ -->
+<section class="phone paper s-result scroller scr" data-scr="open" tabindex="0" aria-label="열린 풀이">
+
+  
+  <div class="top" data-a="fade" style="--d:0s"><span class="mark">손금비록</span><button type="button" data-go="share">카드 보내기</button><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button></div>
+  <section class="dm">
+    <div class="head">
+      <div class="eye">
+        <div class="hero dark-sheet"><button type="button" class="now" aria-label="다음 자리 보기">
+          <span class="plate"><img src="img/hand-all.webp" alt=""><svg viewBox="22 0 980 1307" aria-hidden="true"><g class="base" transform="translate(112 250)"><path d="M84 553 C160 544 250 520 330 485 S470 430 528 415"/><path d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/><path d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/></g><g class="mk"><g transform="translate(112 250)"><path class="fl" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912 C560 860 625 770 660 680 C640 610 560 560 500 500 Z"/><path class="ln" pathLength="1" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="gd" d="M488 462 H150"/><path class="ln" pathLength="1" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="ln" pathLength="1" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/><circle class="pt" cx="488" cy="462" r="15"/><circle class="pt" cx="178" cy="658" r="15"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="ln" pathLength="1" d="M84 553 C160 544 250 520 330 485 S470 430 528 415"/><circle class="pt" cx="84" cy="553" r="15"/><circle class="pt" cx="528" cy="415" r="15"/></g></g><g class="mk"><g transform="translate(112 250)"><path class="fl" d="M84 553 C160 544 250 520 330 485 S470 430 528 415 L488 462 C440 490 380 540 300 585 S215 640 178 658 Z"/><path class="ln" pathLength="1" d="M236 526 L262 604"/></g></g><g class="mk"><g transform="translate(112 250)"><circle class="ln" pathLength="1" cx="479" cy="465" r="42"/></g></g><g class="mk"><path class="ln" pathLength="1" d="M472 44 L470 566"/><path class="ln" pathLength="1" d="M470 596 C466 800 458 1000 452 1186"/><circle class="pt" cx="472" cy="44" r="15"/><circle class="pt" cx="470" cy="581" r="15"/><circle class="pt" cx="452" cy="1186" r="15"/></g><g class="mk"><ellipse class="rg" cx="232" cy="730" rx="58" ry="72"/></g><g class="mk top"><g transform="translate(112 250)"><path class="ln" pathLength="1" d="M470 468 C420 520 385 600 365 700 S350 830 400 868 S470 905 500 912"/><path class="ln" pathLength="1" d="M488 462 C440 490 380 540 300 585 S215 640 178 658"/></g></g></svg></span>
+          <span class="tell"><span class="k" hidden></span><b class="v" data-top>줄 때는 시원하고,<br>모자란 건 나중에<br>아는 사람이군.</b><span class="old">생명선은 넓게 돌고 두뇌선은 아래로 휘었네</span></span>
+        </button></div>
+        <div class="page paper-sheet seen">
+          <p class="edition"><b>정미년 재물편</b> · <span class="js-birth">1995년 3월 15일생</span></p>
+          <h3 class="sub">자네 손에서 본 것</h3>
+          <ul class="rows names"><li><button type="button" aria-pressed="false"><span class="k">계산할 때</span><b class="v">손이 먼저 나가는 사람</b><small class="m">생명선이 넓게 감싼다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">물건 살 때</span><b class="v">값보다 마음이 먼저인 사람</b><small class="m">두뇌선이 아래로 처진다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">결정할 때</span><b class="v">며칠을 재고 또 재는 사람</b><small class="m">두뇌선이 길다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">부탁받을 때</span><b class="v">거절을 잘 못 하는 사람</b><small class="m">감정선이 길게 뻗는다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">손해 봤을 때</span><b class="v">알면서도 넘어가 주는 사람</b><small class="m">감정선과 두뇌선 사이가 넓다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">큰돈 쓸 때</span><b class="v">꼭 누구에게 물어보는 사람</b><small class="m">두뇌선과 생명선이 붙어서 난다</small></button></li><li><button type="button" aria-pressed="false"><span class="k">일을 벌일 때</span><b class="v">무리해서 키우지 않는 사람</b><small class="m">손바닥과 손가락 길이가 맞다</small></button></li><li class="told" hidden><button type="button" aria-pressed="false"><span class="k">재물선</span><b class="v"></b><small class="m">자네가 일러준 것</small></button></li></ul>
+          <p class="used">늘 쓰는 오른손으로 보았네.</p>
+        </div>
+      </div>
+    </div>
+    <div class="said plain dark-sheet" data-a="fade" style="--d:.3s">
+      <div class="chapter" data-a="wipe" style="--d:.5s;--dur:.5s"><span class="n">一</span><h2>자네 손의 그릇</h2></div>
+      <div class="voice"><span class="seal" data-a="stamp" style="--d:1.6s">老人</span>
+        <p class="t-line"><span class="wl" data-a="wipe" style="--d:.9s">내주고는</span><span class="wl" data-a="wipe" style="--d:1.2s">잊는 손이로군.</span></p></div>
+    </div>
+    <div class="page paper-sheet" data-a="fade" style="--d:.1s">
+      <h3 class="sub">손에서 본 것</h3>
+      <p class="t-body"><b>생명선</b>이 엄지 둔덕을 넓게 감싸 돌았네. 옛 책은 이런 손을 <b class="hl">후한 손</b>이라 했지.</p>
+      <p class="t-body"><b>두뇌선</b>은 손바닥 아래로 처져 내려갔군. 돈을 숫자로 세기보다 <b class="hl">마음 가는 데 두는 손</b>이야.</p>
+      <ul class="rows blk seen"><li><span class="k">생명선</span><span class="v">엄지 둔덕을 넓게 감싼다</span><span class="m">나누는 손</span></li><li><span class="k">두뇌선</span><span class="v">아래로 처진다</span><span class="m">세지 않고 맡기는 손</span></li></ul>
+      <h3 class="sub">짚이는 데가 있을 게야</h3>
+      <p class="scene blk">돈은 들어온 날이 제일 많고, 보름이 지나면 어디로 갔는지 자네도 몰랐지.</p>
+      <p class="t-body"><b class="hl">게을러서도 헤퍼서도 아닐세.</b> 손이 그렇게 생겼을 뿐이야. 나간 돈은 사람으로 남았을 게고.</p>
+      <h3 class="sub"><span data-yr="지난해는">올해는</span> 이랬을 게야</h3>
+      <p class="t-body">벌이고 피워 내기만 한 해였지. <b class="hl">품은 많이 들고 거둔 것은 적었을 게야.</b></p>
+      <p class="t-body">손만 보고 하는 말이 아닐세. 자네가 난 날에 그렇게 적혀 있네. 다음 장에서 그 날을 펴 보세.</p>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/chapter-3.webp" alt="" style="object-position:50% 24%">
+      <div class="chapter"><span class="n">二</span><h2>정미년 한 해</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line"><span data-yr="올해는">내년은</span><br>버는 해일세.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <h3 class="sub">난 날에서 본 것</h3>
+      <ul class="pillars blk" aria-label="난 해는 돼지, 난 달은 봄, 난 날은 덩굴">
+        <li><span class="k">난 해 · 1995년</span><span class="g">돼지</span><span class="m">자네 띠</span></li>
+        <li><span class="k">난 달 · 3월</span><span class="g">봄</span><span class="m">경칩 지난 한봄</span></li>
+        <li><span class="k">난 날 · 15일</span><span class="g"><b>덩굴</b></span><span class="m">타고난 기운</span></li>
+      </ul>
+      <p class="t-note">난 때는 모른다 하여 비워 두었습니다. 난 때 없이도 풀이는 모두 나옵니다.</p>
+      <p class="t-body">자네는 봄에 난 덩굴일세. 제철에 났으니 힘이 있는 나무지.</p>
+      <p class="t-body"><span data-yr="올해">내년</span> 붉은 양의 해는 불과 흙의 해야. 나무에게 불은 제 손으로 피워 내는 것이고, 흙은 돈일세. 쉽게 말하면 <b class="hl">자네가 손댄 일이 돈으로 바뀌는 해</b>라는 말이네.</p>
+      <p class="t-body">돼지띠는 <span data-yr="올해">내년에</span> 삼재가 나가네. 세 해 동안 막혔던 것이 풀리는 쪽이야.</p>
+      <ul class="rows blk "><li><span class="k">자네</span><span class="v">봄에 난 덩굴</span></li><li><span class="k"><span data-yr="올해">내년</span></span><span class="v">손댄 일이 돈이 되는 해</span></li></ul>
+      <h3 class="sub">그러니 이렇게 하게</h3>
+      <p class="t-body">다만 자네 손이 내주는 손이라 했지. 버는 해에 내주는 손은 들어온 날이 곧 나가는 날이 되네.</p>
+      <p class="t-body"><b class="hl">돈이 들어오거든 하룻밤만 재우게.</b> 하룻밤 잔 돈은 갈 곳을 제가 아네.</p>
+      <h3 class="sub">가장 큰 돈이 움직이는 달</h3>
+      <ul class="rows blk long"><li><span class="k">언제</span><span class="v"><span class="was">팔월</span></span><span class="m"><span class="was">8월 8일 ~ 9월 7일</span></span></li><li><span class="k">까닭</span><span class="v"><span class="was">자네에게 돈인 흙이 하늘에 훤히 드러나는 달</span></span></li><li class="do"><span class="k">그달에 할 일</span><span class="v"><span class="was">이달에 온 말은 그 자리에서 답하지 말고 사흘을 두고 보게</span></span></li></ul>
+      <p class="t-body was"><span data-yr="올해는">내년은</span> 뒤가 센 해일세. 일월에 한 번 들고, 여름까지는 씨 뿌리는 철이야. 큰 것은 칠월부터 드네. 봄에 돈이 안 보인다고 손을 놓지 말게.</p>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/chapter-2.webp" alt="" style="object-position:50% 45%">
+      <div class="chapter"><span class="n">三</span><h2>돈이 들어오는 문</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">돈 들어올 문이<br>셋 열리네.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <ul class="rows blk "><li><span class="k">첫째 문</span><span class="v">내 손으로 버는 돈</span></li><li><span class="k">둘째 문</span><span class="v"><span class="was">뜻밖에 드는 돈</span></span></li><li><span class="k">셋째 문</span><span class="v"><span class="was">사람이 가져오는 돈</span></span></li></ul>
+      <h3 class="sub">첫째 문, 내 손으로 버는 돈</h3>
+      <p class="t-body"><span data-yr="올해">내년</span> 자네 돈은 남이 갖다 주는 것보다 <b class="hl">자네 손을 거친 데서 나네.</b></p>
+      <p class="t-body">자네가 난 날에 본디 그 기운이 들어 있는데, <span data-yr="올해">내년</span> 하늘이 하나를 더 얹네. 원래 열려 있던 문이 평소의 곱으로 열리는 셈이지.</p>
+      <p class="t-body">같은 품을 들여도 돌아오는 것이 다른 해일세. 그러니 자네 손으로 번 것은 <b>들어온 날 한몫을 먼저 떼어 두게.</b></p>
+      <h3 class="sub">둘째 문, <span class="was">뜻밖에 드는 돈</span></h3>
+      <p class="t-body was">꼬박꼬박 드는 돈이 아니라 한 번에 크게 들고 나는 돈일세. 자네가 난 달에 묻혀 있던 것을 <span data-yr="올해가">내년이</span> 깨우네.</p>
+      <p class="t-body was">자네는 셈보다 마음이 먼저 가는 손이라 이런 돈 앞에서 덥석 받기 쉽네.</p>
+      <p class="t-body was">그러니 받기 전에 종이에 한 번 적어 보게. <b>들어온 달에는 쓰지 말고 달이 바뀐 뒤에 쓰게.</b></p>
+      <h3 class="sub">셋째 문, <span class="was">사람이 가져오는 돈</span></h3>
+      <p class="t-body was">돼지띠는 양의 해와 한편이 되는 띠일세. <span data-yr="올해는">내년에는</span> 사람이 돈 소식을 들고 오네.</p>
+      <p class="t-body was">그러니 사람이 들고 온 돈 얘기는 <b>그 자리에서 답하지 말고 글로 받아 두게.</b> 어느 띠가 들고 오는지는 여섯째 장에 적었네.</p>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/ink-04.webp" alt="" style="object-position:50% 16%">
+      <div class="chapter"><span class="n">四</span><h2>열두 달</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">좋은 달이 넷,<br>조심할 달이 둘일세.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <div class="calendar blk" role="group" aria-label="2027년 월별 풀이" id="cal"><button type="button" class="good" aria-pressed="true" data-m="1"><span class="d">1<small>월</small></span><span class="w">좋은 달</span></button><button type="button" class="care" aria-pressed="false" data-m="2"><span class="d">2<small>월</small></span><span class="w">조심할 달</span></button><button type="button" class="" aria-pressed="false" data-m="3"><span class="d">3<small>월</small></span></button><button type="button" class="" aria-pressed="false" data-m="4"><span class="d">4<small>월</small></span></button><button type="button" class="" aria-pressed="false" data-m="5"><span class="d">5<small>월</small></span></button><button type="button" class="" aria-pressed="false" data-m="6"><span class="d">6<small>월</small></span></button><button type="button" class="good" aria-pressed="false" data-m="7"><span class="d">7<small>월</small></span><span class="w">좋은 달</span></button><button type="button" class="good" aria-pressed="false" data-m="8"><span class="d">8<small>월</small></span><span class="w">좋은 달</span></button><button type="button" class="good" aria-pressed="false" data-m="9"><span class="d">9<small>월</small></span><span class="w">좋은 달</span></button><button type="button" class="" aria-pressed="false" data-m="10"><span class="d">10<small>월</small></span></button><button type="button" class="care" aria-pressed="false" data-m="11"><span class="d">11<small>월</small></span><span class="w">조심할 달</span></button><button type="button" class="" aria-pressed="false" data-m="12"><span class="d">12<small>월</small></span></button></div>
+      <p class="legend t-note"><span><i></i>좋은 달</span><span><i class="care"></i>조심할 달</span><span>달을 누르면 아래 글이 바뀝니다</span></p>
+      <div class="month blk" aria-live="polite">
+        <div class="month-hero"><div class="big" id="cal-n">1<small>월</small></div><p class="t-line"><span id="cal-t"></span><span class="when" id="cal-w"></span></p></div>
+        <ul class="rows long" id="cal-b"></ul>
+      </div>
+      <div class="carebox dark-sheet blk"><h3>조심할 달 둘</h3>
+      <ul class="rows long"><li><span class="k">언제</span><span class="v"><span class="was">이월, 십일월</span></span></li><li><span class="k">까닭</span><span class="v"><span class="was">이월은 자네 몫을 나눠 달라는 손이 붙는 달.</span> <span class="was">십일월은 자네가 난 날과 부딪치는 달</span></span></li><li class="do"><span class="k">그달에<br>미룰 일</span><span class="v"><span class="was">이월은 같이 하자는 돈 얘기,</span> <span class="was">십일월은 큰돈 쓰는 일과 도장 찍는 일</span></span></li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/ink-cover.webp" alt="" style="object-position:50% 10%">
+      <div class="chapter"><span class="n">五</span><h2>새는 구멍</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">돈은 꼭 헐거운 데를<br>알고 찾아가네.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <p class="t-body"><b class="hl">미리 알고 막으면 큰 화는 면하네.</b> 그래서 일러 주는 걸세.</p>
+      <p class="t-body">자네 손바닥은 감정선과 두뇌선 사이가 넉넉히 벌어졌어. 속이 넓은 손이지. 속이 넓으면 <b>셈이 한 뼘 헐거워지는 데</b>가 생기네.</p>
+      <ul class="rows blk long"><li><span class="k">언제 새는가</span><span class="v"><span class="was">십일월</span></span><span class="m"><span class="was">11월 8일 ~ 12월 6일</span></span></li><li><span class="k">무엇으로 새는가</span><span class="v"><span class="was">불리려다 새는 돈</span></span></li><li class="do"><span class="k">막는 법</span><span class="v"><span class="was">셋으로 갈라 하나만</span></span></li></ul>
+      <h3 class="sub">언제 새는가</h3>
+      <p class="t-body was">새는 때는 십일월일세. 입동 지나 첫 얼음이 얼 무렵이지. 자네가 난 날과 정면으로 부딪치는 달이라 앉은 자리가 한 번 뒤집히네. 돈도 나가려 들면 뭉텅이로 나가.</p>
+      <h3 class="sub">무엇으로 새는가</h3>
+      <p class="t-body was">자네 돈은 쓰다가 새는 것이 아니라 <b class="hl">불리려다 새네.</b> <span data-yr="올해는">내년에는</span> 크게 들고 나는 돈이 자네에게 붙는데, 내주고 맡기는 손은 들어온 것을 세지 않고 다시 내보내지. 불리려던 돈이 돌아오지 않는 게야.</p>
+      <h3 class="sub">막는 법</h3>
+      <ol class="steps blk"><li><i>하나</i><span><span class="was">굴릴 돈은 셋으로 갈라 하나만 내보내게.</span></span></li><li><i>둘</i><span><span class="was">십일월에는 큰돈 쓰는 일과 도장 찍는 일을 달이 바뀔 때까지 미루게.</span></span></li><li><i>셋</i><span><span class="was">누가 급하다고 재촉하거든 하룻밤을 넘기고 답하게.</span></span></li></ol>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said dark-sheet"><img class="bg" src="img/ink-guide.webp" alt="" style="object-position:50% 24%">
+      <div class="chapter"><span class="n">六</span><h2>귀인과 조심할 사람</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">재물을 가져다줄 띠가<br>셋일세.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <p class="t-body"><span data-yr="올해는">내년에는</span> 귀인이 드네. 다만 <b class="hl">사람을 걸러서 만나야 하는 해</b>이기도 해.</p>
+      <p class="t-body">감정선이 길게 뻗었으니 자네는 오는 사람을 가리지 않고 들이는 손이야. 그러니 귀한 사람도 여럿 틈에 섞여 못 알아보고 보내기 쉽네.</p>
+      <ul class="rows blk long"><li><span class="k">재물을<br>가져다줄 띠 (셋)</span><span class="v"><span class="was">쥐띠, 원숭이띠, 범띠</span></span></li><li><span class="k">조심할 띠</span><span class="v"><span class="was">뱀띠, 용띠</span></span></li><li><span class="k">귀인이 드는 달</span><span class="v"><span class="was">팔월, 십이월</span></span></li></ul>
+      <h3 class="sub">재물을 가져다줄 띠</h3>
+      <ul class="rows blk who"><li><span class="k"><span class="was">쥐띠</span></span><span class="v"><span class="was">막힌 데를 뚫어 주는 사람</span></span><span class="m"><span class="was">일이 막히거든 이 띠에게 먼저 묻게</span></span></li><li><span class="k"><span class="was">원숭이띠</span></span><span class="v"><span class="was">길을 알지만 먼저 나서지 않는 사람</span></span><span class="m"><span class="was">자네가 먼저 청하게</span></span></li><li><span class="k"><span class="was">범띠</span></span><span class="v"><span class="was">곁에서 잔셈을 챙겨 주는 사람</span></span><span class="m"><span class="was">돈 셈은 이 띠와 같이 보게</span></span></li></ul>
+      <h3 class="sub">조심할 띠</h3>
+      <p class="t-body was">뱀띠와 용띠일세. 사람이 나빠서가 아니야. 자네와는 돈 세는 법이 정반대라, 같이 셈을 하면 둘 다 손해 본 기분이 드네.</p>
+      <p class="t-body was"><b class="hl">밥은 같이 먹어도 돈은 섞지 말게.</b></p>
+      <h3 class="sub">사람을 거르는 법</h3>
+      <p class="t-body was">귀인은 먼저 나서지 않네. 처음 만나 돈 얘기부터 꺼내는 사람은 한 번 걸러 듣게.</p>
+      <p class="t-body was">일을 벌이려거든 토끼띠와 양띠 가운데서 찾게. 같이 가면 판이 커지는 띠일세.</p>
+    </div>
+  </section>
+  <section class="dm">
+    <div class="said plain dark-sheet">
+      <div class="chapter"><span class="n">七</span><h2>노인의 당부</h2></div>
+      <div class="voice"><span class="seal">老人</span><p class="t-line">끝으로 한 줄<br>봉해 두었네.</p></div>
+    </div>
+    <div class="page paper-sheet">
+      <p class="t-body">여기까지가 자네 손과 난 날이 일러 준 것이네. 길게 적었으나 다 외울 것은 없어. 이 한 줄만 쥐고 가게.</p>
+    </div>
+    <div class="bong dark-sheet" id="bong">
+      <video class="scene" id="bong-v" src="video/bong.mp4" poster="img/bong-shut.jpg" muted playsinline preload="auto" data-hold aria-hidden="true"></video>
+      <button type="button" class="bong-hit" id="bong-hit" aria-label="봉 떼기"></button>
+      <div class="bong-ask voice"><span class="seal">老人</span><p class="t-line">봉을 떼게.</p></div>
+      <div class="bong-text" id="bong-text" aria-live="polite" hidden><p class="t-line"><span>버는 해일세.</span><span>들어온 돈은 하룻밤 재우고,</span><span>십일월에는 지갑을 닫게.</span></p><i class="stamp seal" aria-hidden="true">老人</i></div>
+      <div class="bong-foot"><button type="button" class="btn" id="bong-open">봉 떼기</button><button type="button" class="btn-line" id="bong-save" data-toast="시안에서는 저장하지 않습니다." hidden>이 한 줄 저장하기</button></div>
+    </div>
+  </section>
+  <div class="ending dark-sheet">
+    <div class="voice"><span class="seal">老人</span><p class="t-line">비록은 여기까지네.<br>잘 쓰고 잘 지키게.</p></div>
+    <div class="sign"><span>丁未年 · <span class="js-birth">1995년 3월 15일생</span></span><span class="seals"><span class="seal">丁未</span></span></div>
+    <div class="tail">
+      <button type="button" class="btn-line" data-go="share">친구에게 내 손금 카드 보내기</button>
+      <div class="receipt"><h3 class="small">구매 내역</h3>
+        <ul><li><span>연 것</span><b>가린 곳 모두</b></li><li><span>값</span><b>1,900원</b></li><li><span>결제한 때</span><b class="tb">들어갈 자리</b></li><li><span>주문번호</span><b class="tb">들어갈 자리</b></li></ul>
+        <p class="small">다시 보는 방법과 환불 안내가 들어갈 자리</p>
+        <button type="button" class="link" data-toast="시안에서는 문의 창이 열리지 않습니다.">문의하기</button></div>
+      <div class="links"><button type="button" class="link" data-go="cover">처음부터</button><button type="button" class="link" data-modal="basis">풀이 기준</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 공유 #share ═══ -->
+<section class="phone dark s-share scr" data-scr="share" aria-label="공유 카드">
+  <div class="top"><button type="button" data-back="result">← 이전</button><span class="mark">손금비록</span><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button></div>
+  <div class="voice"><span class="seal">老人</span><p class="t-line">가까운 이에게 건네 보게.</p></div>
+  <figure class="card"><img src="img/card-a.jpg" alt="내 손금 카드: 먹으로 찍은 손도장과 한 줄, 좋은 달과 재물을 가져다줄 띠는 흐리게 가려져 있음"></figure>
+  <div class="cta">
+    <button type="button" class="btn" id="copy-link">링크 복사</button>
+    <div class="links"><button type="button" class="link" data-back="result">풀이로 돌아가기</button><button type="button" class="link" data-go="cover">처음부터</button></div>
+  </div>
+</section>
+
+<!-- ═══ 올라오는 장 ═══ -->
+<div class="pay" id="pay" hidden><button type="button" class="snd" aria-label="소리 켜기"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg><span aria-hidden="true">소리 꺼짐</span></button><div class="dim"></div><canvas id="knot" aria-hidden="true"></canvas><p class="win" aria-hidden="true">결제사 결제창이 열리는 자리</p><div class="txt" role="status"><p id="pay-a"></p><p class="small" id="pay-b"></p></div></div>
+<div class="veil" id="veil" hidden>
+  <div class="panel paper-sheet" role="dialog" aria-modal="true" data-panel="hours" aria-label="난 때 고르기" hidden>
+    <div class="hours">
+      <h3>난 때를 아시면 골라 주세요</h3>
+      <ul><li class="skip on"><button type="button" data-hour="">모르겠습니다 (건너뛰기)</button></li><li><button type="button" data-hour="밤 11시 ~ 새벽 1시">밤 11시 ~ 새벽 1시</button></li><li><button type="button" data-hour="새벽 1시 ~ 3시">새벽 1시 ~ 3시</button></li><li><button type="button" data-hour="새벽 3시 ~ 5시">새벽 3시 ~ 5시</button></li><li><button type="button" data-hour="아침 5시 ~ 7시">아침 5시 ~ 7시</button></li><li><button type="button" data-hour="아침 7시 ~ 9시">아침 7시 ~ 9시</button></li><li><button type="button" data-hour="오전 9시 ~ 11시">오전 9시 ~ 11시</button></li><li><button type="button" data-hour="낮 11시 ~ 1시">낮 11시 ~ 1시</button></li><li><button type="button" data-hour="낮 1시 ~ 3시">낮 1시 ~ 3시</button></li><li><button type="button" data-hour="낮 3시 ~ 5시">낮 3시 ~ 5시</button></li><li><button type="button" data-hour="저녁 5시 ~ 7시">저녁 5시 ~ 7시</button></li><li><button type="button" data-hour="저녁 7시 ~ 9시">저녁 7시 ~ 9시</button></li><li><button type="button" data-hour="밤 9시 ~ 11시">밤 9시 ~ 11시</button></li></ul>
+    </div>
+  </div>
+  <div class="panel paper-sheet" role="dialog" aria-modal="true" data-panel="basis" aria-label="풀이 기준" hidden>
+    <div class="note-panel">
+      <h3>풀이 기준</h3>
+      <p class="t-body">풀이 기준 안내가 들어갈 자리입니다. 손에서 무엇을 보고, 난 날에서 무엇을 보는지를 적습니다.</p>
+      <button type="button" class="btn-line" data-close>닫기</button>
+    </div>
+  </div>
+  <div class="panel paper-sheet" role="dialog" aria-modal="true" data-panel="proto" aria-label="시안 안내" hidden>
+    <div class="note-panel">
+      <h3>이 화면은 시안입니다</h3>
+      <h4>결과 영상 골라 보기</h4>
+      <p class="t-note">고른 짝의 영상만 바뀝니다. 영상 뒤의 결과 글은 예시 한 사람 것 그대로입니다.</p>
+      <div class="pick" role="group" aria-label="타고난 기운"><button type="button" data-el="tree">큰 나무</button><button type="button" data-el="vine">덩굴</button><button type="button" data-el="sun">해</button><button type="button" data-el="lamp">등불</button><button type="button" data-el="mount">산</button><button type="button" data-el="soil">밭흙</button><button type="button" data-el="iron">무쇠</button><button type="button" data-el="gold">고운 쇠</button><button type="button" data-el="water">큰물</button><button type="button" data-el="dew">이슬</button></div>
+      <div class="pick yr" role="group" aria-label="내년"><button type="button" data-year="earn">버는 해</button><button type="button" data-year="pick">골라 버는 해</button><button type="button" data-year="keep">지키는 해</button><button type="button" data-year="firm">다지는 해</button></div>
+      <button type="button" class="btn" id="pick-go">이 영상 보기</button>
+      <h4>결제 앞뒤 골라 보기</h4>
+      <p class="t-note">누르면 그 상황이 바로 나옵니다. 실제 결제는 되지 않습니다.</p>
+      <div class="cases" role="group" aria-label="결제 앞뒤 상황"><button type="button" data-case="wait">결제창에 다녀오는 중</button><button type="button" data-case="ok">결제되어 열리는 장면</button><button type="button" data-case="cancel">취소하고 돌아옴</button><button type="button" data-case="fail">결제가 되지 않음</button><button type="button" data-case="late">돈은 나갔는데 확인이 늦음</button><button type="button" data-case="again">나갔다가 다시 들어옴</button><button type="button" data-case="done">다 읽은 뒤</button></div>
+      <h4>알아 두실 것</h4>
+      <ol class="proto-list">
+        <li><b>읽는 손과 풀이는 예시입니다.</b> 풀이는 양력 1995년 3월 15일생과 예시 손 하나로 낸 값 한 벌입니다(봄에 난 덩굴, 돼지띠, 좋은 달 1·7·8·9월). 어떤 사진을 골라도 예시 손을 읽고, 생년월일을 바꿔도 풀이는 같습니다.</li>
+        <li><b>소리는 표지에서 켜집니다.</b> 「무료로 재물운 묻기」나 「바로 손금 보기」를 누를 때 켜지고, 위쪽 스피커를 누르면 꺼집니다. 주소로 바로 연 화면은 스피커를 누를 때까지 조용합니다.</li>
+        <li><b>카메라는 열리지 않습니다.</b> 사진 고르기와 예시 손으로 보기, 두 길만 있습니다.</li>
+        <li><b>결제는 연결 전입니다.</b> 단추를 누르면 결제 없이 열리는 장면까지 나옵니다. 1,900원은 제안값이고, 환불·미성년자·문의 안내는 자리만 잡아 두었습니다.</li>
+        <li><b>공유는 카드 보기와 링크 복사까지입니다.</b> 보내기 창과 이미지 저장은 없습니다.</li>
+      </ol>
+      <p class="t-note">이야기 다섯 장의 대사는 정한 것이고, 나머지 문장은 자리 표시입니다(문구 미정).</p>
+      <h4>화면 바로 가기</h4>
+      <ul class="jump"><li><button type="button" data-go="cover"><b>표지</b><span>#cover</span></button></li><li><button type="button" data-go="story-1"><b>이야기 1</b><span>#story-1</span></button></li><li><button type="button" data-go="story-2"><b>이야기 2</b><span>#story-2</span></button></li><li><button type="button" data-go="story-3"><b>이야기 3</b><span>#story-3</span></button></li><li><button type="button" data-go="story-4"><b>이야기 4</b><span>#story-4</span></button></li><li><button type="button" data-go="story-5"><b>이야기 5</b><span>#story-5</span></button></li><li><button type="button" data-go="shoot"><b>손 내밀기</b><span>#shoot</span></button></li><li><button type="button" data-go="reading"><b>손 읽기</b><span>#reading</span></button></li><li><button type="button" data-go="look"><b>재물선 묻기</b><span>#look</span></button></li><li><button type="button" data-go="birth"><b>생년월일</b><span>#birth</span></button></li><li><button type="button" data-go="enter"><b>비록 속으로</b><span>#enter</span></button></li><li><button type="button" data-go="result"><b>무료 결과</b><span>#result</span></button></li><li><button type="button" data-go="paywall"><b>유료 벽</b><span>#paywall</span></button></li><li><button type="button" data-go="open"><b>열린 풀이</b><span>#open</span></button></li><li><button type="button" data-go="share"><b>공유 카드</b><span>#share</span></button></li></ul>
+      <button type="button" class="btn-line" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+<button type="button" class="snd side" id="snd-side" aria-label="소리 켜기" hidden><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4Z"/><path class="wave" d="M15 9.2a4 4 0 0 1 0 5.6m2.8-8.4a8 8 0 0 1 0 11.2"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</main>
+<button type="button" id="proto" aria-label="시안 안내 열기" data-modal="proto">시안</button>
+</div>
+<script src="js/snd.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

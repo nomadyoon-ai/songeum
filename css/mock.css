@@ -1,0 +1,336 @@
+/* 손금비록 화면 시안 3판 · 390×844 기준.
+   이 파일의 값이 디자인 방향의 수치다. 색·서체·여백은 아래 토큰만 쓴다.
+   2판: 30~70대 기준으로 글자·단추·대비를 올렸다(본문 19/32, 단추 60, 대비 7:1 이상).
+   3판: 밝은 화면과 어두운 화면이 번갈아 나온다(노인이 말하면 먹, 비록에 적힌 글은 한지). 가림은 흐림 하나. 이야기는 장마다 같은 족자. */
+.phone{
+  /* 먹 */
+  --muk:#0b0a08; --muk-2:#17140f;
+  /* 한지 */
+  --hanji:#ece4d1; --hanji-hi:#f4eee0; --hanji-lo:#ddd2ba;
+  /* 먹글씨 (한지 위): 본문 14.0:1, 보조 9.1:1, 가장 옅은 글 7.8:1 */
+  --ink:#1b1814; --ink-2:#40382d; --ink-3:#4a4237;
+  /* 주홍: 실·인장·점은 --juhong, 단추 바탕은 --juhong-btn(흰 글자 6.5:1), 한지 위 글자는 --juhong-text(7.0:1) */
+  --juhong:#b5301d; --juhong-btn:#a82a18; --juhong-text:#8a1f10; --juhong-dark:#f08066;
+  /* 서체 */
+  --buri:"MaruBuri","Noto Serif KR","Apple SD Gothic Neo",serif;      /* 한글 제목·대사·본문 */
+  --myeongjo:"Noto Serif KR","MaruBuri",serif;                        /* 한자·큰 숫자 */
+  --gothic:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif; /* 조작 안내·고지 */
+  /* 여백: 4의 배수, 좌우 24 */
+  --side:24px;
+
+  position:relative;width:390px;height:844px;overflow:hidden;flex:none;
+  background:var(--bg);color:var(--fg);
+  font:400 19px/32px var(--buri);letter-spacing:-.01em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;text-align:left;
+}
+.phone *{box-sizing:border-box}
+.phone :is(h1,h2,h3,p,figure,ul,ol,dl,dd){margin:0;padding:0}
+.phone :is(ul,ol){list-style:none}
+.phone button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.phone button:focus-visible,.phone input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.phone.tall{height:auto;min-height:844px}
+.phone.frag{min-height:0}
+
+/* 바탕 두 가지 */
+.phone.dark{--bg:var(--muk);--fg:var(--hanji);--fg2:#cfc5b1;--fg3:#b9b09d;--rule:rgba(236,228,209,.34);--accent:var(--juhong-dark);--fill:var(--hanji);--on-fill:var(--muk);--plate-bg:var(--muk-2);--wash:rgba(236,228,209,.13);--mask:var(--hanji-lo)}
+.phone.paper{--bg:var(--hanji);--fg:var(--ink);--fg2:var(--ink-2);--fg3:var(--ink-3);--rule:rgba(27,24,20,.4);--accent:var(--juhong-text);--fill:var(--ink);--on-fill:var(--hanji-hi);--plate-bg:var(--hanji);--wash:rgba(27,24,20,.09);--mask:#14110d}
+.phone.paper,.paper-sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 먹색 화면 안에 놓인 한지 장: 판독·생년월일에서 노인이 적는 비록의 한 쪽 */
+.paper-sheet{background-color:var(--hanji);color:var(--ink);--bg:var(--hanji);--wash:rgba(27,24,20,.09);--fg:var(--ink);--fg2:var(--ink-2);--fg3:var(--ink-3);--rule:rgba(27,24,20,.4);--accent:var(--juhong-text);--fill:var(--ink);--on-fill:var(--hanji-hi);--mask:#14110d}
+
+/* 한지 화면 안에 놓인 먹색 자리: 노인이 말하는 자리, 유료 벽, 맺음 */
+.dark-sheet{background-color:var(--muk);color:var(--hanji);--bg:var(--muk);--fg:var(--hanji);--fg2:#cfc5b1;--fg3:#b9b09d;--rule:rgba(236,228,209,.34);--accent:var(--juhong-dark);--fill:var(--hanji);--on-fill:var(--muk);--wash:rgba(236,228,209,.13)}
+
+/* ── 글: 여섯 단. 14px보다 작은 글자는 없다 ── */
+.t-title{font:700 30px/42px var(--buri);letter-spacing:-.03em;text-wrap:balance}
+.t-line{font:600 23px/36px var(--buri);letter-spacing:-.025em;text-wrap:balance}  /* 노인의 말 */
+.t-body{font:400 19px/32px var(--buri);color:var(--fg)}
+.t-sub{font:400 17px/28px var(--buri);color:var(--fg2)}
+.t-note{font:500 15px/22px var(--gothic);letter-spacing:0;color:var(--fg2)}          /* 조작 안내·고지 */
+.t-label{font:700 15px/20px var(--buri);letter-spacing:.06em;color:var(--fg2)}
+.han{font-family:var(--myeongjo)}
+.accent{color:var(--accent)}
+
+/* ── 단추 ── 주홍 단색, 높이 60, 모서리 2px(인장), 그림자·그라데이션 없음 */
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:60px;border-radius:2px;
+  background:var(--juhong-btn)!important;color:#fff6ea!important;font:700 20px/1 var(--buri)!important;letter-spacing:-.01em}
+.btn .lock{width:19px;height:19px;stroke-width:1.7}
+.btn small{font:600 16px/1 var(--gothic);padding-left:12px;border-left:1.5px solid rgba(255,246,234,.55)}
+.btn-line{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border-radius:2px;border:2px solid var(--fg)!important;font:700 19px/1 var(--buri)!important}
+.link{display:inline-flex;align-items:center;min-height:52px;font:600 17px/1 var(--buri)!important;color:var(--fg)!important;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:var(--fg3);text-underline-offset:6px}
+.links{display:flex;justify-content:center;gap:28px}
+
+/* ── 인장 ── 노인의 말 앞에는 늘 이 인장이 찍힌다 */
+.seal{display:inline-grid;place-items:center;background:var(--juhong);color:#fff0e2;font:700 14px/1.12 var(--myeongjo);
+  writing-mode:vertical-rl;padding:5px 4px;border-radius:2px 1px 2px 1px;letter-spacing:.04em;transform:rotate(2deg);flex:none}
+.voice{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.voice .seal{margin-top:6px;justify-self:start}
+
+/* ── 윗줄 ── */
+.top{position:absolute;inset:0 0 auto 0;height:56px;padding:0 var(--side);display:flex;align-items:center;justify-content:space-between;z-index:3}
+.top .mark{font:700 15px/1 var(--buri);letter-spacing:.16em}
+.top button{min-height:48px;font:600 16px/1 var(--buri);color:var(--fg)}
+
+/* ══════ 움직이는 장면 ══════
+   .tl 안의 [data-a]는 --d(시작 시각)에 움직인다. .frozen과 --t로 그 시각의 정지 컷을 만든다. */
+.tl.play [data-a]{animation-fill-mode:both;animation-delay:calc(var(--d,0s) - var(--t,0s));animation-play-state:var(--ps,running)}
+.tl.play.frozen{--ps:paused}
+[data-a=out],[data-a=hold]{opacity:0}
+.tl.play [data-a=fade]{animation-name:a-fade;animation-duration:.6s;animation-timing-function:ease-out}
+.tl.play [data-a=out]{animation-name:a-out;animation-duration:.7s;animation-timing-function:ease-in}
+.tl.play [data-a=hold]{animation-name:a-hold;animation-duration:var(--dur,2s);animation-timing-function:linear}
+.tl.play [data-a=ink]{animation-name:a-ink;animation-duration:var(--dur,1s);animation-timing-function:cubic-bezier(.3,.1,.2,1)}
+.tl.play [data-a=wipe]{animation-name:a-wipe;animation-duration:var(--dur,.8s);animation-timing-function:cubic-bezier(.4,0,.5,1)}
+.tl.play [data-a=stamp]{animation-name:a-stamp;animation-duration:.2s;animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+.tl.play [data-a=press]{animation-name:a-press;animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.tl.play [data-a=zoom]{animation-name:a-zoom;animation-duration:1.7s;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+.tl.play [data-a=lamp]{animation-name:a-lamp;animation-duration:17s;animation-timing-function:ease-in-out}
+.tl.play [data-a=view]{animation-name:a-view;animation-duration:17s;animation-timing-function:ease-in-out}
+@keyframes a-fade{from{opacity:0}to{opacity:1}}
+@keyframes a-out{from{opacity:1}to{opacity:0}}
+@keyframes a-hold{0%{opacity:0}12%{opacity:1}86%{opacity:1}100%{opacity:0}}
+@keyframes a-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes a-wipe{from{clip-path:inset(-6px 100% -6px -6px)}to{clip-path:inset(-6px -6px -6px -6px)}}
+@keyframes a-stamp{from{opacity:0;transform:scale(1.35) rotate(-5deg)}to{opacity:1;transform:rotate(2deg)}}
+@keyframes a-press{0%{opacity:0;transform:scale(1.045)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes a-zoom{from{transform:none}to{transform:scale(3.5)}}
+/* 등불: 손 전체 → 손가락 → 손바닥 */
+@keyframes a-lamp{0%,34%{transform:scale(2.3)}40%,46%{transform:translate(-8px,-128px) scale(1.05)}52%,90%{transform:translate(0,4px) scale(1.7)}100%{transform:translate(0,4px) scale(2.6)}}
+/* 시선: 손 전체에서 손바닥으로 당겨 들어간다 */
+@keyframes a-view{0%,46.5%{transform:none}52%,100%{transform:scale(1.531)}}
+@media (prefers-reduced-motion:reduce){.tl.play [data-a]{animation:none!important}}
+.replay{position:absolute;right:8px;top:4px;z-index:9;min-height:48px;padding:0 14px!important;font:600 15px/1 var(--gothic)!important;color:#fff!important;background:rgba(40,60,140,.92)!important;border-radius:2px}
+.frozen .replay{display:none}
+
+/* ══════ 내 손 도판 ══════ 사진을 무채색으로 눌러 책의 도판처럼. 선은 먹 둘, 주홍 하나. 빛·흐림 없음 */
+.plate{position:relative;aspect-ratio:3/4;background:var(--plate-bg);overflow:hidden}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.paper .plate img{filter:grayscale(1) contrast(1.1) brightness(1.12);mix-blend-mode:multiply}
+.paper .plate img{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent 99%),linear-gradient(#000 86%,transparent 99%);mask-image:linear-gradient(90deg,#000 84%,transparent 99%),linear-gradient(#000 86%,transparent 99%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.dark .plate img{filter:grayscale(1) contrast(1.06) brightness(.8) sepia(.22)}
+.plate svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plate .stroke{fill:none;stroke-linecap:round;stroke:var(--line);filter:url(#brush);stroke-dasharray:1;stroke-dashoffset:0}
+.paper .plate{--line:#14110d;--line-accent:#bd2f1a;background:none}
+.dark .plate{--line:#efe7d6;--line-accent:#e8563a;--plate-dot:#0b0a08}
+.plate .head .stroke{stroke:var(--line-accent)}
+.plate .dot{fill:var(--plate-dot,#f4eee0);stroke:var(--line);stroke-width:2.5}
+.plate .dot.head{stroke:var(--line-accent)}
+.plate .num{font:700 30px/1 var(--myeongjo);fill:var(--line);text-anchor:middle;dominant-baseline:central}
+.plate:not(.nums) :is(.dot,.num){display:none}
+
+/* ══════ 1 표지 ══════ */
+.s-cover .still{position:absolute;inset:0 0 auto 0;height:640px;object-fit:cover;object-position:35% 22%;width:100%}
+.s-cover .shade{position:absolute;inset:0;background:linear-gradient(rgba(11,10,8,.62),rgba(11,10,8,0) 14%,rgba(11,10,8,0) 44%,rgba(11,10,8,.74) 60%,var(--muk) 72%)}
+.s-cover .edition{position:absolute;left:var(--side);top:20px;font:700 15px/20px var(--myeongjo);letter-spacing:.22em;color:#efe6d3}
+.s-cover .say{position:absolute;right:22px;top:76px;writing-mode:vertical-rl;font:700 19px/1 var(--buri);letter-spacing:.5em;color:#f6efe1;text-shadow:0 0 14px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.8)}
+.s-cover .logo{position:absolute;left:44px;top:446px;width:292px;transform:rotate(-6deg);mix-blend-mode:screen}
+.s-cover .logo img{display:block;width:100%}
+.s-cover .seal{position:absolute;left:324px;top:498px}
+.s-cover .sub{position:absolute;left:var(--side);right:var(--side);top:566px;text-align:center;font:600 17px/26px var(--buri);letter-spacing:.02em;color:#e6dcc8}
+.s-cover .cta{position:absolute;left:var(--side);right:var(--side);top:662px}
+.s-cover .links{margin-top:4px}
+.s-cover .foot{position:absolute;left:0;right:0;bottom:18px;text-align:center}
+
+/* ══════ 2 이야기 ══════ 다섯 장 모두 같은 틀: 위는 그림, 아래는 족자, 그 아래 넘기기 */
+.s-story .still{position:absolute;inset:0 0 auto 0;width:100%;height:600px;object-fit:cover;object-position:50% 0}
+.s-story .shade{position:absolute;inset:0;background:linear-gradient(rgba(11,10,8,.5),rgba(11,10,8,0) 12%,rgba(11,10,8,0) 48%,rgba(11,10,8,.86) 66%,var(--muk) 71%)}
+.s-story .leaf{position:absolute;right:var(--side);top:20px;font:700 15px/20px var(--myeongjo);letter-spacing:.24em;color:#e6dcc8;z-index:3}
+.s-story .mark{position:absolute;left:var(--side);top:20px;font:700 15px/20px var(--buri);letter-spacing:.16em;color:#efe6d3;z-index:3}
+/* 족자: 한지 한 폭 + 위아래 축 + 이름표. 글은 세 줄까지 */
+.jokja{position:absolute;left:22px;right:22px;top:516px;height:176px;padding:20px 20px 12px;display:grid;place-items:center;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.jokja:before,.jokja:after{content:"";position:absolute;left:-9px;right:-9px;height:9px;border-radius:4.5px;background:linear-gradient(#7a5536,#4a3120 60%,#2c1c12)}
+.jokja:before{top:-5px}
+.jokja:after{bottom:-5px}
+.jokja .seal{position:absolute;left:50%;top:-20px;margin-left:-13px;z-index:1}
+.s-story .nav{position:absolute;left:8px;right:8px;top:712px;display:flex;justify-content:space-between;z-index:3}
+.s-story .nav button{min-height:52px;padding:0 16px;font:600 17px/1 var(--buri);letter-spacing:.04em;color:#efe6d3}
+.s-story .cta{position:absolute;left:var(--side);right:var(--side);top:716px}
+.s-story .cta .links{justify-content:flex-start;margin-top:2px}
+
+/* ══════ 3 촬영 ══════ */
+.s-shoot .guide{position:absolute;left:0;right:0;top:48px;height:412px}
+.s-shoot .guide img{position:absolute;left:35px;top:0;width:320px;height:400px;object-fit:cover;mix-blend-mode:lighten}
+.s-shoot .guide svg{position:absolute;inset:0;width:100%;height:100%}
+.s-shoot .guide .tick{stroke:#cfc5b1;stroke-width:1.5}
+.s-shoot .guide text{font:600 16px/1 var(--buri);fill:#efe6d3}
+.s-shoot .copy{position:absolute;left:var(--side);right:var(--side);top:468px}
+.s-shoot .copy .t-note{margin-top:8px;font-size:17px;line-height:26px;color:var(--fg)}
+.s-shoot .cta{position:absolute;left:var(--side);right:var(--side);top:590px}
+.s-shoot .links{margin-top:2px}
+.s-shoot .foot{position:absolute;left:0;right:0;bottom:14px;text-align:center}
+/* 화면 안 카메라일 때 */
+.s-cam .feed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.92)}
+.s-cam .frame{position:absolute;left:30px;right:30px;top:96px;height:520px;border:2px dashed rgba(244,238,224,.9);border-radius:2px}
+.s-cam .hint{position:absolute;left:0;right:0;top:36px;text-align:center;color:#fff6ea;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.s-cam .bar{position:absolute;inset:auto 0 0 0;height:196px;background:rgba(11,10,8,.9);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--side)}
+.s-cam .shutter{width:84px;height:84px;border-radius:50%;border:4px solid #f4eee0!important;display:grid;place-items:center}
+.s-cam .shutter i{width:66px;height:66px;border-radius:50%;background:#f4eee0}
+.s-cam .bar .link{color:#f4eee0!important;text-decoration-color:#b9b09d}
+.s-cam .bar .t-note{justify-self:end;text-align:right;color:#cfc5b1;max-width:100px}
+
+/* ══════ 4 판독 ══════ 위는 노인의 방(먹), 아래는 노인이 적는 비록의 한 쪽(한지) */
+.s-read .stage{position:absolute;inset:0 0 auto 0;height:452px;overflow:hidden;background:var(--muk)}
+.s-read .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.s-read .handwrap{position:absolute;left:50px;top:20px;width:290px;height:387px;overflow:hidden}
+.s-read .view{position:absolute;inset:0;transform-origin:34.7% 92.6%}
+.s-read .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.95) sepia(.28)}
+.s-read .view svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.s-read .view .stroke{fill:none;stroke-linecap:round;stroke:#f4eee0;filter:url(#brush);stroke-dasharray:1;stroke-dashoffset:0}
+.s-read .view .head .stroke{stroke:#ee5a3d}
+.s-read .lamp{position:absolute;left:-100%;top:-100%;width:300%;height:300%;background:radial-gradient(circle closest-side,rgba(11,10,8,0) 0,rgba(11,10,8,0) 13%,rgba(11,10,8,.8) 31%);pointer-events:none}
+.s-read .stage:after{content:"";position:absolute;inset:auto 0 0 0;height:150px;background:linear-gradient(rgba(11,10,8,0),rgba(11,10,8,.9) 62%);pointer-events:none}
+.s-read .cap{position:absolute;left:var(--side);right:var(--side);bottom:16px;text-align:center;color:#f6efe1;z-index:2;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.s-read .sheet{position:absolute;inset:452px 0 0 0;padding:14px var(--side) 0;box-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.s-read .sheet-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1.5px solid var(--fg)}
+.s-read .sheet-head b{font:700 17px/24px var(--buri);letter-spacing:.02em}
+.s-read .found li{display:grid;grid-template-columns:30px 1fr;align-items:center;height:53px;border-bottom:1.5px solid var(--rule)}
+.s-read .found .n{font:700 17px/1 var(--myeongjo);color:var(--fg2)}
+.s-read .found .w{display:grid;grid-template-columns:92px 1fr;align-items:baseline}
+.s-read .found .k{font:700 16px/24px var(--buri);color:var(--fg2)}
+.s-read .found .v{font:700 18px/24px var(--buri);letter-spacing:-.03em;white-space:nowrap}
+.s-read .found .is-head .v{color:var(--accent)}
+
+/* ══════ 5 생년월일 ══════ 노인이 묻고, 같은 쪽에 받아 적는다 */
+.s-birth .scene{position:absolute;inset:0 0 auto 0;width:100%;height:250px;object-fit:cover;object-position:50% 22%}
+.s-birth .scene-shade{position:absolute;inset:0 0 auto 0;height:250px;background:linear-gradient(rgba(11,10,8,.5),rgba(11,10,8,0) 26%,rgba(11,10,8,.5) 50%,rgba(11,10,8,.92))}
+.s-birth .ask{position:absolute;left:var(--side);right:var(--side);top:132px;color:#f6efe1;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.s-birth .sheet{position:absolute;inset:232px 0 0 0;padding:22px var(--side) 0;box-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--fg);border-radius:2px}
+.seg button{height:56px;font:700 19px/1 var(--buri)!important}
+.seg [aria-pressed=true]{background:var(--fill)!important;color:var(--on-fill)!important}
+.s-birth .leap{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:2px;font:600 17px/1 var(--buri);color:var(--fg2)}
+.s-birth .leap i{width:24px;height:24px;border:2px solid var(--fg2);border-radius:2px;flex:none}
+.s-birth .fields{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-top:4px}
+.s-birth label.f{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid var(--fg);padding-bottom:6px;font:700 19px/1 var(--buri);color:var(--fg)}
+.s-birth input{width:100%;min-width:0;border:0;background:none;padding:0;color:var(--fg);font:700 36px/48px var(--myeongjo);letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+.s-birth .hour{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:22px}
+.s-birth .hour b{font:700 19px/1 var(--buri)}
+.picker{display:flex!important;align-items:center;justify-content:space-between;height:56px;padding:0 16px!important;border:2px solid var(--fg)!important;border-radius:2px;font:700 19px/1 var(--buri)!important;width:100%}
+.picker:after{content:"";width:10px;height:10px;border-right:2.5px solid var(--fg);border-bottom:2.5px solid var(--fg);transform:rotate(45deg) translate(-3px,-3px)}
+.s-birth .cta{margin-top:22px}
+.s-birth .sheet .t-note{margin-top:12px;text-align:center}
+/* 태어난 때 고르는 장 */
+.hours{padding:20px var(--side) 12px}
+.hours h3{font:700 23px/36px var(--buri);padding-bottom:10px;border-bottom:1.5px solid var(--fg)}
+.hours li{display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:1.5px solid var(--rule);font:600 19px/1 var(--buri)}
+.hours li.on{font-weight:700}
+.hours li.on:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--juhong)}
+.hours .skip{height:64px;font-weight:700}
+
+/* ══════ 6 비록 속으로 · 결과 첫 장 ══════ 내 손이 주인공: 도판 + 주석 + 노인의 한마디 */
+.bookin{position:absolute;inset:0;z-index:8;background:var(--muk);overflow:hidden;pointer-events:none}
+.bookin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:64.1% 32.3%}
+.bookin .words{position:absolute;left:0;right:0;top:604px;text-align:center;color:#f6efe1}
+.s-result .head{padding:60px var(--side) 0}
+.s-result .edition{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1.5px solid var(--fg)}
+.s-result .edition b{font:700 16px/22px var(--buri);letter-spacing:.06em}
+.s-result .edition span{font:600 16px/22px var(--buri);color:var(--fg2)}
+.s-result .figure{position:relative;height:296px;margin-top:16px}
+.s-result .figure .plate{position:absolute;left:0;top:0;width:222px}
+.s-result .figure .lead-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.s-result .figure .lead-lines line{stroke:var(--fg);stroke-width:1.5}
+.s-result .figure .lead-lines .a{stroke:#bd2f1a}
+.dark .s-result .figure .lead-lines .a,.dark.s-result .figure .lead-lines .a{stroke:#e8563a}
+.s-result .figure .lead-lines .halo{stroke:var(--bg);stroke-width:4.5}
+.s-result .figure .lead-lines circle{fill:#f4eee0;stroke:var(--ink);stroke-width:1.5}
+.s-result .figure .lead-lines circle.a{stroke:#bd2f1a}
+.s-result .notes{position:absolute;left:240px;right:0;top:0;height:296px}
+.s-result .notes li{position:absolute;left:0;right:0}
+.s-result .notes .k{display:block;font:700 15px/20px var(--buri);letter-spacing:.02em;color:var(--fg2)}
+.s-result .notes .k i{font:700 15px/20px var(--myeongjo);font-style:normal;margin-right:6px}
+.s-result .notes .v{display:block;font:700 19px/26px var(--buri);letter-spacing:-.03em}
+.s-result .notes .is-head .v{color:var(--accent)}
+.wl{display:block}
+.phone:not(.tl) .bookin{display:none}
+.s-result .head{padding-bottom:22px}
+
+/* ══════ 7 일곱 대목 ══════
+   대목마다: 노인이 말하는 자리(먹, .said) → 비록에 적힌 글(한지, .page).
+   실제 화면에서는 .said가 위에 붙어 있고 .page가 그 위로 밀려 올라와 덮는다(.scroller). */
+.chapter{display:grid;grid-template-columns:40px 1fr;align-items:baseline;padding-bottom:10px;border-bottom:1.5px solid var(--fg)}
+.chapter .n{font:900 26px/32px var(--myeongjo)}
+.chapter h2{font:700 22px/32px var(--buri);letter-spacing:-.03em}
+.dm{position:relative}
+.said{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:312px;padding:24px var(--side) 28px;overflow:hidden}
+.said.plain{min-height:0;padding-top:24px}
+.said .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.said:not(.plain):after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,10,8,.3),rgba(11,10,8,.05) 26%,rgba(11,10,8,.78) 58%,rgba(11,10,8,.97) 82%)}
+.said > :not(.bg,.tbd){position:relative;z-index:1}
+.said .chapter{border-bottom-color:rgba(236,228,209,.55)}
+.said .voice{margin-top:16px}
+.said .t-line{font-size:25px;line-height:38px}
+.page{position:relative;z-index:1;padding:26px var(--side) 48px;box-shadow:0 -14px 30px rgba(0,0,0,.55),0 14px 30px rgba(0,0,0,.55)}
+.page .t-body + .t-body,.page :is(ul,div) + .t-body{margin-top:16px}
+.page .t-note{margin-top:12px}
+/* 안에서 스크롤되는 시안 */
+.phone.scroller{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.phone.scroller::-webkit-scrollbar{display:none}
+.scroller .said{position:sticky;top:0;z-index:0}
+/* 문 */
+.doors{margin-top:16px;border-top:1.5px solid var(--rule)}
+.doors li{display:grid;grid-template-columns:96px 1fr;align-items:center;height:60px;border-bottom:1.5px solid var(--rule)}
+.doors .k{font:700 17px/1 var(--buri);color:var(--fg2)}
+.doors .v{font:700 23px/32px var(--buri);letter-spacing:-.02em}
+/* 열두 달 */
+.almanac{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--fg);border-left:1.5px solid var(--rule);margin-top:16px}
+.almanac li{position:relative;height:78px;padding:9px 0 0 12px;border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);font:700 24px/28px var(--myeongjo);font-variant-numeric:lining-nums;color:var(--fg)}
+.almanac li small{font:700 15px/1 var(--buri);margin-left:2px;color:var(--fg2)}
+.almanac li em{display:block;margin-top:4px;font:700 15px/22px var(--buri);font-style:normal;color:var(--on-fill)}
+.almanac li .mk{display:block;width:max-content;margin:4px 0 0;padding:0 4px;font:700 15px/22px var(--buri)}
+.almanac .open{background:var(--fill);color:var(--on-fill)}
+.almanac .open small{color:var(--on-fill)}
+.almanac .open:before{content:"";position:absolute;right:11px;top:12px;width:11px;height:11px;border-radius:50%;background:#e2573c}
+/* 띠 인장 */
+.zodiac{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:18px;padding-bottom:38px}
+.zodiac > div > b{display:block;font:700 17px/24px var(--buri);color:var(--fg2);padding-bottom:12px}
+.slots{display:flex;gap:24px}
+.slot{position:relative;width:64px;height:64px;display:grid;place-items:center;background:var(--juhong);color:#fff0e2;border-radius:2px 1px 2px 1px;font:900 30px/1 var(--myeongjo)}
+.slot small{position:absolute;left:-8px;right:-8px;bottom:-32px;text-align:center;font:700 17px/24px var(--buri);color:var(--fg)}
+.slot.covered > i{font-style:normal;filter:blur(6px);user-select:none;-webkit-user-select:none}
+.slot.covered small .mk{margin:0;padding:0 4px}
+/* 당부: 간직하는 한 줄 */
+.letter{position:relative;margin-top:18px;padding:24px 22px 22px;background:var(--hanji-hi);box-shadow:0 1.5px 0 rgba(27,24,20,.3),0 0 0 1px rgba(27,24,20,.14);color:var(--ink)}
+.letter.covered .t-line{filter:blur(7px);user-select:none;-webkit-user-select:none}
+.letter .cap{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1.5px solid rgba(27,24,20,.2);font:600 15px/22px var(--gothic);letter-spacing:0;color:var(--ink-2)}
+.lock{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 가림 ── 흐림 하나. 옅은 칸 안에서 글자만 흐리다. 흐림 아래 글자는 실제 답이 아닌 자리 채움 글자 */
+.mk{display:inline-block;margin:0 2px;padding:0 5px;border-radius:4px;background:var(--wash);user-select:none;-webkit-user-select:none}
+.mk > i{display:inline-block;font-style:normal;filter:blur(5.5px)}
+.mk.line{display:block;margin:16px 0 0;padding:8px 10px}
+.mk.bare{background:none;padding:0}
+.doors .mk{margin:0}
+.maskdemo{padding:22px var(--side) 24px}
+.maskdemo .t-body + .t-body{margin-top:12px}
+
+/* ══════ 8 유료 벽 ══════ 노인이 매듭을 내미는 자리: 다시 먹색 */
+.wall{position:relative;z-index:0;padding:0 var(--side) 40px}
+
+/* ══════ 9 결제한 뒤 ══════ 같은 일곱 대목에서 흐림만 걷힌다 */
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--fg);border-left:1.5px solid var(--rule);margin-top:16px}
+.calendar button{position:relative;height:78px;padding:9px 0 0 12px;text-align:left;border-right:1.5px solid var(--rule)!important;border-bottom:1.5px solid var(--rule)!important;display:block;width:100%}
+.calendar .d{font:700 24px/28px var(--myeongjo);font-variant-numeric:lining-nums;color:var(--fg)}
+.calendar .d small{font:700 15px/1 var(--buri);margin-left:2px;color:var(--fg2)}
+.calendar .w{display:block;font:700 15px/20px var(--buri);color:var(--accent);margin-top:3px}
+.calendar .care .w{color:var(--fg)}
+.calendar .good:after{content:"";position:absolute;right:10px;top:12px;width:11px;height:11px;border-radius:50%;background:var(--juhong)}
+.calendar .care:after{content:"";position:absolute;right:10px;top:12px;width:11px;height:11px;background:var(--fg);transform:rotate(45deg)}
+.calendar [aria-pressed=true]{background:var(--fill)!important}
+.calendar [aria-pressed=true] :is(.d,.d small,.w){color:var(--on-fill)}
+.calendar [aria-pressed=true].good:after{background:#e2573c}
+.calendar [aria-pressed=true].care:after{background:var(--on-fill)}
+.legend{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:11px;height:11px;border-radius:50%;background:var(--juhong)}
+.legend i.care{border-radius:0;background:var(--fg);transform:rotate(45deg)}
+.month-hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:26px;padding-top:22px;border-top:1.5px solid var(--rule)}
+.month-hero .big{font:900 64px/64px var(--myeongjo);letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.month-hero .big small{font:700 22px/1 var(--buri);margin-left:2px;letter-spacing:0}
+.ending{position:relative;z-index:0;padding:44px var(--side) 40px}
+.ending .sign{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font:600 17px/26px var(--buri);color:var(--fg2)}
+.ending .sign .seals{display:flex;gap:8px}
+.ending .tail{display:grid;gap:6px;margin-top:26px}
+
+/* 시안 표시 */
+.tbd{position:absolute;z-index:6;font:600 11px/1 var(--gothic);letter-spacing:.02em;color:#fff;background:rgba(40,60,140,.92);padding:5px 7px;border-radius:2px;white-space:nowrap}
+.tbd.flow{position:static;display:inline-block;vertical-align:middle;margin-left:6px}
