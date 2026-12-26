@@ -33,6 +33,13 @@
 .s-tale.tl-pg u{text-decoration-color:#a3331f}
 /* 움직임: 글은 한 번에 조용히 떠오른다. 바뀌는 것이 이야기인 장(이어진 금)만 뒤 그림이 늦게 나온다 */
 .s-tale.on .a{animation:tale-fade .7s .45s ease-out both}
+/* 여섯째 장: 붉은 점이 스러지며 붓줄이 손목에서 새끼손가락 쪽으로 그어지고, 이어진 길로 금빛이 든다 */
+.s-tale .clog{opacity:0}.s-tale .cut2{mix-blend-mode:normal}
+.s-tale.on .clog{animation:tale-clog .5s 1.75s ease-in both}
+.s-tale.on .cut1{animation:tale-cut .85s 1.5s cubic-bezier(.5,.1,.3,1) both}
+.s-tale.on .cut2{animation:tale-cut 1.5s 2.6s cubic-bezier(.4,0,.3,1) both}
+@keyframes tale-clog{from{opacity:1}to{opacity:0}}
+@keyframes tale-cut{from{clip-path:inset(80% 0 0 0)}to{clip-path:inset(53% 0 0 0)}}
 .s-tale.on .late{animation:tale-fade 1.6s var(--d) ease-out both}
 .s-tale .glow{mix-blend-mode:screen;pointer-events:none}
 .s-tale.on .glow{animation:tale-glow 6s ease-in-out infinite both}

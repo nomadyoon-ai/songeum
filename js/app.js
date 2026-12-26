@@ -29,7 +29,7 @@
     const n = +(/^story-(\d)$/.exec(name) || [])[1];
     if (name === 'cover') Snd.ready(['bgm-story', 's-page']);
     else if (!Snd.isOn()) return;
-    else if (/^tale-/.test(name)) Snd.ready(['bgm-story', 's-page', 'v-story-3']);
+    else if (/^tale-/.test(name)) Snd.ready(['bgm-story', 's-page', 's-brush', 'v-story-3']);
     else if (n) Snd.ready(['bgm-story', 's-page', 'v-story-' + n, n < 5 ? 'v-story-5' : 'v-shoot']);
     else if (name === 'shoot') Snd.ready(['v-shoot', 'bgm-result', 's-brush', ...READ.map(r => r[1])]);
     else if (name === 'reading') Snd.ready([...READ.map(r => r[1]), 'v-look-one', 'v-look-ask']);
@@ -223,6 +223,7 @@
     if (/^(cover|tale-\d)$/.test(name)) $$('.s-tale video').filter(v => { const d = +v.dataset.on.slice(5) - (+name.slice(5) || 0); return d >= 0 && d < 3; }).forEach(v => { if (v.preload !== 'auto') v.preload = 'auto'; }); // 이야기 영상은 두 장 앞에서부터 미리 받는다
     soundReady(name); Snd.music(BGM(name)); Snd.level(level(name));
     if (/^(story|tale)-/.test(name) && /^(cover|story-|tale-)/.test(prev || '')) Snd.fx('s-page');
+    if (name === 'tale-6' && !reduce) Snd.cue(1.5, () => Snd.fx('s-brush', { gain: .3, dur: .9 })); // 막힌 데를 붓으로 이어 긋는 때
     if (/^(story-|shoot|birth)/.test(name)) Snd.cue(.45, line);
 
     if (name === 'birth') timer = setTimeout(() => whenQuiet(sayEmpty, .5), 3000);
